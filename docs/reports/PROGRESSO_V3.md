@@ -1,7 +1,7 @@
 # Log de Progresso — Seriguela v3
 
 > Registro vivo das execuções, decisões experimentais, consumo de Compute Units (Colab) e próximos passos no branch `claude/parecer-academico-analise-d028ed`.
-> Plano mestre: [PLANO_V3_2026-11.md](PLANO_V3_2026-11.md) | Auditoria SFT/Dados: [SFT_AND_DATASET_AUDIT_2026-11.md](SFT_AND_DATASET_AUDIT_2026-11.md)
+> Plano mestre: [PLANO_V3_2026-11.md](PLANO_V3_2026-11.md) | Auditoria SFT/Dados: [SFT_AND_DATASET_AUDIT_2026-11.md](SFT_AND_DATASET_AUDIT_2026-11.md) | Relatório G2: [G2_DEV_PANEL_REPORT.md](G2_DEV_PANEL_REPORT.md)
 
 ---
 
@@ -15,55 +15,49 @@ Saldo inicial: **`600.00 CU`** (L4 medida a **`2.33 CU/h`**).
 | 2026-11-27 | `g2a_r2` (parte 1: 4/12 antes de queda de websocket) | `4d4cdd6` | Interrompido | `4.77` | `591.13` | Motivou refatoração de `seriguela/colab.py` |
 | 2026-11-27 | `g2a_r2` (execução desacoplada 8/12 + retomada 12/12) | `d73c6e2` → `0ce25ca` | **12/12 concluído** | `16.61` | `574.52` | Zero falhas de tripwire; sync incremental funcionou em todas as quedas de websocket |
 | 2026-11-27 | `g2a_nrmse` (12/12 numa sessão) | `0ce25ca` | **12/12 concluído** | `11.76` | `562.76` | 5,08h de L4, 0 falhas |
-| 2026-11-27 | `g2b_lr3e5` (`lr=3e-5`, `nrmse`, 8 runs) | `c947922` | **8/8 concluído** | `9.63` | **`552.94`** | 4,14h de L4, 0 falhas (`Active assignments: 0`) |
-| 2026-11-27/28 | `g2_dev_panel` (bloco 1: 12 reaproveitados + 26 novos) | `0ee8f66` | **Em curso (38/60 salvos)** | `23.41` | **`529.33`** | 10,05h de L4, 0 falhas (`Active assignments: 0`); retomando os 22 finais |
+| 2026-11-27 | `g2b_lr3e5` (`lr=3e-5`, `nrmse`, 8 runs) | `c947922` | **8/8 concluído** | `9.63` | `552.94` | 4,14h de L4, 0 falhas (`Active assignments: 0`) |
+| 2026-11-27/28 | `g2_dev_panel` (bloco 1: 12 reaproveitados + 26 novos) | `0ee8f66` | 38/60 salvos | `23.41` | `529.33` | 10,05h de L4, 0 falhas |
+| 2026-11-28 | `g2_dev_panel` (bloco 2: 22 finais) | `3e4e5a9` | **60/60 concluído** | `21.16` | **`508.17`** | 9,08h de L4, 0 falhas, 0 colapsos (`Active assignments: 0`) |
 
 ---
 
 ## 2. Portões e decisões registradas
 
-### Infraestrutura (`seriguela/colab.py`)
-- Execução desacoplada em background (`start_new_session=True`), *polling* curto a cada 45s (absorve quedas de websocket após ~2h sem perder o processo da GPU), download incremental de `/content/results_v3.tgz` a cada run concluído e retomada automática (`colab upload` de `seed_*.json`).
-- Suite offline atual: **136/136 testes `pytest` passando**.
+### Infraestrutura e Análise Pré-Registrada
+- `seriguela/colab.py`: execução desacoplada (`start_new_session=True`), *polling* curto a cada 45s (absorve quedas de websocket), download incremental e retomada automática (`colab upload` de `seed_*.json`).
+- `seriguela/analysis.py`: contrastes H1–H5 com Holm-Bonferroni, bootstrap por cluster, Mantel-Haenszel, teto de expressividade e **seleção offline por BIC pré-registrada** (`commit 6ab9e87`, `0 CU`).
+- Suite offline atual: **137/137 testes `pytest` passando**.
 
 ### G2-A — Comparação `reward=r2` vs `reward=nrmse` (24/24 runs válidos)
-Campanhas: [g2a_r2.json](../../campaigns/g2a_r2.json) vs [g2a_nrmse.json](../../campaigns/g2a_nrmse.json) (`steps=100`, `batch=1024`, `lr=5e-6`, `const_mode=one`, seeds `42, 123`).
+- **Decisão 6 fechada:** **`nrmse` adotado**. `r2` zerava 99,6%–100% do batch em `nguyen_5`; `nrmse` reduziu `zero_reward_frac` para `12,8%` e elevou `mean_reward` em `+21%` a `+42%` sobre `bon`.
 
-| Problema | Braço | `test_r2` (`r2` / `nrmse`, mediana) | `zero_reward_frac` fim (`r2` → `nrmse`) | `mean_reward` fim (`nrmse`) | `kl_from_prior` (`nrmse`) | Match simbólico |
-|---|---|---|---|---|---|---|
-| `nguyen_5` | `bon` | 0.9757 / 0.9757 | 0.998 → 0.192 | `0.0727` | `0.0000` | `0/2` / `0/2` |
-| `nguyen_5` | `ppo+elite` | 0.8965 / 0.8965 | 0.997 → **0.128** | **`0.1031`** | `0.0358` | `0/2` / `0/2` |
-| `nguyen_5` | `rspg+elite` | 0.9473 / **0.9757** | 0.999 → 0.169 | `0.0794` | `0.0036` | `0/2` / `0/2` |
-| `nguyen_9` | `bon` | 0.9844 / 0.9844 | 0.869 → 0.026 | `0.3145` | `0.0000` | `0/2` / `0/2` |
-| `nguyen_9` | `ppo+elite` | 0.9828 / **0.9868** | 0.786 → **0.019** | **`0.3806`** | `0.0244` | `0/2` / `0/2` |
-| `nguyen_9` | `rspg+elite` | **0.9880** / 0.9832 | 0.839 → 0.026 | `0.3369` | `0.0031` | `0/2` / `0/2` |
+### G2-B — Calibração de `lr=3e-5` com `nrmse` (8/8 runs válidos)
+- `lr=5e-6` praticamente congelava a política (`kl ≈ 0.003–0.036`, `0/8` matches simbólicos).
+- **`lr=3e-5`** desbloqueou a descoberta simbólica (`4/8` matches exatos: `3/4` `ppo+elite`, `1/4` `rspg+elite`, vs `0/4` `bon`).
 
-- **Decisão 6 fechada:** **`nrmse` adotado**. `r2` zerava 99,6%–100% do batch em `nguyen_5`; `nrmse` reduziu `zero_reward_frac` para `12,8%` e aumentou `mean_reward` em `+21%` a `+42%` sobre `bon`.
-- **Gargalo identificado:** `lr=5e-6` moveu pouco a política em 100 passos (`kl ≈ 0.025–0.036` no PPO e `~0.003` no RSPG).
+### G2 Completo — Painel de Desenvolvimento Nguyen ([g2_dev_panel.json](../../campaigns/g2_dev_panel.json), **60/60 válidos, 0 colapsos**)
 
-### G2-B — Calibração de `lr=3e-5` com `nrmse` ([g2b_lr3e5.json](../../campaigns/g2b_lr3e5.json), 8/8 completo)
+6 problemas (`nguyen_1, 4, 5, 7, 9, 10`) × 5 braços × 2 seeds (`42, 123`), `steps=100`, `batch=1024`, `reward=nrmse`, `lr=3e-5`, `const_mode=one`. Relatório completo em [G2_DEV_PANEL_REPORT.md](G2_DEV_PANEL_REPORT.md).
 
-| Problema | Braço | Seed | `test_r2` | `symbolic_match` | `zero_reward_frac` | `mean_reward` | `kl_from_prior` | Tempo | Expressão |
-|---|---|---|---|---|---|---|---|---|---|
-| `nguyen_5` | `ppo+elite` | `42` | **1.0000** | **True** | 0.546 → 0.001 | 0.0457 → 0.6023 | 0.8227 | 95.3m | `C*sin(x_1*x_1)**C*cos(x_1) - C` |
-| `nguyen_5` | `ppo+elite` | `123` | **1.0000** | **True** | 0.530 → 0.008 | 0.0401 → 0.6079 | 1.0323 | 95.0m | `sin(x_1*x_1)*cos(x_1) - C` |
-| `nguyen_5` | `rspg+elite` | `42` | 0.9764 | False | 0.546 → 0.039 | 0.0457 → 0.2383 | 0.2616 | 26.3m | `x_1*x_1*cos(x_1) - C` |
-| `nguyen_5` | `rspg+elite` | `123` | **0.9923** | False | 0.530 → 0.046 | 0.0401 → 0.2352 | 0.3245 | 26.7m | `x_1*sin(x_1*cos(x_1)) - C` |
-| `nguyen_9` | `ppo+elite` | `42` | 0.9747 | False | 0.298 → 0.000 | 0.2003 → 0.8134 | 1.0554 | 96.4m | `x_1**C + C*x_2*sin(sin(x_2))` |
-| `nguyen_9` | `ppo+elite` | `123` | **1.0000** | **True** | 0.286 → 0.001 | 0.1963 → 0.8231 | 0.9385 | 97.1m | `sin(x_2**C*x_2) + sin(x_1)` |
-| `nguyen_9` | `rspg+elite` | `42` | 0.9770 | False | 0.298 → 0.002 | 0.2003 → 0.4471 | 0.1560 | 26.5m | `x_1 + x_2*sin(x_2)` |
-| `nguyen_9` | `rspg+elite` | `123` | **1.0000** | **True** | 0.286 → 0.012 | 0.1963 → 0.4619 | 0.1598 | 26.6m | `C*sin(x_2*x_2**C) + sin(x_1)` |
+| Braço | Runs | Match simbólico | Taxa | Mediana `test_r2` | Mediana `kl_from_prior` | Tempo médio (L4) | Custo médio (`parallel=2`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `bon` | 12 | 2/12 | 16.7% | 0.9883 | `0.000` | 22.9 min | ~0.44 CU |
+| `ppo` (sem replay) | 12 | 0/12 | **0.0%** | 0.9886 | **`1.471`** | 68.3 min | ~1.33 CU |
+| **`ppo+elite`** | 12 | **5/12** | **41.7%** | **0.9985** | **`0.782`** | 95.5 min | ~1.85 CU |
+| `rspg` (sem replay) | 12 | 3/12 | 25.0% | 0.9927 | `0.152` | 22.7 min | ~0.44 CU |
+| `rspg+elite` | 12 | 3/12 | 25.0% | 0.9928 | `0.163` | 26.7 min | ~0.52 CU |
 
-- **Leitura de G2-B:** `lr=3e-5` desbloqueou a descoberta simbólica (**4/8 matches simbólicos exatos**: `3/4` no `ppo+elite`, `1/4` no `rspg+elite`, contra `0/4` no `bon` e `0/8` em `lr=5e-6`).
-- **Perfil de custo medido na L4 (`parallel=2`):**
-  - `bon`: ~22–24 min/run (~0,45 CU/run)
-  - `rspg+elite`: **~26,5 min/run** (~0,52 CU/run — 3,6× mais rápido que `ppo+elite`, por `epochs=1` e atualização restrita ao quantil de risco de 5%)
-  - `ppo+elite`: ~95–97 min/run (~1,86 CU/run)
+**Achados-chave do G2 (já alinham exatamente com H1, H2 e H3):**
+1. **H1 dentro do PPO (`ppo+elite` vs `ppo`):** `+41.7 pp` (`5/12` vs `0/12`, Mantel-Haenszel `OR = 11.00`, IC 95% bootstrap `[+0.083, +0.750]`). Sem replay, `ppo` sofre deriva excessiva (`kl = 1.471`) e perde até `nguyen_1`; o buffer de elites ancora a política (`kl = 0.782`) e supera `bon` em **`+25.0 pp`** (`OR = 7.00`).
+2. **H2 (interação média vs cauda):** dentro do `rspg`, replay de elite teve `Δ = 0.0 pp` (`3/12` vs `3/12`), porque a busca de risco no quantil 5% já se move de forma controlada (`kl ≈ 0.15–0.16`), dispensando a âncora de elites — interação estimada de `-41.7 pp`. Além disso, `rspg` roda na mesma velocidade do `bon` (`22.7 min`) superando-o (`25.0%` vs `16.7%`).
+3. **Seleção offline por BIC (sem ruído):** `changed = 0/60` (`0%`), confirmando concordância total com o seletor padrão na ausência de ruído (o ganho esperado de BIC ficará para o G4 com `noise = 0.01`).
+4. **Horizonte de passos (`step_found`):** metade dos matches simbólicos ocorreu entre os passos `52` e `97`, portanto mantemos **`steps = 100`**.
 
 ---
 
-## 3. Próximos passos
-1. **G2 completo (`g2_dev_panel`, 38/60 salvos):** já com sinal forte de **H1** dentro do PPO (`nguyen_1` + `nguyen_5`: `ppo` sem replay `0/4` vs `ppo+elite` **`4/4`** exatos). Concluindo os **22/60 runs finais** (`nguyen_5/rspg`, `nguyen_7`, `nguyen_9` sem replay, `nguyen_10`) para fechar o cálculo de `M` via `seriguela.analysis.required_problems()`.
-2. **Congelamento do protocolo:** travar commit e hiperparâmetros após o G2 e sortear o painel confirmatório estratificado (`Feynman`/`Strogatz`).
-3. **G3 confirmatório (`--const_mode fit`, `>=5` seeds pareadas) + `seriguela.analysis` (`H1`–`H5`) + G4 (SRBench 130 + PySR CPU).**
-4. **Dissertação:** finalizar Capítulos 3–5 e fazer merge de `claude/parecer-academico-analise-d028ed` em `main`.
+## 3. Próximos passos (Pronto para Congelamento → G3)
+1. **Pré-congelamento (1 linha em `trainer.py`):** incluir `"constants": list(e.constants)` nos registros de `top` para habilitar avaliação offline de BIC também sob `--const_mode fit`.
+2. **Estratificação do painel confirmatório G3 (custo `0 CU`):** usar `results/phase_1b` (122 problemas SRBench já avaliados com `bon` Base Infix) para estratificar Feynman/Strogatz por dificuldade (`fácil` / `médio` / `difícil`), sortear com seed fixa (`2026`) e commitar a lista congelada antes de iniciar o G3.
+3. **Dimensionamento de orçamento (`508.17 CU` restantes):**
+   - Com `steps=100`, `batch=512`, `lr=3e-5`, `reward=nrmse`, `const_mode=fit`, `max_train=1000`, os 7 braços (`bon`, `ppo`, `ppo+elite`, `ppo+random`, `rspg`, `rspg+elite`, `rspg+random`) × `M = 20` problemas × `5` seeds pareadas (`700` runs) cabem em `~350–390 CU`, deixando `~120–150 CU` para o **G4** (campeão no SRBench + ruído `0.01` + PySR em CPU).
+4. **Rodar G3 confirmatório → `seriguela.analysis` (`H1`–`H4` com Holm-Bonferroni) → G4 → finalizar Capítulos 3–5 da dissertação.**
