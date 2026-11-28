@@ -291,6 +291,53 @@ def expressivity_ceiling() -> Dict[str, Dict]:
     return summary
 
 
+# ------------------------------------------------------------ seleção offline por BIC (custo 0 CU)
+
+def bic_score(train_r2: float, complexity: int, n_train: int, eps: float = 1e-12) -> float:
+    """BIC invariante à escala de y (a menos da constante n*ln(Var(y))): menor é melhor."""
+    n = max(int(n_train), 2)
+    resid = max(1.0 - float(train_r2), eps)
+    return float(n * math.log(resid) + int(complexity) * math.log(n))
+
+
+def select_by_bic(top: Sequence[Dict], n_train: int) -> Optional[Dict]:
+    """Escolhe o candidato de menor BIC exclusivamente com métricas de TREINO (sem ler teste)."""
+    if not top:
+        return None
+    return min(top, key=lambda c: (bic_score(c["train_r2"], c["complexity"], n_train), int(c["complexity"])))
+
+
+def offline_bic_summary(root: Path) -> pd.DataFrame:
+    """Compara seleção padrão (maior recompensa) vs seleção offline por BIC nos ``top`` salvos."""
+    rows: List[Dict] = []
+    for path in sorted(Path(root).rglob("seed_*.json")):
+        if path.name.endswith(".failed.json"):
+            continue
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        best = rec.get("best") or {}
+        top = rec.get("top") or []
+        n_train = int(rec.get("problem_meta", {}).get("n_train") or rec.get("config", {}).get("max_train") or 20)
+        bic_cand = select_by_bic(top, n_train)
+        if not best or not bic_cand:
+            continue
+        rows.append({
+            "problem": rec["problem"],
+            "arm": rec["arm"],
+            "seed": rec["seed"],
+            "n_train": n_train,
+            "best_expr": best.get("expression"),
+            "best_train_r2": best.get("train_r2"),
+            "best_complexity": best.get("complexity"),
+            "best_symbolic": best.get("symbolic_match"),
+            "bic_expr": bic_cand.get("expression"),
+            "bic_train_r2": bic_cand.get("train_r2"),
+            "bic_complexity": bic_cand.get("complexity"),
+            "changed": bic_cand.get("expression") != best.get("expression"),
+            "delta_complexity": int(bic_cand["complexity"]) - int(best["complexity"]),
+        })
+    return pd.DataFrame(rows)
+
+
 # ------------------------------------------------------------ relatórios Markdown e HTML
 
 def render_markdown(frame: pd.DataFrame, contrasts: Sequence[ContrastResult],

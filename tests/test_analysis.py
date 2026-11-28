@@ -83,3 +83,35 @@ def test_expressivity_ceiling_and_reports():
     md = analysis.render_markdown(df, contrasts, ceiling)
     html_doc = analysis.render_html(md)
     assert "H1_ppo" in md and "<!doctype html>" in html_doc
+
+
+def test_offline_bic_reselection_prefers_parsimonious_when_fit_nearly_tied(tmp_path):
+    import json
+    # Candidato inflado tem R² ligeiramente maior, mas complexidade muito maior -> BIC escolhe o enxuto
+    top = [
+        {"expression": "C*sin(x_1*x_1)**C*cos(x_1) - C + 0.0001*x_1", "train_r2": 0.9995, "complexity": 22},
+        {"expression": "sin(x_1*x_1)*cos(x_1) - C", "train_r2": 0.9994, "complexity": 9},
+    ]
+    chosen = analysis.select_by_bic(top, n_train=20)
+    assert chosen is not None and chosen["expression"] == "sin(x_1*x_1)*cos(x_1) - C"
+
+    # Quando o ajuste realmente melhora muito, BIC ainda prefere o ajuste superior
+    top_clear = [
+        {"expression": "sin(x_1*x_1)*cos(x_1) - C", "train_r2": 0.999999, "complexity": 11},
+        {"expression": "x_1", "train_r2": 0.50, "complexity": 1},
+    ]
+    chosen2 = analysis.select_by_bic(top_clear, n_train=20)
+    assert chosen2 is not None and chosen2["expression"] == "sin(x_1*x_1)*cos(x_1) - C"
+
+    # Testa agregação offline sobre arquivo seed_*.json
+    run_dir = tmp_path / "nguyen_5" / "ppo+elite"
+    run_dir.mkdir(parents=True)
+    (run_dir / "seed_42.json").write_text(json.dumps({
+        "problem": "nguyen_5", "arm": "ppo+elite", "seed": 42,
+        "problem_meta": {"n_train": 20},
+        "best": {"expression": top[0]["expression"], "train_r2": 0.9995, "complexity": 22, "symbolic_match": False},
+        "top": top,
+    }), encoding="utf-8")
+    df = analysis.offline_bic_summary(tmp_path)
+    assert len(df) == 1 and bool(df.iloc[0]["changed"]) is True and int(df.iloc[0]["delta_complexity"]) == -13
+
