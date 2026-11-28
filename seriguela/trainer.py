@@ -360,7 +360,8 @@ def _finalize(cfg, prov, policy, problem, evaluator, best, best_step, history, s
         "counters": {"steps": len(history), "samples": samples_total, "unique_evals": unique_evals,
                      "update_tokens": update_tokens, "seconds": seconds},
         "best": best_record, "final_policy": final_policy,
-        "top": [{"expression": e.expression, "train_r2": e.r2, "train_reward": e.reward,
+        "top": [{"expression": e.expression, "constants": list(e.constants),
+                 "train_r2": e.r2, "train_reward": e.reward,
                  "complexity": e.complexity} for e in found[:cfg.top_k]],
         "history": history,
     })

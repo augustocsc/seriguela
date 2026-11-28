@@ -55,9 +55,12 @@ Saldo inicial: **`600.00 CU`** (L4 medida a **`2.33 CU/h`**).
 
 ---
 
-## 3. Próximos passos (Pronto para Congelamento → G3)
-1. **Pré-congelamento (1 linha em `trainer.py`):** incluir `"constants": list(e.constants)` nos registros de `top` para habilitar avaliação offline de BIC também sob `--const_mode fit`.
-2. **Estratificação do painel confirmatório G3 (custo `0 CU`):** usar `results/phase_1b` (122 problemas SRBench já avaliados com `bon` Base Infix) para estratificar Feynman/Strogatz por dificuldade (`fácil` / `médio` / `difícil`), sortear com seed fixa (`2026`) e commitar a lista congelada antes de iniciar o G3.
-3. **Dimensionamento de orçamento (`508.17 CU` restantes):**
-   - Com `steps=100`, `batch=512`, `lr=3e-5`, `reward=nrmse`, `const_mode=fit`, `max_train=1000`, os 7 braços (`bon`, `ppo`, `ppo+elite`, `ppo+random`, `rspg`, `rspg+elite`, `rspg+random`) × `M = 20` problemas × `5` seeds pareadas (`700` runs) cabem em `~350–390 CU`, deixando `~120–150 CU` para o **G4** (campeão no SRBench + ruído `0.01` + PySR em CPU).
-4. **Rodar G3 confirmatório → `seriguela.analysis` (`H1`–`H4` com Holm-Bonferroni) → G4 → finalizar Capítulos 3–5 da dissertação.**
+## 3. Congelamento do Protocolo → G3 Confirmatório ([g3_confirmatory.json](../../campaigns/g3_confirmatory.json))
+- **Painel estratificado (`M = 20`, sorteado com `seed = 2026` sobre 110 elegíveis de `results/phase_1b`, custo `0 CU`):**
+  - *Easy (6):* `feynman_II_11_27`, `feynman_II_13_34`, `feynman_I_13_4`, `feynman_I_43_16`, `feynman_I_48_2`, `strogatz_barmag1`
+  - *Medium (7):* `feynman_III_7_38`, `feynman_III_9_52`, `feynman_II_2_42`, `feynman_I_18_12`, `feynman_I_32_17`, `feynman_I_34_14`, `feynman_I_47_23`
+  - *Hard (7):* `feynman_II_34_29a`, `feynman_II_4_23`, `feynman_I_12_11`, `feynman_I_12_2`, `feynman_I_27_6`, `feynman_I_44_4`, `strogatz_barmag2`
+- **Protocolo congelado:** 7 braços (`bon`, `ppo`, `ppo+elite`, `ppo+random`, `rspg`, `rspg+elite`, `rspg+random`) × 20 problemas × 5 seeds pareadas (`42, 123, 456, 789, 1011`) = **700 runs**; `reward=nrmse`, `lr=3e-5`, `steps=100`, `batch=512`, `update_mb=32`, `const_mode=fit`, `max_train=1000`.
+- **Orçamento projetado:** ~`358 CU` para os 700 runs do G3 (dentro dos `508.17 CU` restantes), reservando ~`150 CU` para o **G4** (campeão no SRBench + ruído `0.01` + seleção offline por BIC + PySR CPU).
+- **Pré-congelamento aplicado:** `"constants"` adicionado aos itens de `top` em `seriguela/trainer.py`.
+- **Próximos passos:** executar G3 em blocos de `24 CU` (~10h L4, com sync incremental e retomada automática) → `seriguela.analysis` (`H1`–`H4` com Holm-Bonferroni) → G4 → finalizar Capítulos 3–5 da dissertação.
