@@ -85,16 +85,23 @@ def _nguyen(name: str, seed: int, variant: str, test_scale: float) -> Problem:
 
 
 def _download(name: str, csv_path: Path) -> None:
+    import os
     import pandas as pd
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    gz_path = csv_path.with_suffix(".tsv.gz")
-    urllib.request.urlretrieve(PMLB_URL.format(name=name), gz_path)
-    with gzip.open(gz_path, "rb") as src, open(csv_path.with_suffix(".tsv"), "wb") as dst:
-        shutil.copyfileobj(src, dst)
-    frame = pd.read_csv(csv_path.with_suffix(".tsv"), sep="\t")
-    frame.to_csv(csv_path, index=False)
-    gz_path.unlink()
-    csv_path.with_suffix(".tsv").unlink()
+    pid = os.getpid()
+    gz_path = csv_path.with_name(f"{csv_path.stem}.{pid}.tsv.gz")
+    tsv_path = csv_path.with_name(f"{csv_path.stem}.{pid}.tsv")
+    tmp_csv = csv_path.with_name(f"{csv_path.stem}.{pid}.csv.tmp")
+    try:
+        urllib.request.urlretrieve(PMLB_URL.format(name=name), gz_path)
+        with gzip.open(gz_path, "rb") as src, open(tsv_path, "wb") as dst:
+            shutil.copyfileobj(src, dst)
+        frame = pd.read_csv(tsv_path, sep="\t")
+        frame.to_csv(tmp_csv, index=False)
+        os.replace(tmp_csv, csv_path)
+    finally:
+        for p in (gz_path, tsv_path, tmp_csv):
+            p.unlink(missing_ok=True)
 
 
 def _normalize_truth(equation: str, columns) -> str:
