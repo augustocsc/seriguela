@@ -124,3 +124,23 @@ def test_run_campaign_detached_poll_survives_websocket_drop_and_resumes_local(tm
     assert any(c[0] == "upload" and c[-1] == "/content/seed_results.tgz" for c in calls)
     assert sum(1 for c in calls if c[0] == "download" and c[-2] == "/content/results_v3.tgz") >= 2
     assert any(c[:3] == ["stop", "-s", colab.SESSION_DEFAULT] for c in calls)
+
+
+def test_loop_campaign_stops_when_min_balance_reached(tmp_path, monkeypatch):
+    monkeypatch.setattr(colab, "REPO", tmp_path)
+    (tmp_path / "campaigns").mkdir()
+    camp_path = tmp_path / "campaigns" / "mini.json"
+    camp_path.write_text(json.dumps({
+        "name": "mini",
+        "out": "results/v3/mini",
+        "cells": [{"problems": ["nguyen_1"], "algos": ["bon"], "seeds": [0]}],
+    }), encoding="utf-8")
+
+    def low_balance_runner(cmd, timeout=60):
+        out = "Current balance: 50.00 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+        return subprocess.CompletedProcess(cmd, 0, stdout=out, stderr="")
+
+    res = colab.loop_campaign(str(camp_path), budget_cu=24.0, min_balance_cu=70.0,
+                              git_push=False, cooldown_s=0.0, runner=low_balance_runner)
+    assert res["outcome"] == "min_balance_reached" and res["blocks"] == 0
+

@@ -1,0 +1,16 @@
+{
+ "name": "g2_dev_panel",
+ "updated": "2026-11-28T18:05:52+00:00",
+ "elapsed_h": 9.0846,
+ "max_hours": 9.192,
+ "parallel": 2,
+ "total": 60,
+ "done": 60,
+ "running": [],
+ "pending": 0,
+ "failures": [],
+ "mean_run_seconds": 2964.281236355955,
+ "eta_h": 0.0,
+ "finished": true,
+ "reason": "complete"
+}

@@ -1,0 +1,23 @@
+{
+ "name": "g1_timing",
+ "updated": "2026-11-25T20:36:27+00:00",
+ "elapsed_h": 0.1917,
+ "max_hours": 1.896,
+ "parallel": 2,
+ "total": 4,
+ "done": 2,
+ "running": [],
+ "pending": 0,
+ "failures": [
+  {
+   "run": "nguyen_1/ppo+elite/seed_0",
+   "exit_code": 1,
+   "tripwire": false,
+   "log": "results/v3/g1_timing/logs/nguyen_1__ppo+elite__seed_0.log"
+  }
+ ],
+ "mean_run_seconds": 322.543873667717,
+ "eta_h": 0.0,
+ "finished": true,
+ "reason": "failure"
+}

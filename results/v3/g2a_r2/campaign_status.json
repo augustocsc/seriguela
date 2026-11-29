@@ -1,0 +1,16 @@
+{
+ "name": "g2a_r2",
+ "updated": "2026-11-27T12:57:49+00:00",
+ "elapsed_h": 2.217,
+ "max_hours": 3.183,
+ "parallel": 2,
+ "total": 12,
+ "done": 12,
+ "running": [],
+ "pending": 0,
+ "failures": [],
+ "mean_run_seconds": 3986.8174466490746,
+ "eta_h": 0.0,
+ "finished": true,
+ "reason": "complete"
+}

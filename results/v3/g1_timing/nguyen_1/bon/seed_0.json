@@ -1,0 +1,792 @@
+{
+ "schema_version": 3,
+ "status": "ok",
+ "arm": "bon",
+ "problem": "nguyen_1",
+ "seed": 0,
+ "truth": "x_1**3 + x_1**2 + x_1",
+ "provenance": {
+  "commit": "ce5bf97d5483c82fad444c2c9e54f40dbb9613b4",
+  "dirty": false,
+  "config_hash": "6363fe4c599cbec4",
+  "data_hash": "f29cb5ff2534e4d8",
+  "started": "2026-11-25T20:25:04+00:00",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "gpu": "NVIDIA L4",
+  "versions": {
+   "torch": "2.14.1+cu130",
+   "transformers": "5.22.1",
+   "peft": "0.21.2",
+   "numpy": "2.4.6",
+   "sympy": "1.14.0"
+  },
+  "finished": "2026-11-25T20:30:03+00:00"
+ },
+ "config": {
+  "problem": "nguyen_1",
+  "seed": 0,
+  "algo": "bon",
+  "replay": "none",
+  "steps": 20,
+  "batch": 1024,
+  "model": "augustocsc/gpt2_base_infix_682k",
+  "base_model": "gpt2",
+  "t_max": 1.0,
+  "t_min": 0.5,
+  "reward": "r2",
+  "const_mode": "one",
+  "invalid_reward": 0.0,
+  "nguyen_variant": "canonical",
+  "test_scale": 1.0,
+  "max_train": 10000,
+  "noise": 0.0,
+  "lr": 5e-06,
+  "epochs": 0,
+  "entropy_coef": 0.0,
+  "kl_ref_coef": 0.0,
+  "clip_eps": 0.2,
+  "max_kl": 0.02,
+  "max_grad_norm": 0.5,
+  "risk_epsilon": 0.05,
+  "update_mb": 64,
+  "replay_ratio": 0.2,
+  "buffer_size": 1000,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "max_new_tokens": 64,
+  "gen_batch": 256,
+  "sample_tol": 0.001,
+  "validity_floor": 0.02,
+  "validity_patience": 20,
+  "ref_check_every": 10,
+  "ref_check_n": 5,
+  "final_samples": 0,
+  "top_k": 50
+ },
+ "problem_meta": {
+  "family": "nguyen",
+  "variant": "canonical",
+  "domain": [
+   -1,
+   1,
+   20
+  ],
+  "test_domain": [
+   -1.0,
+   1.0
+  ]
+ },
+ "counters": {
+  "steps": 20,
+  "samples": 20480,
+  "unique_evals": 16014,
+  "update_tokens": 0,
+  "seconds": 266.8133010864258
+ },
+ "best": {
+  "expression": "x_1 + x_1*(x_1 + C)*sin(x_1)",
+  "constants": [
+   1.0
+  ],
+  "train_r2": 0.9968710314790588,
+  "train_reward": 0.9968710314790588,
+  "complexity": 14,
+  "step_found": 16,
+  "test_r2": 0.9943856712394278,
+  "symbolic_match": false
+ },
+ "final_policy": {
+  "samples": 1024,
+  "temperature": 0.5,
+  "valid_rate": 0.8173828125,
+  "mean_reward": 0.1672277132784562,
+  "solved_frac": 0.0,
+  "unique_frac": 0.86328125,
+  "kl_from_prior_per_token": 0.0
+ },
+ "top": [
+  {
+   "expression": "x_1 + x_1*(x_1 + C)*sin(x_1)",
+   "train_r2": 0.9968710314790588,
+   "train_reward": 0.9968710314790588,
+   "complexity": 14
+  },
+  {
+   "expression": "C*exp(tan(x_1)) - C",
+   "train_r2": 0.9840265975517677,
+   "train_reward": 0.9840265975517677,
+   "complexity": 11
+  },
+  {
+   "expression": "sqrt(exp(x_1 + C))*x_1",
+   "train_r2": 0.9801301713712266,
+   "train_reward": 0.9801301713712266,
+   "complexity": 11
+  },
+  {
+   "expression": "x_1/(sqrt(C - x_1)**C)",
+   "train_r2": 0.9738884533464638,
+   "train_reward": 0.9738884533464638,
+   "complexity": 13
+  },
+  {
+   "expression": "x_1 + C*x_1*x_1*exp(x_1)",
+   "train_r2": 0.9643596842483722,
+   "train_reward": 0.9643596842483722,
+   "complexity": 12
+  },
+  {
+   "expression": "C*x_1*x_1*exp(x_1) + x_1",
+   "train_r2": 0.9643596842483722,
+   "train_reward": 0.9643596842483722,
+   "complexity": 12
+  },
+  {
+   "expression": "C*x_1*x_1*exp(x_1) + x_1**C",
+   "train_r2": 0.9643596842483722,
+   "train_reward": 0.9643596842483722,
+   "complexity": 15
+  },
+  {
+   "expression": "x_1**C*x_1*exp(x_1) + asin(x_1)",
+   "train_r2": 0.9637339921168364,
+   "train_reward": 0.9637339921168364,
+   "complexity": 16
+  },
+  {
+   "expression": "exp(x_1)*asin(x_1)",
+   "train_r2": 0.9606873138989276,
+   "train_reward": 0.9606873138989276,
+   "complexity": 9
+  },
+  {
+   "expression": "exp(x_1**C)*asin(x_1)",
+   "train_r2": 0.9606873138989276,
+   "train_reward": 0.9606873138989276,
+   "complexity": 12
+  },
+  {
+   "expression": "x_1 + exp(x_1 - C)*tan(x_1)",
+   "train_r2": 0.9596400856608625,
+   "train_reward": 0.9596400856608625,
+   "complexity": 13
+  },
+  {
+   "expression": "sin(x_1**C*x_1) + tan(x_1)",
+   "train_r2": 0.9589960568768136,
+   "train_reward": 0.9589960568768136,
+   "complexity": 14
+  },
+  {
+   "expression": "C*(sin(C*x_1 - C) + C*(x_1 + C)**C)",
+   "train_r2": 0.9587376222474242,
+   "train_reward": 0.9587376222474242,
+   "complexity": 23
+  },
+  {
+   "expression": "tan(x_1 - C*cos(x_1) + C)",
+   "train_r2": 0.957441039697151,
+   "train_reward": 0.957441039697151,
+   "complexity": 13
+  },
+  {
+   "expression": "C*tan((x_1 - cos(x_1)) + C)",
+   "train_r2": 0.957441039697151,
+   "train_reward": 0.957441039697151,
+   "complexity": 15
+  },
+  {
+   "expression": "tan(C*(x_1 + C)**C - cos(x_1))",
+   "train_r2": 0.957441039697151,
+   "train_reward": 0.957441039697151,
+   "complexity": 18
+  },
+  {
+   "expression": "log(x_1*x_1 + C) + tan(x_1)",
+   "train_r2": 0.9552706640554057,
+   "train_reward": 0.9552706640554057,
+   "complexity": 13
+  },
+  {
+   "expression": "exp(asin(x_1)) - C",
+   "train_r2": 0.9498336883162856,
+   "train_reward": 0.9498336883162856,
+   "complexity": 9
+  },
+  {
+   "expression": "C*x_1 + exp(x_1 - C)*asin(x_1)",
+   "train_r2": 0.949457596323379,
+   "train_reward": 0.949457596323379,
+   "complexity": 15
+  },
+  {
+   "expression": "x_1*x_1 + tan(x_1)",
+   "train_r2": 0.9476640431182533,
+   "train_reward": 0.9476640431182533,
+   "complexity": 8
+  },
+  {
+   "expression": "x_1**C*x_1 + tan(x_1)",
+   "train_r2": 0.9476640431182533,
+   "train_reward": 0.9476640431182533,
+   "complexity": 11
+  },
+  {
+   "expression": "x_1*x_1**C + tan(x_1)",
+   "train_r2": 0.9476640431182533,
+   "train_reward": 0.9476640431182533,
+   "complexity": 11
+  },
+  {
+   "expression": "C*x_1*x_1**C + tan(x_1)",
+   "train_r2": 0.9476640431182533,
+   "train_reward": 0.9476640431182533,
+   "complexity": 13
+  },
+  {
+   "expression": "x_1**C*x_1 + tan(C*x_1)",
+   "train_r2": 0.9476640431182533,
+   "train_reward": 0.9476640431182533,
+   "complexity": 13
+  },
+  {
+   "expression": "C*x_1*x_1 + tan(x_1**C)",
+   "train_r2": 0.9476640431182533,
+   "train_reward": 0.9476640431182533,
+   "complexity": 13
+  },
+  {
+   "expression": "x_1 - x_1 + C*x_1*x_1 + tan(x_1)",
+   "train_r2": 0.9476640431182533,
+   "train_reward": 0.9476640431182533,
+   "complexity": 14
+  },
+  {
+   "expression": "x_1 + x_1*(x_1 - C) + tan(x_1)",
+   "train_r2": 0.9476640431182533,
+   "train_reward": 0.9476640431182533,
+   "complexity": 14
+  },
+  {
+   "expression": "x_1**C*x_1**C + tan(x_1)",
+   "train_r2": 0.9476640431182533,
+   "train_reward": 0.9476640431182533,
+   "complexity": 14
+  },
+  {
+   "expression": "x_1 + (sin(sin(x_1 - C)**C)) + C",
+   "train_r2": 0.9468773497187908,
+   "train_reward": 0.9468773497187908,
+   "complexity": 18
+  },
+  {
+   "expression": "C*x_1 + sin(x_1*(x_1 + C))",
+   "train_r2": 0.9467168057265457,
+   "train_reward": 0.9467168057265457,
+   "complexity": 14
+  },
+  {
+   "expression": "x_1 + (x_1 + C)*sin(x_1)",
+   "train_r2": 0.9463449456006351,
+   "train_reward": 0.9463449456006351,
+   "complexity": 12
+  },
+  {
+   "expression": "x_1 + C*(x_1 + C)*sin(x_1)",
+   "train_r2": 0.9463449456006351,
+   "train_reward": 0.9463449456006351,
+   "complexity": 14
+  },
+  {
+   "expression": "C*x_1 + (x_1 + C)*sin(x_1)",
+   "train_r2": 0.9463449456006351,
+   "train_reward": 0.9463449456006351,
+   "complexity": 14
+  },
+  {
+   "expression": "x_1 + x_1*cos(x_1 - C)",
+   "train_r2": 0.945768122306803,
+   "train_reward": 0.945768122306803,
+   "complexity": 10
+  },
+  {
+   "expression": "C*x_1 + x_1*cos(x_1 - C)",
+   "train_r2": 0.945768122306803,
+   "train_reward": 0.945768122306803,
+   "complexity": 12
+  },
+  {
+   "expression": "x_1 + C*x_1*(cos(C*x_1 - C)**C)",
+   "train_r2": 0.945768122306803,
+   "train_reward": 0.945768122306803,
+   "complexity": 19
+  },
+  {
+   "expression": "exp(x_1)*tan(x_1)",
+   "train_r2": 0.9453136649137043,
+   "train_reward": 0.9453136649137043,
+   "complexity": 9
+  },
+  {
+   "expression": "exp(x_1**C)*tan(x_1)",
+   "train_r2": 0.9453136649137043,
+   "train_reward": 0.9453136649137043,
+   "complexity": 12
+  },
+  {
+   "expression": "tan(x_1)**C*exp(C*x_1)",
+   "train_r2": 0.9453136649137043,
+   "train_reward": 0.9453136649137043,
+   "complexity": 14
+  },
+  {
+   "expression": "x_1 + (x_1 + C)*(x_1 + C*cos(x_1) - C)**C",
+   "train_r2": 0.945074581043646,
+   "train_reward": 0.945074581043646,
+   "complexity": 23
+  },
+  {
+   "expression": "x_1 + x_1**C*sin(x_1 + C)",
+   "train_r2": 0.9443957419591817,
+   "train_reward": 0.9443957419591817,
+   "complexity": 13
+  },
+  {
+   "expression": "x_1 + (x_1 + C)*log(x_1 + C)",
+   "train_r2": 0.943554704815569,
+   "train_reward": 0.943554704815569,
+   "complexity": 14
+  },
+  {
+   "expression": "sin(x_1 - C)**C + C*exp(x_1)",
+   "train_r2": 0.9433743668393179,
+   "train_reward": 0.9433743668393179,
+   "complexity": 16
+  },
+  {
+   "expression": "x_1*x_1 + x_1 + sin(x_1)",
+   "train_r2": 0.9420455394831447,
+   "train_reward": 0.9420455394831447,
+   "complexity": 10
+  },
+  {
+   "expression": "x_1*x_1 + C*x_1 + sin(x_1)",
+   "train_r2": 0.9420455394831447,
+   "train_reward": 0.9420455394831447,
+   "complexity": 12
+  },
+  {
+   "expression": "C*x_1**C*x_1 + x_1 + sin(x_1)",
+   "train_r2": 0.9420455394831447,
+   "train_reward": 0.9420455394831447,
+   "complexity": 15
+  },
+  {
+   "expression": "C*sin(C*x_1 - C) + sin(x_1) + C",
+   "train_r2": 0.941514989292496,
+   "train_reward": 0.941514989292496,
+   "complexity": 17
+  },
+  {
+   "expression": "x_1*(x_1 + cos(x_1) + C)",
+   "train_r2": 0.9400758911281863,
+   "train_reward": 0.9400758911281863,
+   "complexity": 12
+  },
+  {
+   "expression": "x_1 + x_1*(x_1 + cos(x_1))",
+   "train_r2": 0.9400758911281863,
+   "train_reward": 0.9400758911281863,
+   "complexity": 12
+  },
+  {
+   "expression": "C*x_1*(x_1 + cos(x_1) + C)",
+   "train_r2": 0.9400758911281863,
+   "train_reward": 0.9400758911281863,
+   "complexity": 14
+  }
+ ],
+ "history": [
+  {
+   "step": 0,
+   "temperature": 1.0,
+   "valid_rate": 0.4755859375,
+   "mean_reward": 0.07174605241416801,
+   "max_reward": 0.9587376222474242,
+   "zero_reward_frac": 0.8505859375,
+   "unique_frac": 0.994140625,
+   "best_r2": 0.9587376222474242,
+   "best_reward": 0.9587376222474242,
+   "n_replay": 0,
+   "samples_total": 1024,
+   "unique_evals": 1018,
+   "update_tokens": 0,
+   "sample_drift": 3.170967102050781e-05,
+   "seconds": 16.27248501777649,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 1,
+   "temperature": 0.9969220851487844,
+   "valid_rate": 0.4716796875,
+   "mean_reward": 0.06604625169743455,
+   "max_reward": 0.9453136649137043,
+   "zero_reward_frac": 0.865234375,
+   "unique_frac": 0.9912109375,
+   "best_r2": 0.9587376222474242,
+   "best_reward": 0.9587376222474242,
+   "n_replay": 0,
+   "samples_total": 2048,
+   "unique_evals": 2024,
+   "update_tokens": 0,
+   "sample_drift": 3.337860107421875e-05,
+   "seconds": 14.556679487228394,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 2,
+   "temperature": 0.9877641290737884,
+   "valid_rate": 0.5048828125,
+   "mean_reward": 0.07654871809049793,
+   "max_reward": 0.9606873138989276,
+   "zero_reward_frac": 0.841796875,
+   "unique_frac": 0.9970703125,
+   "best_r2": 0.9606873138989276,
+   "best_reward": 0.9606873138989276,
+   "n_replay": 0,
+   "samples_total": 3072,
+   "unique_evals": 3026,
+   "update_tokens": 0,
+   "sample_drift": 2.574920654296875e-05,
+   "seconds": 15.693755388259888,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 3,
+   "temperature": 0.972751631047092,
+   "valid_rate": 0.494140625,
+   "mean_reward": 0.08165424801562847,
+   "max_reward": 0.9453136649137043,
+   "zero_reward_frac": 0.845703125,
+   "unique_frac": 0.9931640625,
+   "best_r2": 0.9606873138989276,
+   "best_reward": 0.9606873138989276,
+   "n_replay": 0,
+   "samples_total": 4096,
+   "unique_evals": 4022,
+   "update_tokens": 0,
+   "sample_drift": 3.719329833984375e-05,
+   "seconds": 15.307170152664185,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 4,
+   "temperature": 0.9522542485937369,
+   "valid_rate": 0.513671875,
+   "mean_reward": 0.06812501746071026,
+   "max_reward": 0.9476640431182533,
+   "zero_reward_frac": 0.8642578125,
+   "unique_frac": 0.990234375,
+   "best_r2": 0.9606873138989276,
+   "best_reward": 0.9606873138989276,
+   "n_replay": 0,
+   "samples_total": 5120,
+   "unique_evals": 4999,
+   "update_tokens": 0,
+   "sample_drift": 3.170967102050781e-05,
+   "seconds": 13.226069927215576,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 5,
+   "temperature": 0.9267766952966369,
+   "valid_rate": 0.5390625,
+   "mean_reward": 0.07870841563282559,
+   "max_reward": 0.957441039697151,
+   "zero_reward_frac": 0.8359375,
+   "unique_frac": 0.9892578125,
+   "best_r2": 0.9606873138989276,
+   "best_reward": 0.9606873138989276,
+   "n_replay": 0,
+   "samples_total": 6144,
+   "unique_evals": 5958,
+   "update_tokens": 0,
+   "sample_drift": 3.910064697265625e-05,
+   "seconds": 14.112131595611572,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 6,
+   "temperature": 0.8969463130731183,
+   "valid_rate": 0.546875,
+   "mean_reward": 0.08755722788503514,
+   "max_reward": 0.9606873138989276,
+   "zero_reward_frac": 0.830078125,
+   "unique_frac": 0.9921875,
+   "best_r2": 0.9606873138989276,
+   "best_reward": 0.9606873138989276,
+   "n_replay": 0,
+   "samples_total": 7168,
+   "unique_evals": 6920,
+   "update_tokens": 0,
+   "sample_drift": 3.886222839355469e-05,
+   "seconds": 14.316397666931152,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 7,
+   "temperature": 0.8634976249348867,
+   "valid_rate": 0.5810546875,
+   "mean_reward": 0.09981286469370931,
+   "max_reward": 0.9420455394831447,
+   "zero_reward_frac": 0.80078125,
+   "unique_frac": 0.990234375,
+   "best_r2": 0.9606873138989276,
+   "best_reward": 0.9606873138989276,
+   "n_replay": 0,
+   "samples_total": 8192,
+   "unique_evals": 7857,
+   "update_tokens": 0,
+   "sample_drift": 3.743171691894531e-05,
+   "seconds": 14.573985815048218,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 8,
+   "temperature": 0.8272542485937369,
+   "valid_rate": 0.59375,
+   "mean_reward": 0.10581095526064592,
+   "max_reward": 0.9476640431182533,
+   "zero_reward_frac": 0.80859375,
+   "unique_frac": 0.98046875,
+   "best_r2": 0.9606873138989276,
+   "best_reward": 0.9606873138989276,
+   "n_replay": 0,
+   "samples_total": 9216,
+   "unique_evals": 8765,
+   "update_tokens": 0,
+   "sample_drift": 4.839897155761719e-05,
+   "seconds": 12.372727155685425,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 9,
+   "temperature": 0.7891086162600578,
+   "valid_rate": 0.658203125,
+   "mean_reward": 0.10765927771435446,
+   "max_reward": 0.9738884533464638,
+   "zero_reward_frac": 0.7919921875,
+   "unique_frac": 0.98046875,
+   "best_r2": 0.9738884533464638,
+   "best_reward": 0.9738884533464638,
+   "n_replay": 0,
+   "samples_total": 10240,
+   "unique_evals": 9652,
+   "update_tokens": 0,
+   "sample_drift": 4.553794860839844e-05,
+   "seconds": 13.274644136428833,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 10,
+   "temperature": 0.75,
+   "valid_rate": 0.6513671875,
+   "mean_reward": 0.10602891115584882,
+   "max_reward": 0.9329469954826868,
+   "zero_reward_frac": 0.79296875,
+   "unique_frac": 0.9794921875,
+   "best_r2": 0.9738884533464638,
+   "best_reward": 0.9738884533464638,
+   "n_replay": 0,
+   "samples_total": 11264,
+   "unique_evals": 10513,
+   "update_tokens": 0,
+   "sample_drift": 3.814697265625e-05,
+   "seconds": 12.754692792892456,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 11,
+   "temperature": 0.7108913837399422,
+   "valid_rate": 0.6875,
+   "mean_reward": 0.11958853313504647,
+   "max_reward": 0.9643596842483722,
+   "zero_reward_frac": 0.7626953125,
+   "unique_frac": 0.966796875,
+   "best_r2": 0.9738884533464638,
+   "best_reward": 0.9738884533464638,
+   "n_replay": 0,
+   "samples_total": 12288,
+   "unique_evals": 11311,
+   "update_tokens": 0,
+   "sample_drift": 3.600120544433594e-05,
+   "seconds": 13.759337663650513,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 12,
+   "temperature": 0.6727457514062631,
+   "valid_rate": 0.7216796875,
+   "mean_reward": 0.1254164935881419,
+   "max_reward": 0.9476640431182533,
+   "zero_reward_frac": 0.7587890625,
+   "unique_frac": 0.95703125,
+   "best_r2": 0.9738884533464638,
+   "best_reward": 0.9738884533464638,
+   "n_replay": 0,
+   "samples_total": 13312,
+   "unique_evals": 12071,
+   "update_tokens": 0,
+   "sample_drift": 6.413459777832031e-05,
+   "seconds": 11.246405124664307,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 13,
+   "temperature": 0.6365023750651133,
+   "valid_rate": 0.73046875,
+   "mean_reward": 0.13134168419422992,
+   "max_reward": 0.9643596842483722,
+   "zero_reward_frac": 0.76953125,
+   "unique_frac": 0.9619140625,
+   "best_r2": 0.9738884533464638,
+   "best_reward": 0.9738884533464638,
+   "n_replay": 0,
+   "samples_total": 14336,
+   "unique_evals": 12800,
+   "update_tokens": 0,
+   "sample_drift": 6.270408630371094e-05,
+   "seconds": 12.821229934692383,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 14,
+   "temperature": 0.6030536869268818,
+   "valid_rate": 0.771484375,
+   "mean_reward": 0.14523356288917227,
+   "max_reward": 0.9840265975517677,
+   "zero_reward_frac": 0.728515625,
+   "unique_frac": 0.9384765625,
+   "best_r2": 0.9840265975517677,
+   "best_reward": 0.9840265975517677,
+   "n_replay": 0,
+   "samples_total": 15360,
+   "unique_evals": 13458,
+   "update_tokens": 0,
+   "sample_drift": 6.079673767089844e-05,
+   "seconds": 12.337553977966309,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 15,
+   "temperature": 0.5732233047033631,
+   "valid_rate": 0.7880859375,
+   "mean_reward": 0.15949268116209753,
+   "max_reward": 0.9643596842483722,
+   "zero_reward_frac": 0.7060546875,
+   "unique_frac": 0.9208984375,
+   "best_r2": 0.9840265975517677,
+   "best_reward": 0.9840265975517677,
+   "n_replay": 0,
+   "samples_total": 16384,
+   "unique_evals": 14070,
+   "update_tokens": 0,
+   "sample_drift": 4.6133995056152344e-05,
+   "seconds": 12.343336343765259,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 16,
+   "temperature": 0.5477457514062631,
+   "valid_rate": 0.78125,
+   "mean_reward": 0.15106595973318956,
+   "max_reward": 0.9968710314790588,
+   "zero_reward_frac": 0.7158203125,
+   "unique_frac": 0.8935546875,
+   "best_r2": 0.9968710314790588,
+   "best_reward": 0.9968710314790588,
+   "n_replay": 0,
+   "samples_total": 17408,
+   "unique_evals": 14605,
+   "update_tokens": 0,
+   "sample_drift": 4.744529724121094e-05,
+   "seconds": 11.357984781265259,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 17,
+   "temperature": 0.527248368952908,
+   "valid_rate": 0.7890625,
+   "mean_reward": 0.1638989520163286,
+   "max_reward": 0.9476640431182533,
+   "zero_reward_frac": 0.7021484375,
+   "unique_frac": 0.888671875,
+   "best_r2": 0.9968710314790588,
+   "best_reward": 0.9968710314790588,
+   "n_replay": 0,
+   "samples_total": 18432,
+   "unique_evals": 15123,
+   "update_tokens": 0,
+   "sample_drift": 7.796287536621094e-05,
+   "seconds": 12.096877813339233,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 18,
+   "temperature": 0.5122358709262116,
+   "valid_rate": 0.8212890625,
+   "mean_reward": 0.1664313743127577,
+   "max_reward": 0.9476640431182533,
+   "zero_reward_frac": 0.697265625,
+   "unique_frac": 0.8642578125,
+   "best_r2": 0.9968710314790588,
+   "best_reward": 0.9968710314790588,
+   "n_replay": 0,
+   "samples_total": 19456,
+   "unique_evals": 15611,
+   "update_tokens": 0,
+   "sample_drift": 5.817413330078125e-05,
+   "seconds": 12.108370780944824,
+   "updated": false,
+   "signal": false
+  },
+  {
+   "step": 19,
+   "temperature": 0.5030779148512156,
+   "valid_rate": 0.8046875,
+   "mean_reward": 0.1695406192631756,
+   "max_reward": 0.9400758911281863,
+   "zero_reward_frac": 0.6943359375,
+   "unique_frac": 0.849609375,
+   "best_r2": 0.9968710314790588,
+   "best_reward": 0.9968710314790588,
+   "n_replay": 0,
+   "samples_total": 20480,
+   "unique_evals": 16014,
+   "update_tokens": 0,
+   "sample_drift": 6.318092346191406e-05,
+   "seconds": 12.281038284301758,
+   "updated": false,
+   "signal": false
+  }
+ ]
+}

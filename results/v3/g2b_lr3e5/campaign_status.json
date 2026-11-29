@@ -1,0 +1,16 @@
+{
+ "name": "g2b_lr3e5",
+ "updated": "2026-11-27T22:46:48+00:00",
+ "elapsed_h": 4.1395,
+ "max_hours": 5.759,
+ "parallel": 2,
+ "total": 8,
+ "done": 8,
+ "running": [],
+ "pending": 0,
+ "failures": [],
+ "mean_run_seconds": 3715.518186599016,
+ "eta_h": 0.0,
+ "finished": true,
+ "reason": "complete"
+}

@@ -225,6 +225,9 @@ run_checked([sys.executable, "-m", "pip", "install", "-q",
              "scipy>=1.11", "pandas>=2.2", "pytest>=8"],
             cwd=REPO_DIR, timeout=900)
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["HF_HOME"] = str(Path(DRIVE_MIRROR) / "_hf_cache" if DRIVE_MIRROR else WORK / "hf_cache")
 gpu_out = run_checked([sys.executable, "-c",
                        "import torch; assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))"],
@@ -392,10 +395,44 @@ def _upload_seed_results(session: str, out_rel: str, tmp_dir: Path, runner: Runn
     return len(existing)
 
 
+def _sync_remote_storage(out_rel: str, campaign_name: str, done_count: int,
+                         git_push: bool = False, rclone_dest: Optional[str] = None) -> Dict[str, bool]:
+    """Persiste resultados fora da máquina local (GitHub e/ou Google Drive via rclone)."""
+    info = {"git_pushed": False, "rclone_synced": False}
+    local_out = REPO / out_rel
+    if not local_out.exists():
+        return info
+    if rclone_dest and shutil.which("rclone"):
+        target = f"{rclone_dest.rstrip('/')}/{out_rel}"
+        rc = subprocess.run(["rclone", "copy", str(local_out), target], cwd=REPO,
+                            capture_output=True, text=True, timeout=600)
+        info["rclone_synced"] = (rc.returncode == 0)
+        if rc.returncode != 0:
+            print(f"[local] aviso: rclone copy falhou: {rc.stderr.strip()[:200]}", flush=True)
+    if git_push:
+        subprocess.run(["git", "add", "--", out_rel], cwd=REPO, check=False)
+        st = subprocess.run(["git", "status", "--porcelain", "--", out_rel], cwd=REPO,
+                            capture_output=True, text=True)
+        if st.stdout.strip():
+            msg = f"results({campaign_name}): sync checkpoint (done={done_count})"
+            cm = subprocess.run(["git", "commit", "-m", msg, "--", out_rel], cwd=REPO,
+                                capture_output=True, text=True)
+            if cm.returncode == 0:
+                ps = subprocess.run(["git", "push", "origin", "HEAD"], cwd=REPO,
+                                    capture_output=True, text=True, timeout=300)
+                info["git_pushed"] = (ps.returncode == 0)
+                if ps.returncode == 0:
+                    print(f"[local] backup remoto Git enviado (done={done_count})", flush=True)
+                else:
+                    print(f"[local] aviso: git push falhou: {ps.stderr.strip()[:200]}", flush=True)
+    return info
+
+
 def run_campaign(campaign_path: str, gpu: str = "L4", budget_cu: float = 10.0,
                  parallel: int = 2, session: str = SESSION_DEFAULT, drive: bool = False,
                  high_mem: bool = False, skip_canary: bool = False, allow_dirty: bool = False,
-                 poll_interval: float = 45.0,
+                 poll_interval: float = 45.0, git_push: bool = False, git_push_every: int = 10,
+                 rclone_dest: Optional[str] = None,
                  runner: RunnerFn = _default_runner) -> Dict:
     """Executa uma campanha no Colab com teto de CUs, sync incremental e desligamento garantido."""
     spec = camp.load(campaign_path)
@@ -418,6 +455,7 @@ def run_campaign(campaign_path: str, gpu: str = "L4", budget_cu: float = 10.0,
 
     summary: Dict = {"session": session, "gpu": gpu, "commit": commit, "campaign": spec["name"]}
     final_synced = False
+    last_remote_pushed = 0
     try:
         active = usage(runner)
         rate = max(active["rate_cu_per_hr"] - before["rate_cu_per_hr"], active["rate_cu_per_hr"])
@@ -442,6 +480,7 @@ def run_campaign(campaign_path: str, gpu: str = "L4", budget_cu: float = 10.0,
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
             resumed = _upload_seed_results(session, spec["out"], tmp_dir, runner)
+            last_remote_pushed = resumed
             if resumed:
                 summary["resumed_local_runs"] = resumed
                 print(f"[local] enviados {resumed} runs concluídos para retomada na VM", flush=True)
@@ -508,6 +547,9 @@ def run_campaign(campaign_path: str, gpu: str = "L4", budget_cu: float = 10.0,
                         last_synced_done = packed_done
                         summary["archive"] = arc
                         print(f"[local] checkpoint sincronizado (done={packed_done}) -> {arc}", flush=True)
+                        if (git_push or rclone_dest) and (packed_done - last_remote_pushed >= max(git_push_every, 1)):
+                            _sync_remote_storage(spec["out"], spec["name"], packed_done, git_push, rclone_dest)
+                            last_remote_pushed = packed_done
 
                 if state.get("summary") is not None:
                     summary.update(state["summary"])
@@ -544,7 +586,59 @@ def run_campaign(campaign_path: str, gpu: str = "L4", budget_cu: float = 10.0,
             summary["active_after_stop"] = after["active_assignments"]
         except Exception:
             pass
+        if git_push or rclone_dest:
+            done_n = len(list((REPO / spec["out"]).rglob("seed_*.json"))) if (REPO / spec["out"]).exists() else 0
+            try:
+                summary.update(_sync_remote_storage(spec["out"], spec["name"], done_n, git_push, rclone_dest))
+            except Exception as exc:
+                print(f"[local] aviso: backup final falhou: {exc}", flush=True)
     return summary
+
+
+def loop_campaign(campaign_path: str, gpu: str = "L4", budget_cu: float = 24.0,
+                  min_balance_cu: float = 40.0, parallel: int = 2, session: str = SESSION_DEFAULT,
+                  skip_canary: bool = True, allow_dirty: bool = False, poll_interval: float = 45.0,
+                  cooldown_s: float = 600.0, git_push: bool = True, git_push_every: int = 10,
+                  rclone_dest: Optional[str] = None, runner: RunnerFn = _default_runner) -> Dict:
+    """Executa blocos sucessivos até fechar a campanha, respeitando piso de CUs e parando em falhas reais."""
+    spec = camp.load(campaign_path)
+    total = len(camp.expand(spec))
+    blocks = 0
+    while True:
+        done_local = len(list((REPO / spec["out"]).rglob("seed_*.json"))) if (REPO / spec["out"]).exists() else 0
+        if done_local >= total:
+            return {"campaign": spec["name"], "outcome": "complete", "done": done_local, "total": total, "blocks": blocks}
+        cur = usage(runner)
+        if cur["balance_cu"] < max(budget_cu, min_balance_cu):
+            return {"campaign": spec["name"], "outcome": "min_balance_reached", "done": done_local,
+                    "total": total, "balance_cu": cur["balance_cu"], "blocks": blocks}
+        blocks += 1
+        try:
+            out = run_campaign(
+                campaign_path, gpu=gpu, budget_cu=budget_cu, parallel=parallel, session=session,
+                skip_canary=(skip_canary if blocks > 1 else skip_canary), allow_dirty=allow_dirty,
+                poll_interval=poll_interval, git_push=git_push, git_push_every=git_push_every,
+                rclone_dest=rclone_dest, runner=runner,
+            )
+            print(json.dumps(out, indent=2, ensure_ascii=False), flush=True)
+        except ColabError as exc:
+            print(f"[loop] erro operacional no bloco {blocks}: {exc} — aguardando {cooldown_s}s", flush=True)
+            if cooldown_s > 0:
+                time.sleep(cooldown_s)
+            continue
+
+        # Se houve falha real de run (tripwire ou crash do modelo), para imediatamente sem gastar CUs!
+        st_file = REPO / spec["out"] / "campaign_status.json"
+        if st_file.exists():
+            st = json.loads(st_file.read_text(encoding="utf-8"))
+            if st.get("failures"):
+                return {"campaign": spec["name"], "outcome": "run_failure", "failures": st["failures"],
+                        "done": st.get("done", done_local), "total": total, "blocks": blocks}
+
+        if out.get("outcome") == "complete":
+            return {**out, "total": total, "blocks": blocks}
+        if cooldown_s > 0:
+            time.sleep(min(60.0, cooldown_s))
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -555,17 +649,26 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_down = sub.add_parser("down")
     p_down.add_argument("-s", "--session", default=SESSION_DEFAULT)
 
-    p_run = sub.add_parser("run")
-    p_run.add_argument("campaign")
-    p_run.add_argument("--gpu", default="L4", choices=["T4", "L4", "G4", "A100", "H100"])
-    p_run.add_argument("--budget_cu", type=float, required=True, help="teto máximo em Compute Units")
-    p_run.add_argument("--parallel", type=int, default=2)
-    p_run.add_argument("-s", "--session", default=SESSION_DEFAULT)
-    p_run.add_argument("--drive", action="store_true", help="espelha resultados no Google Drive")
-    p_run.add_argument("--high_mem", action="store_true")
-    p_run.add_argument("--skip_canary", action="store_true")
-    p_run.add_argument("--allow_dirty", action="store_true", help="apenas para testes locais")
-    p_run.add_argument("--poll_interval", type=float, default=45.0, help="intervalo de polling em segundos")
+    for sub_name in ("run", "loop"):
+        p = sub.add_parser(sub_name)
+        p.add_argument("campaign")
+        p.add_argument("--gpu", default="L4", choices=["T4", "L4", "G4", "A100", "H100"])
+        p.add_argument("--budget_cu", type=float, required=True, help="teto máximo em CUs por bloco")
+        p.add_argument("--parallel", type=int, default=2)
+        p.add_argument("-s", "--session", default=SESSION_DEFAULT)
+        p.add_argument("--drive", action="store_true", help="espelha resultados no Google Drive da VM")
+        p.add_argument("--high_mem", action="store_true")
+        p.add_argument("--skip_canary", action="store_true")
+        p.add_argument("--allow_dirty", action="store_true", help="apenas para testes locais")
+        p.add_argument("--poll_interval", type=float, default=45.0, help="intervalo de polling em segundos")
+        p.add_argument("--git_push", action="store_true", help="commita e dá git push incremental dos resultados")
+        p.add_argument("--git_push_every", type=int, default=10, help="nº de runs novos para git push incremental")
+        p.add_argument("--rclone_dest", help="destino rclone opcional (ex.: gdrive:seriguela_v3)")
+        if sub_name == "loop":
+            p.add_argument("--min_balance_cu", type=float, default=80.0,
+                           help="reserva mínima de CUs para parar antes de zerar (ex.: guardar para G4)")
+            p.add_argument("--cooldown_s", type=float, default=600.0,
+                           help="espera em segundos após erro 503/websocket")
 
     args = parser.parse_args(argv)
     try:
@@ -579,10 +682,22 @@ def main(argv: Optional[List[str]] = None) -> int:
                 args.campaign, gpu=args.gpu, budget_cu=args.budget_cu, parallel=args.parallel,
                 session=args.session, drive=args.drive, high_mem=args.high_mem,
                 skip_canary=args.skip_canary, allow_dirty=args.allow_dirty,
-                poll_interval=args.poll_interval,
+                poll_interval=args.poll_interval, git_push=args.git_push,
+                git_push_every=args.git_push_every, rclone_dest=args.rclone_dest,
             )
             print(json.dumps(out, indent=2, ensure_ascii=False))
             return 0 if out.get("outcome") == "complete" else 1
+        elif args.action == "loop":
+            out = loop_campaign(
+                args.campaign, gpu=args.gpu, budget_cu=args.budget_cu,
+                min_balance_cu=args.min_balance_cu, parallel=args.parallel, session=args.session,
+                skip_canary=args.skip_canary, allow_dirty=args.allow_dirty,
+                poll_interval=args.poll_interval, cooldown_s=args.cooldown_s,
+                git_push=args.git_push, git_push_every=args.git_push_every,
+                rclone_dest=args.rclone_dest,
+            )
+            print(json.dumps(out, indent=2, ensure_ascii=False))
+            return 0 if out.get("outcome") == "complete" else 2
     except ColabError as err:
         print(f"ERRO Colab: {err}", file=sys.stderr)
         return 1
