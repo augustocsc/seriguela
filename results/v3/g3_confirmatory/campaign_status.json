@@ -1,16 +1,18 @@
 {
  "name": "g3_confirmatory",
- "updated": "2026-11-29T21:39:20+00:00",
- "elapsed_h": 0.0042,
+ "updated": "2026-11-29T22:54:16+00:00",
+ "elapsed_h": 1.1085,
  "max_hours": 5.115,
  "parallel": 2,
  "total": 700,
- "done": 67,
- "running": [],
- "pending": 633,
+ "done": 75,
+ "running": [
+  "feynman_I_12_11/bon/seed_42"
+ ],
+ "pending": 624,
  "failures": [],
- "mean_run_seconds": null,
- "eta_h": null,
- "finished": true,
- "reason": "dirty_tree_infra_fixed"
+ "mean_run_seconds": 992.0076864361763,
+ "eta_h": 86.11177833647363,
+ "finished": false,
+ "reason": null
 }
