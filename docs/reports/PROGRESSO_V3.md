@@ -18,6 +18,7 @@ Saldo inicial: **`600.00 CU`** (L4 medida a **`2.33 CU/h`**).
 | 2026-11-27 | `g2b_lr3e5` (`lr=3e-5`, `nrmse`, 8 runs) | `c947922` | **8/8 concluído** | `9.63` | `552.94` | 4,14h de L4, 0 falhas (`Active assignments: 0`) |
 | 2026-11-27/28 | `g2_dev_panel` (bloco 1: 12 reaproveitados + 26 novos) | `0ee8f66` | 38/60 salvos | `23.41` | `529.33` | 10,05h de L4, 0 falhas |
 | 2026-11-28 | `g2_dev_panel` (bloco 2: 22 finais) | `3e4e5a9` | **60/60 concluído** | `21.16` | **`508.17`** | 9,08h de L4, 0 falhas, 0 colapsos (`Active assignments: 0`) |
+| 2026-11-28/29 | `g3_confirmatory` (bloco 1: 40 `bon` com `--const_mode fit`) | `89b7d65` | **Em curso (40/700 salvos)** | `23.68` | **`484.49`** | 10,05h de L4, 0 falhas (`Active assignments: 0`); `bon` ~28,8m/run com L-BFGS-B; Bloco 2 sobe para `--parallel 4` para acelerar `bon` pela metade do custo |
 
 ---
 
