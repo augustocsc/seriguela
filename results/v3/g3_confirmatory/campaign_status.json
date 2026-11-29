@@ -7,23 +7,10 @@
  "total": 700,
  "done": 67,
  "running": [],
- "pending": 631,
- "failures": [
-  {
-   "run": "feynman_II_34_29a/bon/seed_456",
-   "exit_code": 2,
-   "tripwire": true,
-   "log": "results/v3/g3_confirmatory/logs/feynman_II_34_29a__bon__seed_456.log"
-  },
-  {
-   "run": "feynman_II_34_29a/bon/seed_789",
-   "exit_code": 2,
-   "tripwire": true,
-   "log": "results/v3/g3_confirmatory/logs/feynman_II_34_29a__bon__seed_789.log"
-  }
- ],
+ "pending": 633,
+ "failures": [],
  "mean_run_seconds": null,
  "eta_h": null,
  "finished": true,
- "reason": "failure"
+ "reason": "dirty_tree_infra_fixed"
 }
