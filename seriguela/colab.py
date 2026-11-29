@@ -414,12 +414,17 @@ def _sync_remote_storage(out_rel: str, campaign_name: str, done_count: int,
         st = subprocess.run(["git", "status", "--porcelain", "--", out_rel], cwd=REPO,
                             capture_output=True, text=True)
         if st.stdout.strip():
-            msg = f"results({campaign_name}): sync checkpoint (done={done_count})"
+            msg = f"results({campaign_name}): sync checkpoint (done={done_count}) [skip ci]"
             cm = subprocess.run(["git", "commit", "-m", msg, "--", out_rel], cwd=REPO,
                                 capture_output=True, text=True)
             if cm.returncode == 0:
                 ps = subprocess.run(["git", "push", "origin", "HEAD"], cwd=REPO,
                                     capture_output=True, text=True, timeout=300)
+                if ps.returncode != 0:
+                    subprocess.run(["git", "pull", "--rebase", "origin", "HEAD"], cwd=REPO,
+                                   capture_output=True, text=True, timeout=180)
+                    ps = subprocess.run(["git", "push", "origin", "HEAD"], cwd=REPO,
+                                        capture_output=True, text=True, timeout=300)
                 info["git_pushed"] = (ps.returncode == 0)
                 if ps.returncode == 0:
                     print(f"[local] backup remoto Git enviado (done={done_count})", flush=True)
