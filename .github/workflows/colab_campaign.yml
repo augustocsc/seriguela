@@ -1,0 +1,212 @@
+name: Colab Autonomous Campaign (v3)
+
+on:
+  workflow_dispatch:
+    inputs:
+      campaign:
+        description: "Arquivo da campanha"
+        required: false
+        default: "campaigns/g3_confirmatory.json"
+      gpu:
+        description: "GPU no Colab (L4 recomendado)"
+        required: false
+        default: "L4"
+      budget_cu:
+        description: "Teto de CUs deste bloco (~12.5 CU = 5.1h na L4, dentro do limite de 6h do GitHub Actions)"
+        required: false
+        default: "12.5"
+      min_balance_cu:
+        description: "Reserva mínima de CUs (para de rodar antes de consumir esta reserva)"
+        required: false
+        default: "70.0"
+      parallel:
+        description: "Workers em paralelo na GPU (2 é ótimo na L4 com L-BFGS-B)"
+        required: false
+        default: "2"
+      target_branch:
+        description: "Branch onde código v3 e resultados vivem"
+        required: false
+        default: "claude/parecer-academico-analise-d028ed"
+  schedule:
+    # Dispara a cada 2h; com concurrency cancel-in-progress=false, fica 1 job na fila
+    # e emenda o próximo bloco automaticamente assim que o anterior termina!
+    - cron: "7 */2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seriguela-colab-v3
+  cancel-in-progress: false
+
+jobs:
+  colab-block:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHON_KEYRING_BACKEND: "keyrings.alt.file.PlaintextKeyring"
+      CAMPAIGN: ${{ inputs.campaign || 'campaigns/g3_confirmatory.json' }}
+      GPU: ${{ inputs.gpu || 'L4' }}
+      BUDGET_CU: ${{ inputs.budget_cu || '12.5' }}
+      MIN_BALANCE_CU: ${{ inputs.min_balance_cu || '70.0' }}
+      PARALLEL: ${{ inputs.parallel || '2' }}
+      TARGET_BRANCH: ${{ inputs.target_branch || 'claude/parecer-academico-analise-d028ed' }}
+
+    steps:
+      - name: Checkout target branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_branch || 'claude/parecer-academico-analise-d028ed' }}
+          fetch-depth: 0
+
+      - name: Set up Python & uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+
+      - name: Install orchestrator dependencies & google-colab-cli
+        run: |
+          git checkout -B "$TARGET_BRANCH" "origin/$TARGET_BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          uv venv .venv --python 3.12
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+          uv pip install --python .venv/bin/python \
+            torch --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --python .venv/bin/python \
+            "transformers>=4.51" "peft>=0.15" "sympy>=1.13.1" \
+            "scipy>=1.11" "pandas>=2.2" "pytest>=8" tabulate
+
+          uv tool install --with keyrings.alt "google-colab-cli==0.8.0"
+
+      - name: Configure Colab OAuth credentials
+        env:
+          COLAB_TOKEN_RAW: ${{ secrets.COLAB_TOKEN_JSON }}
+        run: |
+          if [ -z "$COLAB_TOKEN_RAW" ]; then
+            echo "ERRO: Secret COLAB_TOKEN_JSON não configurado no repositório!" >&2
+            exit 1
+          fi
+          mkdir -p ~/.config/colab-cli
+          printf '%s' "$COLAB_TOKEN_RAW" > ~/.config/colab-cli/token.json
+          chmod 600 ~/.config/colab-cli/token.json
+          colab usage
+
+      - name: Check campaign progress, failures & CU floor
+        id: gate
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          from seriguela import campaign as camp, colab
+
+          camp_path = os.environ["CAMPAIGN"]
+          min_bal = float(os.environ["MIN_BALANCE_CU"])
+          budget = float(os.environ["BUDGET_CU"])
+
+          spec = camp.load(camp_path)
+          tasks = camp.expand(spec)
+          out_dir = Path(spec["out"])
+          done = len(list(out_dir.rglob("seed_*.json"))) if out_dir.exists() else 0
+          total = len(tasks)
+          print(f"[gate] Progresso atual de {spec['name']}: {done}/{total}")
+
+          gh_out = Path(os.environ["GITHUB_OUTPUT"])
+          if done >= total:
+              print("[gate] Campanha 100% concluída! Nada a rodar na GPU.")
+              with gh_out.open("a") as f:
+                  f.write("should_run=false\nis_complete=true\n")
+              sys.exit(0)
+
+          st_file = out_dir / "campaign_status.json"
+          if st_file.exists():
+              st = json.loads(st_file.read_text(encoding="utf-8"))
+              if st.get("failures"):
+                  print(f"[gate] Há falhas registradas em {st_file}: {st['failures']} — abortando para não gastar CUs!", file=sys.stderr)
+                  with gh_out.open("a") as f:
+                      f.write("should_run=false\nis_complete=false\n")
+                  sys.exit(2)
+
+          u = colab.usage()
+          print(f"[gate] Saldo Colab: {u['balance_cu']:.2f} CU (mínimo={min_bal:.2f} CU, bloco={budget:.2f} CU)")
+          if u["balance_cu"] < max(min_bal, budget):
+              print("[gate] Reserva mínima de CUs atingida — pausando execução automática.")
+              with gh_out.open("a") as f:
+                  f.write("should_run=false\nis_complete=false\n")
+              sys.exit(0)
+
+          with gh_out.open("a") as f:
+              f.write("should_run=true\nis_complete=false\n")
+          PY
+
+      - name: Run 1 Colab GPU block with incremental Git push
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          set +e
+          python -m seriguela.colab run "$CAMPAIGN" \
+            --gpu "$GPU" \
+            --budget_cu "$BUDGET_CU" \
+            --parallel "$PARALLEL" \
+            --skip_canary \
+            --git_push \
+            --git_push_every 8
+          rc=$?
+          echo "[block] seriguela.colab run encerrou com rc=$rc (rc=1 é esperado quando o bloco para no teto de horas)"
+          # Verifica se parou por falha real de run
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          from seriguela import campaign as camp
+          spec = camp.load(os.environ["CAMPAIGN"])
+          st_file = Path(spec["out"]) / "campaign_status.json"
+          if st_file.exists():
+              st = json.loads(st_file.read_text(encoding="utf-8"))
+              if st.get("failures"):
+                  print("FALHA REAL DE RUN:", st["failures"], file=sys.stderr)
+                  sys.exit(2)
+          PY
+
+      - name: Generate final pre-registered report when campaign finishes
+        if: always()
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          from seriguela import campaign as camp, analysis
+
+          spec = camp.load(os.environ["CAMPAIGN"])
+          total = len(camp.expand(spec))
+          out_dir = Path(spec["out"])
+          done = len(list(out_dir.rglob("seed_*.json"))) if out_dir.exists() else 0
+          if done >= total and spec["name"] == "g3_confirmatory":
+              rep_md = Path("docs/reports/G3_CONFIRMATORY_REPORT.md")
+              rep_json = Path("docs/reports/g3_confirmatory_stats.json")
+              bic_csv = Path("docs/reports/g3_offline_bic.csv")
+              if not rep_md.exists():
+                  subprocess.run([
+                      "python", "-m", "seriguela.analysis", str(out_dir),
+                      "--allow_mixed", "--md", str(rep_md), "--json", str(rep_json)
+                  ], check=True)
+                  df_bic = analysis.offline_bic_summary(out_dir)
+                  df_bic.to_csv(bic_csv, index=False)
+                  print(f"[analysis] Relatório final G3 gerado ({done}/{total})!")
+          PY
+
+      - name: Guaranteed Colab VM shutdown & final Git sync
+        if: always()
+        run: |
+          echo "[teardown] Garantindo desligamento da sessão Colab..."
+          python -m seriguela.colab down || true
+          colab sessions || true
+          colab usage || true
+
+          git add results/v3 docs/reports || true
+          if [ -n "$(git status --porcelain -- results/v3 docs/reports)" ]; then
+            git commit -m "results(actions): final block sync [skip ci]" || true
+            git pull --rebase origin "$TARGET_BRANCH" || true
+            git push origin "HEAD:$TARGET_BRANCH" || true
+          fi
