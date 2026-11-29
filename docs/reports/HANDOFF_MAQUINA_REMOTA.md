@@ -12,6 +12,40 @@
 
 ---
 
+## 0. MODO ATIVO AGORA: GitHub Actions Autônomo (Nuvem 24/7, PC Desligado!)
+
+> **ATENÇÃO PARA QUALQUER AGENTE OU SESSÃO FUTURA:** A campanha **`g3_confirmatory.json`** já está configurada e rodando **automaticamente no GitHub Actions** (`.github/workflows/colab_campaign.yml`, registrado em `main` e operando sobre `claude/parecer-academico-analise-d028ed`). **ANTES de abrir qualquer sessão Colab manual, sempre faça `git pull` e cheque se há um job do GitHub Actions em andamento!**
+
+### Como checar o andamento e puxar os novos resultados (para qualquer agente):
+```bash
+# 1. SEMPRE puxar os commits incrementais feitos pelo GitHub Actions neste branch:
+git fetch origin
+git checkout claude/parecer-academico-analise-d028ed
+git pull --rebase origin claude/parecer-academico-analise-d028ed
+
+# 2. Ver quantos runs de G3 já foram salvos no repositório (de 700):
+python -m seriguela.campaign status campaigns/g3_confirmatory.json
+python -m seriguela.campaign plan campaigns/g3_confirmatory.json
+
+# 3. Checar se há um bloco do GitHub Actions rodando/na fila agora:
+gh run list -R augustocsc/seriguela --workflow colab_campaign.yml -L 5
+# Ver logs ao vivo do job atual:
+# gh run view <RUN_ID> -R augustocsc/seriguela --log
+
+# 4. (Se colab-cli estiver instalado) conferir saldo de CUs e sessões ativas:
+colab usage
+colab sessions
+```
+
+### Como o GitHub Actions funciona sozinho:
+- Dispara por `schedule` (`7 */2 * * *`) + `workflow_dispatch`, com `concurrency: { group: seriguela-colab-v3, cancel-in-progress: false }` (nunca abre 2 sessões simultâneas; emenda blocos seguidos de **`12.5 CU` / ~5,1h** na L4 com `--parallel 2`).
+- A cada **8 runs concluídos** e ao fim de cada bloco (`if: always()`), faz `git commit + git push` automático de `results/v3/` para `claude/parecer-academico-analise-d028ed` e garante `python -m seriguela.colab down` (`colab stop`).
+- Para sozinho quando atingir `700/700` (gerando automaticamente `docs/reports/G3_CONFIRMATORY_REPORT.md` e `g3_offline_bic.csv`), quando o saldo baixar de `--min_balance_cu 70.0`, ou se houver qualquer falha real de run (`failures != []`).
+- Para disparar um bloco manualmente pela CLI se a fila estiver vazia:
+  `gh workflow run colab_campaign.yml -R augustocsc/seriguela`
+
+---
+
 ## 1. Filosofia e Regras Inegociáveis
 
 1. **Diretriz central do projeto:** *obter o melhor resultado científico e metodológico possível otimizando ao máximo os recursos computacionais (Compute Units do Colab).*

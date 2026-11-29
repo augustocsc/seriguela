@@ -85,15 +85,24 @@ jobs:
 
       - name: Configure Colab OAuth credentials
         env:
-          COLAB_TOKEN_RAW: ${{ secrets.COLAB_TOKEN_JSON }}
+          COLAB_TOKEN_B64: ${{ secrets.COLAB_TOKEN_B64 }}
         run: |
-          if [ -z "$COLAB_TOKEN_RAW" ]; then
-            echo "ERRO: Secret COLAB_TOKEN_JSON não configurado no repositório!" >&2
+          if [ -z "$COLAB_TOKEN_B64" ]; then
+            echo "ERRO: Secret COLAB_TOKEN_B64 não configurado!" >&2
             exit 1
           fi
-          mkdir -p ~/.config/colab-cli
-          printf '%s' "$COLAB_TOKEN_RAW" > ~/.config/colab-cli/token.json
-          chmod 600 ~/.config/colab-cli/token.json
+          "$HOME/.local/share/uv/tools/google-colab-cli/bin/python" - <<'PY'
+          import base64, json, os, pathlib, keyring
+          raw = base64.b64decode(os.environ["COLAB_TOKEN_B64"]).decode("utf-8")
+          d = json.loads(raw)
+          assert d.get("refresh_token"), "refresh_token ausente"
+          p = pathlib.Path.home() / ".config" / "colab-cli" / "token.json"
+          p.parent.mkdir(parents=True, exist_ok=True)
+          p.write_text(raw, encoding="utf-8")
+          p.chmod(0o600)
+          keyring.set_password("google-colab-cli", "oauth_token", raw)
+          print("Credencial OAuth validada e gravada no PlaintextKeyring.")
+          PY
           colab usage
 
       - name: Check campaign progress, failures & CU floor

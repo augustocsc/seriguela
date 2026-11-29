@@ -19,7 +19,8 @@ Saldo inicial: **`600.00 CU`** (L4 medida a **`2.33 CU/h`**).
 | 2026-11-27/28 | `g2_dev_panel` (bloco 1: 12 reaproveitados + 26 novos) | `0ee8f66` | 38/60 salvos | `23.41` | `529.33` | 10,05h de L4, 0 falhas |
 | 2026-11-28 | `g2_dev_panel` (bloco 2: 22 finais) | `3e4e5a9` | **60/60 concluído** | `21.16` | **`508.17`** | 9,08h de L4, 0 falhas, 0 colapsos (`Active assignments: 0`) |
 | 2026-11-28/29 | `g3_confirmatory` (bloco 1: 40 `bon` com `--const_mode fit`, `--parallel 2`) | `89b7d65` | 40/700 salvos | `23.68` | `484.49` | 10,05h de L4, 0 falhas (`0,584 CU/run`) |
-| 2026-11-29 | `g3_confirmatory` (bloco 2: +27 `bon` com `--parallel 3`) | `4797a7d` | **Pausado (67/700 salvos)** | `19.50` | **`464.93`** | 8,33h de L4, 0 falhas (`Active assignments: 0`); `--parallel 3` teve contenção de CPU no L-BFGS-B (`0,722 CU/run`) — voltar para `--parallel 2` na retomada |
+| 2026-11-29 | `g3_confirmatory` (bloco 2: +27 `bon` com `--parallel 3`) | `4797a7d` | 67/700 salvos | `19.50` | `464.93` | 8,33h de L4, 0 falhas (`--parallel 2` confirmado ótimo) |
+| 2026-11-29 | **Migração para GitHub Actions Autônomo** | `main` + `v3` | **Ativo na nuvem** | blocos de `12.5 CU` (~5,1h) | — | Workflow `.github/workflows/colab_campaign.yml` (cron `7 */2 * * *` + `concurrency` sequencial + `git push` incremental a cada 8 runs para este branch!). Veja como checar abaixo e em [HANDOFF_MAQUINA_REMOTA.md](HANDOFF_MAQUINA_REMOTA.md). |
 
 ---
 
