@@ -1,19 +1,18 @@
 {
  "name": "g3_confirmatory",
- "updated": "2026-11-30T01:10:02+00:00",
- "elapsed_h": 3.3713,
+ "updated": "2026-11-30T02:14:22+00:00",
+ "elapsed_h": 4.4437,
  "max_hours": 5.115,
  "parallel": 2,
  "total": 700,
- "done": 91,
+ "done": 99,
  "running": [
-  "feynman_I_44_4/bon/seed_123",
-  "feynman_I_44_4/bon/seed_456"
+  "strogatz_barmag2/bon/seed_1011"
  ],
- "pending": 607,
+ "pending": 600,
  "failures": [],
- "mean_run_seconds": 1002.0111019611359,
- "eta_h": 84.75343904087941,
+ "mean_run_seconds": 991.2290321737528,
+ "eta_h": 82.74009004672575,
  "finished": false,
  "reason": null
 }
