@@ -1,18 +1,16 @@
 {
  "name": "g3_confirmatory",
- "updated": "2026-11-30T16:02:21+00:00",
- "elapsed_h": 5.0868,
+ "updated": "2026-11-30T16:04:07+00:00",
+ "elapsed_h": 5.1161,
  "max_hours": 5.115,
  "parallel": 2,
  "total": 700,
- "done": 125,
- "running": [
-  "feynman_II_11_27/rspg+random/seed_42"
- ],
- "pending": 574,
+ "done": 126,
+ "running": [],
+ "pending": 572,
  "failures": [],
- "mean_run_seconds": 2205.3127752542496,
- "eta_h": 176.11872857933244,
- "finished": false,
- "reason": null
+ "mean_run_seconds": 2151.7756198434267,
+ "eta_h": 170.94661868756114,
+ "finished": true,
+ "reason": "deadline"
 }
