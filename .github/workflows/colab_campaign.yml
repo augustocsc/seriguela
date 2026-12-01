@@ -150,18 +150,54 @@ jobs:
 
       - name: Run 1 Colab GPU block with incremental Git push
         if: steps.gate.outputs.should_run == 'true'
+        env:
+          COLAB_CLI_ASSIGN_RETRIES: "1"
         run: |
           set +e
-          python -m seriguela.colab run "$CAMPAIGN" \
-            -s "gh-${GPU}" \
-            --gpu "$GPU" \
-            --budget_cu "$BUDGET_CU" \
-            --parallel "$PARALLEL" \
-            --skip_canary \
-            --git_push \
-            --git_push_every 8
-          rc=$?
-          echo "[block] seriguela.colab run encerrou com rc=$rc (rc=1 é esperado quando o bloco para no teto de horas)"
+          ran_ok=0
+          for attempt in 1 2 3 4 5; do
+            t0=$(date +%s)
+            echo "[block] Tentativa $attempt/5 para GPU=$GPU (parallel=$PARALLEL, budget_cu=$BUDGET_CU)..."
+            python -m seriguela.colab run "$CAMPAIGN" \
+              -s "gh-${GPU}" \
+              --gpu "$GPU" \
+              --budget_cu "$BUDGET_CU" \
+              --parallel "$PARALLEL" \
+              --skip_canary \
+              --git_push \
+              --git_push_every 8
+            rc=$?
+            dt=$(( $(date +%s) - t0 ))
+            echo "[block] Tentativa $attempt encerrou com rc=$rc após ${dt}s"
+            if [ "$rc" -eq 0 ] || [ "$dt" -ge 900 ]; then
+              ran_ok=1
+              break
+            fi
+            sleep 45
+          done
+
+          if [ "$ran_ok" -eq 0 ] && [ "$GPU" = "A100" ]; then
+            echo "[fallback] A100 indisponível no Colab após 5 tentativas — caindo automaticamente para L4 (parallel=2, budget_cu=11.5) para não deixar recursos ociosos!"
+            for attempt in 1 2 3 4 5; do
+              t0=$(date +%s)
+              python -m seriguela.colab run "$CAMPAIGN" \
+                -s "gh-L4" \
+                --gpu L4 \
+                --budget_cu 11.5 \
+                --parallel 2 \
+                --skip_canary \
+                --git_push \
+                --git_push_every 8
+              rc=$?
+              dt=$(( $(date +%s) - t0 ))
+              echo "[fallback L4] Tentativa $attempt encerrou com rc=$rc após ${dt}s"
+              if [ "$rc" -eq 0 ] || [ "$dt" -ge 900 ]; then
+                break
+              fi
+              sleep 45
+            done
+          fi
+
           # Verifica se parou por falha real de run
           python - <<'PY'
           import json, os, sys
@@ -207,6 +243,7 @@ jobs:
         run: |
           echo "[teardown] Garantindo desligamento da sessão Colab..."
           python -m seriguela.colab down -s "gh-${GPU}" || true
+          python -m seriguela.colab down -s "gh-L4" || true
           colab sessions || true
           colab usage || true
 
