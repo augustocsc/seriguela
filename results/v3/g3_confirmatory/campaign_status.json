@@ -1,16 +1,19 @@
 {
- "name": "g3_rspg_t4",
- "updated": "2026-12-01T11:22:21+00:00",
- "elapsed_h": 11.0401,
- "max_hours": 11.04,
+ "name": "g3_shard_a",
+ "updated": "2026-12-01T11:30:02+00:00",
+ "elapsed_h": 1.1335,
+ "max_hours": 10.05,
  "parallel": 2,
- "total": 195,
- "done": 26,
- "running": [],
- "pending": 167,
+ "total": 245,
+ "done": 105,
+ "running": [
+  "feynman_I_13_4/ppo+random/seed_123",
+  "feynman_I_13_4/ppo+random/seed_42"
+ ],
+ "pending": 138,
  "failures": [],
- "mean_run_seconds": 2877.359545432604,
- "eta_h": 66.73875612322846,
- "finished": true,
- "reason": "deadline"
+ "mean_run_seconds": 4068.0379329919815,
+ "eta_h": 79.1007375859552,
+ "finished": false,
+ "reason": null
 }
