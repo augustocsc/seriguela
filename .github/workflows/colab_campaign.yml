@@ -280,9 +280,41 @@ jobs:
           colab sessions || true
           colab usage || true
 
+          # Resgate garantido de todos os seed_*.json a partir de outputs/*.tgz sobre branch limpo
+          git rebase --abort || true
+          git fetch origin "$TARGET_BRANCH" || true
+          git checkout -f -B "$TARGET_BRANCH" "origin/$TARGET_BRANCH" || true
+          python - <<'PY' || true
+          import pathlib, tarfile
+          repo = pathlib.Path(".")
+          restored = 0
+          for tgz in sorted((repo / "outputs").glob("*.tgz")):
+              with tarfile.open(tgz, "r:gz") as tf:
+                  for m in tf.getmembers():
+                      if m.isfile() and m.name.endswith(".json") and "/seed_" in m.name:
+                          dest = repo / m.name
+                          if not dest.exists():
+                              dest.parent.mkdir(parents=True, exist_ok=True)
+                              dest.write_bytes(tf.extractfile(m).read())
+                              restored += 1
+          print(f"[teardown] Resgatados {restored} novos seed_*.json de outputs/*.tgz")
+          PY
+
           git add results/v3 docs/reports || true
           if [ -n "$(git status --porcelain -- results/v3 docs/reports)" ]; then
             git commit -m "results(actions): final block sync [skip ci]" || true
-            git pull --rebase origin "$TARGET_BRANCH" || true
-            git push origin "HEAD:$TARGET_BRANCH" || true
+            for _ in 1 2 3 4; do
+              git push origin "HEAD:$TARGET_BRANCH" && break
+              git pull --rebase -X ours origin "$TARGET_BRANCH" || git rebase --abort || true
+              sleep 3
+            done
           fi
+
+      - name: Upload tgz backup artifact (safety net)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.slot.gpu }}-${{ github.run_id }}
+          path: outputs/*.tgz
+          if-no-files-found: ignore
+          retention-days: 14
