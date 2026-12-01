@@ -27,26 +27,33 @@ on:
         description: "Branch onde código v3 e resultados vivem"
         required: false
         default: "claude/parecer-academico-analise-d028ed"
+  schedule:
+    # A cada hora garante os 2 slots da Conta 2 (A100<->L4 em ppo* + T4 em rspg*)
+    # sempre ocupados ou na fila imediata (cancel-in-progress=false) 24/7!
+    - cron: "17 * * * *"
 
 permissions:
   contents: write
-
-concurrency:
-  group: seriguela-colab-v3-${{ inputs.gpu || 'L4' }}-${{ inputs.campaign || 'default' }}
-  cancel-in-progress: false
 
 jobs:
   colab-block:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: ${{ github.event_name == 'schedule' && fromJSON('[{"campaign":"campaigns/g3_ppo_acct2.json","gpu":"A100","budget_cu":"32.0","min_balance_cu":"0","parallel":"5"},{"campaign":"campaigns/g3_rspg_acct2.json","gpu":"T4","budget_cu":"6.0","min_balance_cu":"0","parallel":"2"}]') || fromJSON(format('[{{"campaign":"{0}","gpu":"{1}","budget_cu":"{2}","min_balance_cu":"{3}","parallel":"{4}"}}]', inputs.campaign || 'campaigns/g3_ppo_acct2.json', inputs.gpu || 'A100', inputs.budget_cu || '32.0', inputs.min_balance_cu || '0', inputs.parallel || '5')) }}
+    concurrency:
+      group: seriguela-colab-v3-${{ matrix.slot.gpu }}-${{ matrix.slot.campaign }}
+      cancel-in-progress: false
     env:
       PYTHONUNBUFFERED: "1"
       PYTHON_KEYRING_BACKEND: "keyrings.alt.file.PlaintextKeyring"
-      CAMPAIGN: ${{ inputs.campaign || 'campaigns/g3_confirmatory.json' }}
-      GPU: ${{ inputs.gpu || 'L4' }}
-      BUDGET_CU: ${{ inputs.budget_cu || '12.5' }}
-      MIN_BALANCE_CU: ${{ inputs.min_balance_cu || '70.0' }}
-      PARALLEL: ${{ inputs.parallel || '2' }}
+      CAMPAIGN: ${{ matrix.slot.campaign }}
+      GPU: ${{ matrix.slot.gpu }}
+      BUDGET_CU: ${{ matrix.slot.budget_cu }}
+      MIN_BALANCE_CU: ${{ matrix.slot.min_balance_cu }}
+      PARALLEL: ${{ matrix.slot.parallel }}
       TARGET_BRANCH: ${{ inputs.target_branch || 'claude/parecer-academico-analise-d028ed' }}
 
     steps:
@@ -170,7 +177,7 @@ jobs:
           }
 
           ran_ok=0
-          max_rounds=12
+          max_rounds=30
           for round in $(seq 1 "$max_rounds"); do
             unassign_gpu "$GPU"
             t0=$(date +%s)
