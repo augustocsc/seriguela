@@ -1,18 +1,16 @@
 {
  "name": "g3_confirmatory",
- "updated": "2026-11-30T21:21:53+00:00",
- "elapsed_h": 2.3725,
+ "updated": "2026-12-01T00:06:30+00:00",
+ "elapsed_h": 5.1161,
  "max_hours": 5.115,
  "parallel": 2,
  "total": 700,
- "done": 134,
- "running": [
-  "feynman_II_13_34/ppo/seed_1011"
- ],
- "pending": 565,
+ "done": 138,
+ "running": [],
+ "pending": 560,
  "failures": [],
- "mean_run_seconds": 2130.9175252616405,
- "eta_h": 167.51379434695673,
- "finished": false,
- "reason": null
+ "mean_run_seconds": 2562.851573805014,
+ "eta_h": 199.33290018483444,
+ "finished": true,
+ "reason": "deadline"
 }
