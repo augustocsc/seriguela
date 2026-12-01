@@ -122,6 +122,9 @@ def pack_results(done_count: int = -1) -> bool:
 started = time.time()
 outcome = "unknown"
 last_packed = -1
+st_init = REPO_DIR / OUT_REL / "campaign_status.json"
+if st_init.exists():
+    st_init.unlink()
 try:
     proc = subprocess.Popen(
         [sys.executable, "-m", "seriguela.campaign", "work", CAMPAIGN,
