@@ -1,19 +1,18 @@
 {
  "name": "g3_shard_a",
- "updated": "2026-12-01T11:30:02+00:00",
- "elapsed_h": 1.1335,
+ "updated": "2026-12-01T14:02:56+00:00",
+ "elapsed_h": 1.1363,
  "max_hours": 10.05,
  "parallel": 2,
  "total": 245,
- "done": 105,
+ "done": 107,
  "running": [
-  "feynman_I_13_4/ppo+random/seed_123",
-  "feynman_I_13_4/ppo+random/seed_42"
+  "feynman_I_13_4/ppo+random/seed_456"
  ],
- "pending": 138,
+ "pending": 137,
  "failures": [],
- "mean_run_seconds": 4068.0379329919815,
- "eta_h": 79.1007375859552,
+ "mean_run_seconds": 3998.0802680253983,
+ "eta_h": 76.62987180382014,
  "finished": false,
  "reason": null
 }
