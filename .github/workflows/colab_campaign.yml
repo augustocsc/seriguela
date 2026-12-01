@@ -116,7 +116,7 @@ jobs:
           spec = camp.load(camp_path)
           tasks = camp.expand(spec)
           out_dir = Path(spec["out"])
-          done = sum(1 for t in tasks if (out_dir / t.problem / t.arm / f"seed_{t.seed}.json").exists()) if out_dir.exists() else 0
+          done = sum(1 for t in tasks if t.path.exists())
           total = len(tasks)
           print(f"[gate] Progresso atual de {spec['name']}: {done}/{total}")
 
