@@ -411,7 +411,9 @@ def _sync_remote_storage(out_rel: str, campaign_name: str, done_count: int,
         if rc.returncode != 0:
             print(f"[local] aviso: rclone copy falhou: {rc.stderr.strip()[:200]}", flush=True)
     if git_push:
-        lock_file = REPO / ".git" / "seriguela_sync.lock"
+        lock_dir = REPO / "outputs"
+        lock_dir.mkdir(parents=True, exist_ok=True)
+        lock_file = lock_dir / "seriguela_sync.lock"
         # Espera breve se outro shard paralelo estiver commitando/enviando ao Git
         for _ in range(30):
             try:
@@ -498,11 +500,13 @@ def run_campaign(campaign_path: str, gpu: str = "L4", budget_cu: float = 10.0,
 
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
+            tasks = camp.expand(spec)
             resumed = _upload_seed_results(session, spec["out"], tmp_dir, runner)
-            last_remote_pushed = resumed
+            shard_done_start = sum(1 for t in tasks if (REPO / t.path).exists())
+            last_remote_pushed = shard_done_start
             if resumed:
                 summary["resumed_local_runs"] = resumed
-                print(f"[local] enviados {resumed} runs concluídos para retomada na VM", flush=True)
+                print(f"[local] enviados {resumed} runs concluídos para retomada na VM (shard={shard_done_start}/{len(tasks)})", flush=True)
 
             # Espera o kernel recém-alocado estabilizar
             probe_file = tmp_dir / "probe.py"
@@ -529,7 +533,7 @@ def run_campaign(campaign_path: str, gpu: str = "L4", budget_cu: float = 10.0,
             poll_file = tmp_dir / "poll.py"
             poll_file.write_text(poll_code, encoding="utf-8")
             hard_deadline = time.time() + (max_hours + SETUP_HOURS + 0.25) * 3600
-            last_synced_done = resumed
+            last_synced_done = shard_done_start
             consecutive_errors = 0
 
             while time.time() < hard_deadline:
