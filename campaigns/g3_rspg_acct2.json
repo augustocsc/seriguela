@@ -1,0 +1,34 @@
+{
+  "name": "g3_rspg_acct2",
+  "description": "Runs de rspg/rspg+elite/rspg+random de trás para frente (problemas 20->14 + problemas 7->4 do Shard A) para rodar na 2a T4 (Conta 2) sem colidir com seriguela-t4 nem seriguela-a.",
+  "out": "results/v3/g3_confirmatory",
+  "common": {
+    "steps": 100,
+    "batch": 512,
+    "update_mb": 32,
+    "reward": "nrmse",
+    "lr": 3e-5,
+    "const_mode": "fit",
+    "max_train": 1000
+  },
+  "cells": [
+    {
+      "problems": [
+        "strogatz_barmag2",
+        "feynman_I_44_4",
+        "feynman_I_27_6",
+        "feynman_I_12_2",
+        "feynman_I_12_11",
+        "feynman_II_4_23",
+        "feynman_II_34_29a",
+        "feynman_III_7_38",
+        "strogatz_barmag1",
+        "feynman_I_48_2",
+        "feynman_I_43_16"
+      ],
+      "algos": ["rspg"],
+      "replays": ["none", "elite", "random"],
+      "seeds": [42, 123, 456, 789, 1011]
+    }
+  ]
+}
