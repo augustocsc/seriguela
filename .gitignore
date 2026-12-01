@@ -155,3 +155,7 @@ runpod/pod_info.json
 pilot.log
 queue.log
 
+# Mutable per-shard status file (prevents multi-shard git rebase conflicts)
+results/**/campaign_status.json
+
+

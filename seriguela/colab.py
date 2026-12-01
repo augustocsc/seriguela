@@ -378,7 +378,8 @@ def _download_and_extract(session: str, name: str, runner: RunnerFn) -> Optional
     if dl.returncode != 0 or not tgz_local.exists():
         return None
     with tarfile.open(tgz_local, mode="r:gz") as tar:
-        tar.extractall(REPO, filter="data")
+        members = [m for m in tar.getmembers() if not m.name.endswith("campaign_status.json")]
+        tar.extractall(REPO, members=members, filter="data")
     return str(tgz_local)
 
 
@@ -426,26 +427,48 @@ def _sync_remote_storage(out_rel: str, campaign_name: str, done_count: int,
             except FileExistsError:
                 time.sleep(2.0)
         try:
+            subprocess.run(["git", "rebase", "--abort"], cwd=REPO, capture_output=True, text=True)
+            br = subprocess.run(["git", "symbolic-ref", "--short", "HEAD"], cwd=REPO,
+                                capture_output=True, text=True)
+            branch = br.stdout.strip() or os.environ.get("TARGET_BRANCH", "HEAD")
+            st_rel = f"{out_rel.rstrip('/')}/campaign_status.json"
             subprocess.run(["git", "add", "--", out_rel], cwd=REPO, check=False)
+            subprocess.run(["git", "reset", "-q", "HEAD", "--", st_rel], cwd=REPO,
+                           capture_output=True, text=True)
             st = subprocess.run(["git", "status", "--porcelain", "--", out_rel], cwd=REPO,
                                 capture_output=True, text=True)
-            if st.stdout.strip():
+            tracked_changes = [
+                ln for ln in st.stdout.splitlines()
+                if ln.strip() and not ln.strip().endswith("campaign_status.json")
+            ]
+            if tracked_changes:
                 msg = f"results({campaign_name}): sync checkpoint (done={done_count}) [skip ci]"
                 cm = subprocess.run(["git", "commit", "-m", msg, "--", out_rel], cwd=REPO,
                                     capture_output=True, text=True)
                 if cm.returncode == 0:
-                    ps = subprocess.run(["git", "push", "origin", "HEAD"], cwd=REPO,
-                                        capture_output=True, text=True, timeout=300)
-                    if ps.returncode != 0:
-                        subprocess.run(["git", "pull", "--rebase", "origin", "HEAD"], cwd=REPO,
-                                       capture_output=True, text=True, timeout=180)
-                        ps = subprocess.run(["git", "push", "origin", "HEAD"], cwd=REPO,
+                    pushed = False
+                    last_err = ""
+                    refspec = f"HEAD:{branch}" if branch != "HEAD" else "HEAD"
+                    for _ in range(4):
+                        ps = subprocess.run(["git", "push", "origin", refspec], cwd=REPO,
                                             capture_output=True, text=True, timeout=300)
-                    info["git_pushed"] = (ps.returncode == 0)
-                    if ps.returncode == 0:
+                        if ps.returncode == 0:
+                            pushed = True
+                            break
+                        last_err = ps.stderr.strip()
+                        if branch != "HEAD":
+                            rb = subprocess.run(["git", "pull", "--rebase", "-X", "ours", "origin", branch],
+                                                cwd=REPO, capture_output=True, text=True, timeout=180)
+                            if rb.returncode != 0:
+                                subprocess.run(["git", "rebase", "--abort"], cwd=REPO,
+                                               capture_output=True, text=True)
+                                break
+                        time.sleep(2.0)
+                    info["git_pushed"] = pushed
+                    if pushed:
                         print(f"[local] backup remoto Git enviado (done={done_count})", flush=True)
                     else:
-                        print(f"[local] aviso: git push falhou: {ps.stderr.strip()[:200]}", flush=True)
+                        print(f"[local] aviso: git push falhou: {last_err[:200]}", flush=True)
         finally:
             lock_file.unlink(missing_ok=True)
     return info
