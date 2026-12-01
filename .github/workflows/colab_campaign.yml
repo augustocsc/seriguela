@@ -27,16 +27,12 @@ on:
         description: "Branch onde código v3 e resultados vivem"
         required: false
         default: "claude/parecer-academico-analise-d028ed"
-  schedule:
-    # Dispara a cada 2h; com concurrency cancel-in-progress=false, fica 1 job na fila
-    # e emenda o próximo bloco automaticamente assim que o anterior termina!
-    - cron: "7 */2 * * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: seriguela-colab-v3
+  group: seriguela-colab-v3-${{ inputs.gpu || 'L4' }}-${{ inputs.campaign || 'default' }}
   cancel-in-progress: false
 
 jobs:
@@ -120,7 +116,7 @@ jobs:
           spec = camp.load(camp_path)
           tasks = camp.expand(spec)
           out_dir = Path(spec["out"])
-          done = len(list(out_dir.rglob("seed_*.json"))) if out_dir.exists() else 0
+          done = sum(1 for t in tasks if (out_dir / t.problem / t.arm / f"seed_{t.seed}.json").exists()) if out_dir.exists() else 0
           total = len(tasks)
           print(f"[gate] Progresso atual de {spec['name']}: {done}/{total}")
 
@@ -157,6 +153,7 @@ jobs:
         run: |
           set +e
           python -m seriguela.colab run "$CAMPAIGN" \
+            -s "gh-${GPU}" \
             --gpu "$GPU" \
             --budget_cu "$BUDGET_CU" \
             --parallel "$PARALLEL" \
@@ -209,7 +206,7 @@ jobs:
         if: always()
         run: |
           echo "[teardown] Garantindo desligamento da sessão Colab..."
-          python -m seriguela.colab down || true
+          python -m seriguela.colab down -s "gh-${GPU}" || true
           colab sessions || true
           colab usage || true
 
