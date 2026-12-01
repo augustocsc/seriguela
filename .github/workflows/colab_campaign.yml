@@ -170,10 +170,11 @@ jobs:
           }
 
           ran_ok=0
-          for attempt in 1 2 3 4 5; do
+          max_rounds=12
+          for round in $(seq 1 "$max_rounds"); do
             unassign_gpu "$GPU"
             t0=$(date +%s)
-            echo "[block] Tentativa $attempt/5 para GPU=$GPU (parallel=$PARALLEL, budget_cu=$BUDGET_CU)..."
+            echo "[block] Rodada $round/$max_rounds: tentando GPU=$GPU (parallel=$PARALLEL, budget_cu=$BUDGET_CU)..."
             python -m seriguela.colab run "$CAMPAIGN" \
               -s "gh-${GPU}" \
               --gpu "$GPU" \
@@ -184,18 +185,16 @@ jobs:
               --git_push_every 8
             rc=$?
             dt=$(( $(date +%s) - t0 ))
-            echo "[block] Tentativa $attempt encerrou com rc=$rc após ${dt}s"
+            echo "[block] Rodada $round ($GPU) encerrou com rc=$rc após ${dt}s"
             if [ "$rc" -eq 0 ] || [ "$dt" -ge 900 ]; then
               ran_ok=1
               break
             fi
-            sleep 45
-          done
 
-          if [ "$ran_ok" -eq 0 ] && [ "$GPU" = "A100" ]; then
-            echo "[fallback] A100 indisponível no Colab após 5 tentativas — caindo automaticamente para L4 (parallel=2, budget_cu=11.5) para não deixar recursos ociosos!"
-            for attempt in 1 2 3 4 5; do
+            if [ "$GPU" = "A100" ]; then
+              unassign_gpu "L4"
               t0=$(date +%s)
+              echo "[fallback L4] Rodada $round/$max_rounds: A100 indisponível — tentando L4 (parallel=2, budget_cu=11.5)..."
               python -m seriguela.colab run "$CAMPAIGN" \
                 -s "gh-L4" \
                 --gpu L4 \
@@ -206,13 +205,14 @@ jobs:
                 --git_push_every 8
               rc=$?
               dt=$(( $(date +%s) - t0 ))
-              echo "[fallback L4] Tentativa $attempt encerrou com rc=$rc após ${dt}s"
+              echo "[fallback L4] Rodada $round encerrou com rc=$rc após ${dt}s"
               if [ "$rc" -eq 0 ] || [ "$dt" -ge 900 ]; then
+                ran_ok=1
                 break
               fi
-              sleep 45
-            done
-          fi
+            fi
+            sleep 60
+          done
 
           # Verifica se parou por falha real de run
           python - <<'PY'
