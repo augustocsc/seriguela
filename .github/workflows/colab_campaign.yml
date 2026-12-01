@@ -100,6 +100,7 @@ jobs:
           print("Credencial OAuth validada e gravada no PlaintextKeyring.")
           PY
           colab usage
+          colab sessions || true
 
       - name: Check campaign progress, failures & CU floor
         id: gate
@@ -154,8 +155,23 @@ jobs:
           COLAB_CLI_ASSIGN_RETRIES: "1"
         run: |
           set +e
+          unassign_gpu() {
+            local target_gpu="$1"
+            "$HOME/.local/share/uv/tools/google-colab-cli/bin/python" - "$target_gpu" <<'PY' || true
+          import sys
+          from colab_cli.common import state
+          target = sys.argv[1].upper()
+          for a in state.client.list_assignments():
+              acc = str(getattr(a.accelerator, "value", a.accelerator)).upper()
+              if acc == target:
+                  print(f"[cleanup] Unassigning orphan {acc} endpoint {a.endpoint}...")
+                  state.client.unassign(a.endpoint)
+          PY
+          }
+
           ran_ok=0
           for attempt in 1 2 3 4 5; do
+            unassign_gpu "$GPU"
             t0=$(date +%s)
             echo "[block] Tentativa $attempt/5 para GPU=$GPU (parallel=$PARALLEL, budget_cu=$BUDGET_CU)..."
             python -m seriguela.colab run "$CAMPAIGN" \
@@ -244,6 +260,16 @@ jobs:
           echo "[teardown] Garantindo desligamento da sessão Colab..."
           python -m seriguela.colab down -s "gh-${GPU}" || true
           python -m seriguela.colab down -s "gh-L4" || true
+          "$HOME/.local/share/uv/tools/google-colab-cli/bin/python" - "$GPU" <<'PY' || true
+          import sys
+          from colab_cli.common import state
+          target = sys.argv[1].upper()
+          for a in state.client.list_assignments():
+              acc = str(getattr(a.accelerator, "value", a.accelerator)).upper()
+              if acc == target:
+                  print(f"[teardown] Unassigning {acc} endpoint {a.endpoint}...")
+                  state.client.unassign(a.endpoint)
+          PY
           colab sessions || true
           colab usage || true
 
