@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import queue
 import re
 import shutil
@@ -410,26 +411,38 @@ def _sync_remote_storage(out_rel: str, campaign_name: str, done_count: int,
         if rc.returncode != 0:
             print(f"[local] aviso: rclone copy falhou: {rc.stderr.strip()[:200]}", flush=True)
     if git_push:
-        subprocess.run(["git", "add", "--", out_rel], cwd=REPO, check=False)
-        st = subprocess.run(["git", "status", "--porcelain", "--", out_rel], cwd=REPO,
-                            capture_output=True, text=True)
-        if st.stdout.strip():
-            msg = f"results({campaign_name}): sync checkpoint (done={done_count}) [skip ci]"
-            cm = subprocess.run(["git", "commit", "-m", msg, "--", out_rel], cwd=REPO,
+        lock_file = REPO / ".git" / "seriguela_sync.lock"
+        # Espera breve se outro shard paralelo estiver commitando/enviando ao Git
+        for _ in range(30):
+            try:
+                fd = os.open(str(lock_file), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.close(fd)
+                break
+            except FileExistsError:
+                time.sleep(2.0)
+        try:
+            subprocess.run(["git", "add", "--", out_rel], cwd=REPO, check=False)
+            st = subprocess.run(["git", "status", "--porcelain", "--", out_rel], cwd=REPO,
                                 capture_output=True, text=True)
-            if cm.returncode == 0:
-                ps = subprocess.run(["git", "push", "origin", "HEAD"], cwd=REPO,
-                                    capture_output=True, text=True, timeout=300)
-                if ps.returncode != 0:
-                    subprocess.run(["git", "pull", "--rebase", "origin", "HEAD"], cwd=REPO,
-                                   capture_output=True, text=True, timeout=180)
+            if st.stdout.strip():
+                msg = f"results({campaign_name}): sync checkpoint (done={done_count}) [skip ci]"
+                cm = subprocess.run(["git", "commit", "-m", msg, "--", out_rel], cwd=REPO,
+                                    capture_output=True, text=True)
+                if cm.returncode == 0:
                     ps = subprocess.run(["git", "push", "origin", "HEAD"], cwd=REPO,
                                         capture_output=True, text=True, timeout=300)
-                info["git_pushed"] = (ps.returncode == 0)
-                if ps.returncode == 0:
-                    print(f"[local] backup remoto Git enviado (done={done_count})", flush=True)
-                else:
-                    print(f"[local] aviso: git push falhou: {ps.stderr.strip()[:200]}", flush=True)
+                    if ps.returncode != 0:
+                        subprocess.run(["git", "pull", "--rebase", "origin", "HEAD"], cwd=REPO,
+                                       capture_output=True, text=True, timeout=180)
+                        ps = subprocess.run(["git", "push", "origin", "HEAD"], cwd=REPO,
+                                            capture_output=True, text=True, timeout=300)
+                    info["git_pushed"] = (ps.returncode == 0)
+                    if ps.returncode == 0:
+                        print(f"[local] backup remoto Git enviado (done={done_count})", flush=True)
+                    else:
+                        print(f"[local] aviso: git push falhou: {ps.stderr.strip()[:200]}", flush=True)
+        finally:
+            lock_file.unlink(missing_ok=True)
     return info
 
 
@@ -463,7 +476,8 @@ def run_campaign(campaign_path: str, gpu: str = "L4", budget_cu: float = 10.0,
     last_remote_pushed = 0
     try:
         active = usage(runner)
-        rate = max(active["rate_cu_per_hr"] - before["rate_cu_per_hr"], active["rate_cu_per_hr"])
+        delta_rate = active["rate_cu_per_hr"] - before["rate_cu_per_hr"]
+        rate = delta_rate if delta_rate > 0.05 else active["rate_cu_per_hr"]
         max_hours = budget_cu_hours(budget_cu, rate)
         summary.update(rate_cu_per_hr=rate, max_hours=max_hours, balance_start_cu=before["balance_cu"])
 
@@ -607,20 +621,23 @@ def loop_campaign(campaign_path: str, gpu: str = "L4", budget_cu: float = 24.0,
                   rclone_dest: Optional[str] = None, runner: RunnerFn = _default_runner) -> Dict:
     """Executa blocos sucessivos até fechar a campanha, respeitando piso de CUs e parando em falhas reais."""
     spec = camp.load(campaign_path)
-    total = len(camp.expand(spec))
+    tasks = camp.expand(spec)
+    total = len(tasks)
     blocks = 0
     while True:
-        done_local = len(list((REPO / spec["out"]).rglob("seed_*.json"))) if (REPO / spec["out"]).exists() else 0
+        done_local = sum(1 for t in tasks if (REPO / t.path).exists())
         if done_local >= total:
             return {"campaign": spec["name"], "outcome": "complete", "done": done_local, "total": total, "blocks": blocks}
         cur = usage(runner)
-        if cur["balance_cu"] < max(budget_cu, min_balance_cu):
+        avail = cur["balance_cu"] - min_balance_cu
+        if avail < 1.5 or cur["balance_cu"] < min_balance_cu:
             return {"campaign": spec["name"], "outcome": "min_balance_reached", "done": done_local,
                     "total": total, "balance_cu": cur["balance_cu"], "blocks": blocks}
+        block_budget = min(budget_cu, round(max(avail - 0.5, 1.0), 2))
         blocks += 1
         try:
             out = run_campaign(
-                campaign_path, gpu=gpu, budget_cu=budget_cu, parallel=parallel, session=session,
+                campaign_path, gpu=gpu, budget_cu=block_budget, parallel=parallel, session=session,
                 skip_canary=(skip_canary if blocks > 1 else skip_canary), allow_dirty=allow_dirty,
                 poll_interval=poll_interval, git_push=git_push, git_push_every=git_push_every,
                 rclone_dest=rclone_dest, runner=runner,

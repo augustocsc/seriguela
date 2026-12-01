@@ -1,0 +1,44 @@
+{
+  "name": "g3_shard_b",
+  "description": "Shard B (problemas 8-14 de g3_confirmatory.json, protocolo 100% idêntico, mesmo diretório de saída results/v3/g3_confirmatory).",
+  "out": "results/v3/g3_confirmatory",
+  "common": {
+    "steps": 100,
+    "batch": 512,
+    "update_mb": 32,
+    "reward": "nrmse",
+    "lr": 3e-5,
+    "const_mode": "fit",
+    "max_train": 1000
+  },
+  "cells": [
+    {
+      "problems": [
+        "feynman_III_9_52",
+        "feynman_II_2_42",
+        "feynman_I_18_12",
+        "feynman_I_32_17",
+        "feynman_I_34_14",
+        "feynman_I_47_23",
+        "feynman_II_34_29a"
+      ],
+      "algos": ["bon"],
+      "replays": ["none"],
+      "seeds": [42, 123, 456, 789, 1011]
+    },
+    {
+      "problems": [
+        "feynman_III_9_52",
+        "feynman_II_2_42",
+        "feynman_I_18_12",
+        "feynman_I_32_17",
+        "feynman_I_34_14",
+        "feynman_I_47_23",
+        "feynman_II_34_29a"
+      ],
+      "algos": ["ppo", "rspg"],
+      "replays": ["none", "elite", "random"],
+      "seeds": [42, 123, 456, 789, 1011]
+    }
+  ]
+}
