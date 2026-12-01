@@ -16,15 +16,22 @@ class DirtyTreeError(RuntimeError):
     """Há mudanças não commitadas em arquivos rastreados."""
 
 
-def git_state() -> Tuple[str, bool]:
+# Dados e entregáveis, não código: mudar algo aqui não altera o que um run executa.
+# Precisam ficar de fora porque os resultados v3 passaram a ser versionados (05480d5) e a
+# própria campanha reescreve ``results/.../campaign_status.json`` ao começar.
+DATA_DIRS = ("results", "outputs")
+
+
+def git_state(root: Path = REPO_ROOT) -> Tuple[str, bool]:
     """``(commit, sujo)``.
 
-    Sujo = arquivo rastreado modificado em qualquer lugar, ou arquivo novo dentro do
-    pacote. Arquivos não rastreados fora do pacote (resultados, entregáveis) não contam.
+    Sujo = arquivo rastreado modificado fora de ``DATA_DIRS``, ou arquivo novo dentro do
+    pacote. Resultados e entregáveis (rastreados ou não) não contam.
     """
     def git(*args):
-        return subprocess.run(["git", *args], cwd=REPO_ROOT, capture_output=True, text=True).stdout.strip()
-    dirty = bool(git("status", "--porcelain", "--untracked-files=no")) or \
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True).stdout.strip()
+    excludes = [f":(exclude){d}" for d in DATA_DIRS]
+    dirty = bool(git("status", "--porcelain", "--untracked-files=no", "--", ".", *excludes)) or \
         bool(git("status", "--porcelain", "--", "seriguela"))
     return git("rev-parse", "HEAD") or "desconhecido", dirty
 

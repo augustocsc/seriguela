@@ -1,29 +1,16 @@
 {
  "name": "g3_confirmatory",
- "updated": "2026-11-29T21:39:20+00:00",
- "elapsed_h": 0.0042,
+ "updated": "2026-12-01T00:06:30+00:00",
+ "elapsed_h": 5.1161,
  "max_hours": 5.115,
  "parallel": 2,
  "total": 700,
- "done": 67,
+ "done": 138,
  "running": [],
- "pending": 631,
- "failures": [
-  {
-   "run": "feynman_II_34_29a/bon/seed_456",
-   "exit_code": 2,
-   "tripwire": true,
-   "log": "results/v3/g3_confirmatory/logs/feynman_II_34_29a__bon__seed_456.log"
-  },
-  {
-   "run": "feynman_II_34_29a/bon/seed_789",
-   "exit_code": 2,
-   "tripwire": true,
-   "log": "results/v3/g3_confirmatory/logs/feynman_II_34_29a__bon__seed_789.log"
-  }
- ],
- "mean_run_seconds": null,
- "eta_h": null,
+ "pending": 560,
+ "failures": [],
+ "mean_run_seconds": 2562.851573805014,
+ "eta_h": 199.33290018483444,
  "finished": true,
- "reason": "failure"
+ "reason": "deadline"
 }

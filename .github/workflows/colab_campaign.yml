@@ -27,6 +27,10 @@ on:
         description: "Branch onde código v3 e resultados vivem"
         required: false
         default: "claude/parecer-academico-analise-d028ed"
+      diagnose:
+        description: "Só diagnóstico: testa criar VM (L4/T4/CPU), loga a resposta do Colab e desliga na hora; não roda campanha"
+        required: false
+        default: "false"
   schedule:
     # Dispara a cada 2h; com concurrency cancel-in-progress=false, fica 1 job na fila
     # e emenda o próximo bloco automaticamente assim que o anterior termina!
@@ -105,7 +109,32 @@ jobs:
           PY
           colab usage
 
+      - name: Diagnose Colab VM assignment (no campaign)
+        if: inputs.diagnose == 'true'
+        env:
+          COLAB_CLI_ASSIGN_RETRIES: "0"
+        run: |
+          set +e
+          echo "[diag] runner: $(curl -s -m 10 https://ipinfo.io/json | python -c 'import json,sys; d=json.load(sys.stdin); print(d.get("org"), d.get("region"), d.get("country"))')"
+          colab sessions || true
+          for g in L4 T4 CPU; do
+            name="diag$(echo $g | tr A-Z a-z)"
+            if [ "$g" = "CPU" ]; then args=(new -s "$name"); else args=(new -s "$name" --gpu "$g"); fi
+            echo "================ [diag] tentando $g ================"
+            # Só linhas de resposta: os headers da requisição contêm o token OAuth.
+            colab --logtostderr "${args[@]}" > "/tmp/$name.log" 2>&1
+            rc=$?
+            grep -E "Response: |Response Body: |\[colab\]|ColabRequestError|Service Unavailable|Error" "/tmp/$name.log" \
+              | grep -v -i "authorization\|bearer" | cut -c1-600 | tail -25
+            echo "[diag] $g -> rc=$rc"
+            colab stop -s "$name" > /dev/null 2>&1 || true
+          done
+          echo "================ [diag] estado final ================"
+          colab sessions || true
+          colab usage || true
+
       - name: Check campaign progress, failures & CU floor
+        if: inputs.diagnose != 'true'
         id: gate
         run: |
           python - <<'PY'

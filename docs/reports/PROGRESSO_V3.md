@@ -21,6 +21,7 @@ Saldo inicial: **`600.00 CU`** (L4 medida a **`2.33 CU/h`**).
 | 2026-11-28/29 | `g3_confirmatory` (bloco 1: 40 `bon` com `--const_mode fit`, `--parallel 2`) | `89b7d65` | 40/700 salvos | `23.68` | `484.49` | 10,05h de L4, 0 falhas (`0,584 CU/run`) |
 | 2026-11-29 | `g3_confirmatory` (bloco 2: +27 `bon` com `--parallel 3`) | `4797a7d` | 67/700 salvos | `19.50` | `464.93` | 8,33h de L4, 0 falhas (`--parallel 2` confirmado ótimo) |
 | 2026-11-29 | **Migração para GitHub Actions Autônomo** | `main` + `v3` | **Ativo na nuvem** | blocos de `12.5 CU` (~5,1h) | — | Workflow `.github/workflows/colab_campaign.yml` (cron `7 */2 * * *` + `concurrency` sequencial + `git push` incremental a cada 8 runs para este branch!). Veja como checar abaixo e em [HANDOFF_MAQUINA_REMOTA.md](HANDOFF_MAQUINA_REMOTA.md). |
+| 2026-11-29 | Incidente infra no 1º bloco via Actions: `DirtyTreeError` | `9580b13` → fix neste branch | 67/700 (2 runs abortaram antes de treinar) | `0.07` | `464.86` | Desde `05480d5` os resultados são versionados e a campanha reescreve `campaign_status.json` (rastreado) → `provenance.git_state` acusava árvore suja. Fix: `results/` e `outputs/` fora do critério de sujeira + `tests/test_provenance.py`; `.failed.json` apagados conforme instrução do `campaign.work`. Código congelado do G3 intocado. Os 503 da L4 de manhã eram falta de GPU (diagnóstico em 21:34 UTC criou L4/T4/CPU via Actions); o `schedule` do workflow não disparou nenhuma vez — blocos estão sendo disparados manualmente. |
 
 ---
 
