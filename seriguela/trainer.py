@@ -238,7 +238,8 @@ def run(config: RunConfig, policy: Optional[Policy] = None, problem: Optional[Pr
     problem = problem or load_problem(cfg.problem, cfg.seed, nguyen_variant=cfg.nguyen_variant,
                                       test_scale=cfg.test_scale, max_train=cfg.max_train, noise=cfg.noise)
     prov = provenance.collect(dataclasses.asdict(cfg), problem.data_hash(), allow_dirty)
-    evaluator = Evaluator(problem, cfg.reward, cfg.const_mode, cfg.invalid_reward)
+    eval_workers = max(1, min(6, (os.cpu_count() or 2) // 2)) if cfg.const_mode == "fit" else 1
+    evaluator = Evaluator(problem, cfg.reward, cfg.const_mode, cfg.invalid_reward, eval_workers=eval_workers)
     policy = policy or load_policy(cfg.model, problem.n_vars, cfg.base_model, lora_r=cfg.lora_r,
                                    lora_alpha=cfg.lora_alpha, max_new_tokens=cfg.max_new_tokens,
                                    gen_batch=cfg.gen_batch)
@@ -269,7 +270,7 @@ def run(config: RunConfig, policy: Optional[Policy] = None, problem: Optional[Pr
         if drift > cfg.sample_tol:
             raise TripwireError(f"log-prob da amostragem difere da pontuação em {drift:.2e}")
 
-        evals = [evaluator(s.expression) for s in samples]
+        evals = evaluator.evaluate_batch([s.expression for s in samples])
         for ev in evals:
             if ev.valid and _better(ev, best):
                 best, best_step = ev, step
@@ -319,8 +320,12 @@ def run(config: RunConfig, policy: Optional[Policy] = None, problem: Optional[Pr
             status = "collapsed"                     # registrado, não escondido
             break
 
-    return _finalize(cfg, prov, policy, problem, evaluator, best, best_step, history, status,
-                     samples_total, update_tokens, time.time() - started)
+    try:
+        res = _finalize(cfg, prov, policy, problem, evaluator, best, best_step, history, status,
+                        samples_total, update_tokens, time.time() - started)
+    finally:
+        evaluator.close()
+    return res
 
 
 def _finalize(cfg, prov, policy, problem, evaluator, best, best_step, history, status,
@@ -331,7 +336,7 @@ def _finalize(cfg, prov, policy, problem, evaluator, best, best_step, history, s
     # Política final: o que ela produz sozinha, sem buffer (separa "achou" de "aprendeu").
     temp = temperature(cfg.steps, cfg)
     final = policy.sample(cfg.final_samples or cfg.batch, temp)
-    final_evals = [evaluator(s.expression) for s in final]
+    final_evals = evaluator.evaluate_batch([s.expression for s in final])
     now = policy.score([s.tokens for s in final], temp)
     prior = policy.score([s.tokens for s in final], temp, ref=True)
     tokens = sum(len(s.tokens) for s in final)
