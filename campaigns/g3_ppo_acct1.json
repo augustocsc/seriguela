@@ -1,0 +1,32 @@
+{
+  "name": "g3_ppo_acct1",
+  "description": "Runs EXCLUSIVOS de ppo/ppo+elite/ppo+random para Conta 1 (L4/A100): problemas 3-7 (Shard A) + problemas 20->17 (de tras para frente) = ~130 runs ppo*, sem desperdiçar L4 em rspg* e sem colidir com g3_ppo_acct2 (que começa no problema 8).",
+  "out": "results/v3/g3_confirmatory",
+  "common": {
+    "steps": 100,
+    "batch": 512,
+    "update_mb": 32,
+    "reward": "nrmse",
+    "lr": 3e-5,
+    "const_mode": "fit",
+    "max_train": 1000
+  },
+  "cells": [
+    {
+      "problems": [
+        "feynman_I_13_4",
+        "feynman_I_43_16",
+        "feynman_I_48_2",
+        "strogatz_barmag1",
+        "feynman_III_7_38",
+        "strogatz_barmag2",
+        "feynman_I_44_4",
+        "feynman_I_27_6",
+        "feynman_I_12_2"
+      ],
+      "algos": ["ppo"],
+      "replays": ["none", "elite", "random"],
+      "seeds": [42, 123, 456, 789, 1011]
+    }
+  ]
+}
