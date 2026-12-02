@@ -15,16 +15,27 @@ def args():
 @pytest.fixture
 def varied_rewards(monkeypatch):
     """O modelo aleatório pode não gerar nenhuma expressão com R² > 0 (depende da versão do
-    torch). Inválidas recebem uma recompensa determinística por texto para haver sinal."""
+    torch). Inválidas recebem uma recompensa determinística por texto para haver sinal.
+
+    Desde c71de32 as inválidas de parse/variáveis/nan nascem em ``reward._eval_pure`` (função
+    de módulo) e só "unterminated" passa por ``Evaluator._invalid``: os dois precisam do patch.
+    Com só o segundo, o canário quebrava no CI (torch 2.5.1 não gera nenhuma válida)."""
     import dataclasses
     import zlib
-    from seriguela.reward import Evaluator
-    original = Evaluator._invalid
+    from seriguela import reward
 
-    def invalid(self, text, error):
-        return dataclasses.replace(original(self, text, error),
-                                   reward=(zlib.crc32(text.encode()) % 100) / 1000.0)
-    monkeypatch.setattr(Evaluator, "_invalid", invalid)
+    def varied(ev, text):
+        return dataclasses.replace(ev, reward=(zlib.crc32(text.encode()) % 100) / 1000.0)
+
+    original_invalid = reward.Evaluator._invalid
+    monkeypatch.setattr(reward.Evaluator, "_invalid",
+                        lambda self, text, error: varied(original_invalid(self, text, error), text))
+    original_pure = reward._eval_pure
+
+    def pure(text, *args, **kwargs):
+        ev = original_pure(text, *args, **kwargs)
+        return ev if ev.valid else varied(ev, text)
+    monkeypatch.setattr(reward, "_eval_pure", pure)
 
 
 @pytest.mark.parametrize("algo,replay", canary.ARMS)
