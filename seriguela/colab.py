@@ -24,6 +24,7 @@ import json
 import os
 import queue
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -312,12 +313,25 @@ def parse_poll_output(stdout: str) -> Dict:
 RunnerFn = Callable[[Sequence[str], int], subprocess.CompletedProcess]
 
 
+def _colab_cmd(exe: str, cmd: Sequence[str]) -> List[str]:
+    """Prefixa opções globais do colab-cli vindas de ``COLAB_GLOBAL_ARGS``.
+
+    Permite operar uma segunda conta Colab na mesma máquina sem tocar no keyring
+    da primeira, ex.: ``COLAB_GLOBAL_ARGS="--auth adc --config C:/.../sessions.json"``
+    junto com ``GOOGLE_APPLICATION_CREDENTIALS`` apontando para a credencial dela.
+    """
+    extra = shlex.split(os.environ.get("COLAB_GLOBAL_ARGS", ""), posix=(os.name != "nt"))
+    extra = [a.strip('"') for a in extra]
+    return [exe, *extra, *cmd]
+
+
 def _default_runner(cmd: Sequence[str], timeout: int = 3600, idle_timeout: int = 240) -> subprocess.CompletedProcess:
     exe = shutil.which("colab")
     if not exe:
         raise ColabError("'colab' não encontrado no PATH (instale com: uv tool install google-colab-cli)")
+    full = _colab_cmd(exe, cmd)
     if cmd and cmd[0] == "exec":
-        proc = subprocess.Popen([exe, *cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        proc = subprocess.Popen(full, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         q: "queue.Queue[Optional[str]]" = queue.Queue()
 
         def _reader():
@@ -334,7 +348,7 @@ def _default_runner(cmd: Sequence[str], timeout: int = 3600, idle_timeout: int =
             if now - started > timeout:
                 proc.kill()
                 proc.wait()
-                raise subprocess.TimeoutExpired([exe, *cmd], timeout)
+                raise subprocess.TimeoutExpired(full, timeout)
             if now - last_io > idle_timeout:
                 proc.kill()
                 proc.wait()
@@ -355,8 +369,8 @@ def _default_runner(cmd: Sequence[str], timeout: int = 3600, idle_timeout: int =
                 proc.wait()
                 raise ColabError("colab exec perdeu conexão websocket ('Connection was lost.')")
         proc.wait()
-        return subprocess.CompletedProcess([exe, *cmd], proc.returncode, stdout="".join(lines), stderr="")
-    return subprocess.run([exe, *cmd], text=True, capture_output=True, timeout=timeout)
+        return subprocess.CompletedProcess(full, proc.returncode, stdout="".join(lines), stderr="")
+    return subprocess.run(full, text=True, capture_output=True, timeout=timeout)
 
 
 def usage(runner: RunnerFn = _default_runner) -> Dict[str, float]:
