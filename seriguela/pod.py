@@ -146,8 +146,9 @@ def _git(*args) -> str:
 
 
 def check_commit() -> str:
-    """O commit local, desde que limpo e já no GitHub."""
-    if _git("status", "--porcelain", "--untracked-files=no") or _git("status", "--porcelain", "--", "seriguela"):
+    """O commit local, desde que limpo (fora results/outputs) e já no GitHub."""
+    dirty = _git("status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)results", ":(exclude)outputs")
+    if dirty or _git("status", "--porcelain", "--", "seriguela"):
         raise PodError("árvore git suja: faça commit antes de subir um pod")
     commit = _git("rev-parse", "HEAD")
     _git("fetch", "-q", "origin")
