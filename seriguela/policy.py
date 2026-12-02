@@ -122,11 +122,13 @@ class Policy:
         ``ref=True`` usa a política de referência (adaptador desligado = prior do SFT).
         """
         n, length = len(sequences), max(len(s) for s in sequences)
-        tokens = torch.full((n, length), self.eos_id, dtype=torch.long, device=self.device)
-        mask = torch.zeros((n, length), dtype=torch.bool, device=self.device)
+        tok_np = np.full((n, length), self.eos_id, dtype=np.int64)
+        mask_np = np.zeros((n, length), dtype=np.bool_)
         for i, seq in enumerate(sequences):
-            tokens[i, :len(seq)] = torch.tensor(seq, dtype=torch.long, device=self.device)
-            mask[i, :len(seq)] = True
+            tok_np[i, :len(seq)] = seq
+            mask_np[i, :len(seq)] = True
+        tokens = torch.from_numpy(tok_np).to(self.device, non_blocking=True)
+        mask = torch.from_numpy(mask_np).to(self.device, non_blocking=True)
         prompt_len = self.prompt_ids.shape[0]
         inputs = torch.cat([self.prompt_ids.expand(n, -1), tokens[:, :-1]], dim=1)
         adapter = self.model.disable_adapter() if ref and hasattr(self.model, "disable_adapter") \

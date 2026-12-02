@@ -156,6 +156,8 @@ def _update(policy: Policy, optimizer, cfg: RunConfig, sequences, rewards, n_fre
     if not np.all(np.isfinite(adv)):
         raise TripwireError("vantagem não finita")
     idx = np.flatnonzero(keep)
+    if len(idx) > cfg.update_mb:
+        idx = idx[np.argsort([len(sequences[i]) for i in idx], kind="stable")]
     stats = {"loss": 0.0, "approx_kl": 0.0, "kl_ref": 0.0, "entropy": 0.0, "grad_norm": 0.0,
              "epochs_used": 0, "update_tokens": 0, "updated": False, "signal": False}
     if len(idx) == 0 or not np.any(adv[idx] != 0):
