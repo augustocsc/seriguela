@@ -15,16 +15,17 @@
     {
       "problems": [
         "strogatz_barmag2",
+        "feynman_I_13_4",
+        "feynman_I_43_16",
+        "feynman_I_48_2",
+        "strogatz_barmag1",
+        "feynman_III_7_38",
         "feynman_I_44_4",
         "feynman_I_27_6",
         "feynman_I_12_2",
         "feynman_I_12_11",
         "feynman_II_4_23",
-        "feynman_II_34_29a",
-        "feynman_III_7_38",
-        "strogatz_barmag1",
-        "feynman_I_48_2",
-        "feynman_I_43_16"
+        "feynman_II_34_29a"
       ],
       "algos": ["rspg"],
       "replays": ["none", "elite", "random"],
