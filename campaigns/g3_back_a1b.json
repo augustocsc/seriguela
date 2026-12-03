@@ -1,0 +1,61 @@
+{
+  "name": "g3_back_a1b",
+  "description": "2a maquina da conta 1: ppo dos 4 ultimos problemas de g3_ppo_acct2 + rspg restantes (I_44_4, I_27_6, III_7_38); disjunta de g3_ppo_front_a2 e g3_ppo_acct1.",
+  "out": "results/v3/g3_confirmatory",
+  "common": {
+    "steps": 100,
+    "batch": 512,
+    "update_mb": 32,
+    "reward": "nrmse",
+    "lr": 3e-05,
+    "const_mode": "fit",
+    "max_train": 1000
+  },
+  "cells": [
+    {
+      "problems": [
+        "feynman_I_47_23",
+        "feynman_II_34_29a",
+        "feynman_II_4_23",
+        "feynman_I_12_11"
+      ],
+      "algos": [
+        "ppo"
+      ],
+      "replays": [
+        "none",
+        "elite",
+        "random"
+      ],
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1011
+      ]
+    },
+    {
+      "problems": [
+        "feynman_I_44_4",
+        "feynman_I_27_6",
+        "feynman_III_7_38"
+      ],
+      "algos": [
+        "rspg"
+      ],
+      "replays": [
+        "none",
+        "elite",
+        "random"
+      ],
+      "seeds": [
+        42,
+        123,
+        456,
+        789,
+        1011
+      ]
+    }
+  ]
+}
