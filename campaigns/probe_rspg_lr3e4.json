@@ -1,0 +1,35 @@
+{
+  "name": "probe_rspg_lr3e4",
+  "description": "SONDA EXPLORATÓRIA (fora do G3 confirmatório): rspg com lr 10x maior (3e-4 vs 3e-5) nos problemas em que ppo > rspg, mesmas seeds pareadas. Resultados em diretório separado.",
+  "out": "results/v3/probe_rspg_lr3e4",
+  "common": {
+    "steps": 100,
+    "batch": 512,
+    "update_mb": 32,
+    "reward": "nrmse",
+    "lr": 0.0003,
+    "const_mode": "fit",
+    "max_train": 1000
+  },
+  "cells": [
+    {
+      "problems": [
+        "feynman_II_4_23",
+        "feynman_I_27_6",
+        "feynman_III_7_38"
+      ],
+      "algos": [
+        "rspg"
+      ],
+      "replays": [
+        "none"
+      ],
+      "seeds": [
+        42,
+        123,
+        456,
+        789
+      ]
+    }
+  ]
+}
