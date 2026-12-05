@@ -6,7 +6,6 @@
  "seed": 42,
  "truth": "x_1*(x_3-x_2)*x_4/x_5",
  "provenance": {
-<<<<<<< HEAD
   "commit": "bdfa8cfcd0e067a1838671a81622dc40fef1f044",
   "dirty": false,
   "config_hash": "38dd21523f319cf3",
@@ -15,16 +14,6 @@
   "python": "3.13.16",
   "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
   "gpu": "NVIDIA A100-SXM4-40GB",
-=======
-  "commit": "e0586edc783750ad9c55ea23128fb4d899b3011e",
-  "dirty": false,
-  "config_hash": "38dd21523f319cf3",
-  "data_hash": "89256f3c4eb32b04",
-  "started": "2026-12-03T19:41:29+00:00",
-  "python": "3.13.16",
-  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
-  "gpu": "NVIDIA L4",
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
   "versions": {
    "torch": "2.14.1+cu130",
    "transformers": "5.24.0",
@@ -32,11 +21,7 @@
    "numpy": "2.4.6",
    "sympy": "1.14.0"
   },
-<<<<<<< HEAD
   "finished": "2026-12-03T20:32:59+00:00"
-=======
-  "finished": "2026-12-03T20:39:25+00:00"
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
  },
  "config": {
   "problem": "feynman_II_2_42",
@@ -95,7 +80,6 @@
  "counters": {
   "steps": 100,
   "samples": 51200,
-<<<<<<< HEAD
   "unique_evals": 33801,
   "update_tokens": 2589366,
   "seconds": 3545.3929545879364
@@ -110,32 +94,12 @@
   "complexity": 11,
   "step_found": 31,
   "test_r2": 0.8099412155035497,
-=======
-  "unique_evals": 32620,
-  "update_tokens": 2572588,
-  "seconds": 3456.825385093689
- },
- "best": {
-  "expression": "x_5**C*(C*x_2 + C)*log(x_2/x_3**C)",
-  "constants": [
-   -0.896895798612527,
-   -2.7719652090185853,
-   -12.63195486856439,
-   1.0494815900146564
-  ],
-  "train_r2": 0.7270741050796119,
-  "train_reward": 0.656847626858832,
-  "complexity": 22,
-  "step_found": 22,
-  "test_r2": 0.7239823477670342,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
   "symbolic_match": false
  },
  "final_policy": {
   "samples": 512,
   "temperature": 0.5,
   "valid_rate": 1.0,
-<<<<<<< HEAD
   "mean_reward": 0.6186330365108089,
   "solved_frac": 0.0,
   "unique_frac": 0.8515625,
@@ -187,96 +151,6 @@
    "train_r2": 0.7206349588075978,
    "train_reward": 0.6542148035339767,
    "complexity": 18
-=======
-  "mean_reward": 0.6171465595296213,
-  "solved_frac": 0.0,
-  "unique_frac": 0.822265625,
-  "kl_from_prior_per_token": 0.7893536373028156
- },
- "top": [
-  {
-   "expression": "x_5**C*(C*x_2 + C)*log(x_2/x_3**C)",
-   "constants": [
-    -0.896895798612527,
-    -2.7719652090185853,
-    -12.63195486856439,
-    1.0494815900146564
-   ],
-   "train_r2": 0.7270741050796119,
-   "train_reward": 0.656847626858832,
-   "complexity": 22
-  },
-  {
-   "expression": "x_4*(C*x_2 + C*x_3**C) + C",
-   "constants": [
-    -0.20793087084843934,
-    -1.1434154752299515,
-    1.0779901196003454,
-    1.0631762707207284
-   ],
-   "train_r2": 0.72074983902226,
-   "train_reward": 0.6542613241527884,
-   "complexity": 16
-  },
-  {
-   "expression": "C*x_4*(x_2 + C*x_3**C) + C",
-   "constants": [
-    -1.1434153535897413,
-    -0.9427808110789889,
-    1.0631763520274347,
-    -0.20792932139682394
-   ],
-   "train_r2": 0.7207498390220273,
-   "train_reward": 0.654261324152694,
-   "complexity": 16
-  },
-  {
-   "expression": "C*x_4*(C*x_2 + C*x_3 + C) + C",
-   "constants": [
-    -0.2115711705046874,
-    5.406228152366982,
-    -5.786548711505768,
-    0.8928141188841711,
-    -0.20345396467707366
-   ],
-   "train_r2": 0.7207059873750729,
-   "train_reward": 0.6542435645659302,
-   "complexity": 17
-  },
-  {
-   "expression": "C*x_4**C*(x_2 + C*x_3 + C)",
-   "constants": [
-    -1.1772105189851196,
-    0.9778679997877356,
-    -1.069831761803001,
-    0.21547573059460723
-   ],
-   "train_r2": 0.7206359917679833,
-   "train_reward": 0.654215221758076,
-   "complexity": 16
-  },
-  {
-   "expression": "x_4*(C*x_2 + C*x_3**C)",
-   "constants": [
-    -1.1440170169283896,
-    1.03585438816987,
-    1.0827273275376788
-   ],
-   "train_r2": 0.7206358455146649,
-   "train_reward": 0.6542151625430805,
-   "complexity": 14
-  },
-  {
-   "expression": "C*x_4*(C*x_2 + x_3 - C)",
-   "constants": [
-    1.2239737165032345,
-    -0.934200025302024,
-    0.20245987601166202
-   ],
-   "train_r2": 0.7206027407401587,
-   "train_reward": 0.6542017597674894,
-   "complexity": 13
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
   },
   {
    "expression": "C*x_4*(x_2 + C*x_3 + C)",
@@ -290,7 +164,6 @@
    "complexity": 13
   },
   {
-<<<<<<< HEAD
    "expression": "C*x_4*(x_2 + C*x_3 - C)",
    "constants": [
     -1.1434361533519222,
@@ -414,148 +287,6 @@
   },
   {
    "expression": "C*x_1*(C*x_2 + C*x_3) + C",
-=======
-   "expression": "C*x_4*(x_2 - C*x_3 + C)",
-   "constants": [
-    -1.1434347448746154,
-    1.0704363946091702,
-    0.21672585102341924
-   ],
-   "train_r2": 0.7206027407396054,
-   "train_reward": 0.6542017597672655,
-   "complexity": 13
-  },
-  {
-   "expression": "C*x_4*(C*x_3 + C*x_2) + C",
-   "constants": [
-    -0.21207594303999588,
-    5.491551961135724,
-    -5.677077375983494,
-    -0.40270591673086825
-   ],
-   "train_r2": 0.7203818051556061,
-   "train_reward": 0.6541123463224385,
-   "complexity": 15
-  },
-  {
-   "expression": "C*(x_4 - C)*(x_2 + C*x_3)",
-   "constants": [
-    -1.1541809780110261,
-    -0.08454059813934325,
-    -1.0023346738064174
-   ],
-   "train_r2": 0.7198663336698418,
-   "train_reward": 0.6539039652643132,
-   "complexity": 15
-  },
-  {
-   "expression": "x_4*(C*x_3 - x_2**C)",
-   "constants": [
-    1.1265650854313471,
-    1.0928694769169898
-   ],
-   "train_r2": 0.7177639374179703,
-   "train_reward": 0.6530574111981451,
-   "complexity": 12
-  },
-  {
-   "expression": "C*x_4*(x_3 - exp(C*x_2))",
-   "constants": [
-    1.1875034257701722,
-    0.3376234562498263
-   ],
-   "train_r2": 0.7177180154586231,
-   "train_reward": 0.6530389798558548,
-   "complexity": 14
-  },
-  {
-   "expression": "x_1**C*(x_2 + (x_3 - C*x_2) + log(x_2))",
-   "constants": [
-    1.1301808919975351,
-    2.3501919183994535
-   ],
-   "train_r2": 0.7102220427504284,
-   "train_reward": 0.6500639131031614,
-   "complexity": 21
-  },
-  {
-   "expression": "C*x_1*(C*x_2 + C*x_4 + C*x_3) + C",
-   "constants": [
-    -0.17586631204042755,
-    6.5996636418218655,
-    -6.878883093678618,
-    0.15039185554370146,
-    -0.39372540900009223
-   ],
-   "train_r2": 0.7096724775626212,
-   "train_reward": 0.6498483775699133,
-   "complexity": 19
-  },
-  {
-   "expression": "C*(C*x_3 + x_2 - C)*(x_1 + C)**C",
-   "constants": [
-    -0.4708785958858608,
-    1.2230713422101307,
-    1.3780192560718636,
-    -1.0454332330499527,
-    -0.17587643803218683
-   ],
-   "train_r2": 0.7095032528175528,
-   "train_reward": 0.6497820786786048,
-   "complexity": 20
-  },
-  {
-   "expression": "C*x_1*(x_2 - C*x_3 - C) + C",
-   "constants": [
-    -1.1603152526804084,
-    1.0429593431996624,
-    -0.0711905101446833,
-    -0.3906857664607917
-   ],
-   "train_r2": 0.7094838547812108,
-   "train_reward": 0.6497744810114031,
-   "complexity": 15
-  },
-  {
-   "expression": "C*x_1*(x_2 + C*x_3 + C) + C",
-   "constants": [
-    -1.160316773504218,
-    -1.0429546736515523,
-    0.07117265570480955,
-    -0.3907058602651952
-   ],
-   "train_r2": 0.7094838547801461,
-   "train_reward": 0.6497744810109861,
-   "complexity": 15
-  },
-  {
-   "expression": "C*x_1*(C*x_2 - x_3**C + C)",
-   "constants": [
-    -0.838082081655382,
-    1.3836468157258548,
-    -0.34628548210585824,
-    1.187233247568179
-   ],
-   "train_r2": 0.7094811339284012,
-   "train_reward": 0.6497734153641026,
-   "complexity": 16
-  },
-  {
-   "expression": "C*x_1*(x_2 + C*x_3) + C*x_3**C - C*x_2",
-   "constants": [
-    -1.1498480890432736,
-    -1.024100371611752,
-    0.059405028926883804,
-    -0.5390762884953746,
-    -0.7505125579155071
-   ],
-   "train_r2": 0.7094627368411413,
-   "train_reward": 0.6497662101964781,
-   "complexity": 22
-  },
-  {
-   "expression": "C*x_1*(C*x_3 + C*x_2) + C",
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "constants": [
     -0.23375240762986427,
     5.001645769937062,
@@ -567,7 +298,6 @@
    "complexity": 15
   },
   {
-<<<<<<< HEAD
    "expression": "x_1*(C*x_2 + C*x_3**C)",
    "constants": [
     -1.1547190083953127,
@@ -614,102 +344,6 @@
    "train_r2": 0.7091654942576744,
    "train_reward": 0.6496498497069857,
    "complexity": 17
-=======
-   "expression": "C*x_1*(x_2 - C*x_3) + C",
-   "constants": [
-    -1.169146890377615,
-    1.027321302862873,
-    -0.47673997252545813
-   ],
-   "train_r2": 0.709425064289364,
-   "train_reward": 0.6497514570576319,
-   "complexity": 13
-  },
-  {
-   "expression": "C*(C*x_1 - C)*(x_3 - C*x_2 + C)",
-   "constants": [
-    0.7226235286430926,
-    1.617052099638915,
-    -0.2032649653138157,
-    0.9579935849423872,
-    -0.1648521179167086
-   ],
-   "train_r2": 0.7092359007068423,
-   "train_reward": 0.6496774023249288,
-   "complexity": 19
-  },
-  {
-   "expression": "x_1**C*(C*x_2 - C*x_3 - C)",
-   "constants": [
-    0.9686379331683873,
-    -1.2081466052869174,
-    -1.2611800137995954,
-    0.20813073510403557
-   ],
-   "train_r2": 0.7091654942586274,
-   "train_reward": 0.6496498497073586,
-   "complexity": 16
-  },
-  {
-   "expression": "x_1**C*(C*x_2 - C*(x_3 + C))",
-   "constants": [
-    0.9686407588026051,
-    -1.2081425097513012,
-    -1.2611757405074047,
-    -0.1650286394854206
-   ],
-   "train_r2": 0.7091654942585828,
-   "train_reward": 0.6496498497073412,
-   "complexity": 18
-  },
-  {
-   "expression": "x_1**C*(C*x_2 + C*x_3 + C)",
-   "constants": [
-    0.9686392581626829,
-    -1.2081440821257834,
-    1.2611784357511175,
-    -0.20813439055007116
-   ],
-   "train_r2": 0.7091654942584893,
-   "train_reward": 0.6496498497073047,
-   "complexity": 16
-  },
-  {
-   "expression": "x_1**C*(C*x_3 + C*x_2 + C)",
-   "constants": [
-    0.9686392581626829,
-    -1.2081440821257834,
-    1.2611784357511175,
-    -0.20813439055007116
-   ],
-   "train_r2": 0.7091654942584893,
-   "train_reward": 0.6496498497073047,
-   "complexity": 16
-  },
-  {
-   "expression": "C*x_1**C*(x_2 + C*x_3 + C)",
-   "constants": [
-    -1.2081451035512019,
-    0.9686403669425404,
-    -1.0438947820396038,
-    0.17226795778405724
-   ],
-   "train_r2": 0.7091654942574324,
-   "train_reward": 0.649649849706891,
-   "complexity": 16
-  },
-  {
-   "expression": "C*x_1**C*(C*x_2 - x_3 + C)",
-   "constants": [
-    -1.2611788116751856,
-    0.9686375495273206,
-    0.9579494862438186,
-    0.16502916335542475
-   ],
-   "train_r2": 0.7091654942573159,
-   "train_reward": 0.6496498497068455,
-   "complexity": 16
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
   },
   {
    "expression": "x_1**C*(C*x_2 + C*x_3 - C)",
@@ -737,7 +371,6 @@
    "complexity": 18
   },
   {
-<<<<<<< HEAD
    "expression": "C*x_1**C*(C*x_3 + C*x_2 - C)",
    "constants": [
     0.21824059213613656,
@@ -749,20 +382,6 @@
    "train_r2": 0.7091654942464183,
    "train_reward": 0.6496498497025812,
    "complexity": 18
-=======
-   "expression": "C*x_1**C*(C*x_2 + C*x_3 + C*x_2 - C)",
-   "constants": [
-    -0.08135787731492303,
-    0.9673459234340055,
-    7.43921665115689,
-    7.43921665115689,
-    -15.519975109504168,
-    -2.5175484861242987
-   ],
-   "train_r2": 0.7091651517646685,
-   "train_reward": 0.6496497156908124,
-   "complexity": 22
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
   },
   {
    "expression": "C*x_1*(x_3 + C*x_2 - C)",
@@ -776,7 +395,6 @@
    "complexity": 13
   },
   {
-<<<<<<< HEAD
    "expression": "C*x_1*(x_3 - C*x_2 + C)",
    "constants": [
     1.2115945144201985,
@@ -807,51 +425,6 @@
    ],
    "train_r2": 0.7091016183876784,
    "train_reward": 0.6496248576501531,
-=======
-   "expression": "C*x_1*(x_2 + C + C*x_3 - C)",
-   "constants": [
-    -1.1603711914802728,
-    -1.0441440159704083,
-    0.913444729780052,
-    1.0865495042746347
-   ],
-   "train_r2": 0.7091016183878028,
-   "train_reward": 0.6496248576502017,
-   "complexity": 15
-  },
-  {
-   "expression": "C*x_1*(-x_2 + C*x_3 + C)",
-   "constants": [
-    1.1603710294847052,
-    1.0441438202213191,
-    -0.17310430843681066
-   ],
-   "train_r2": 0.7091016183877905,
-   "train_reward": 0.649624857650197,
-   "complexity": 14
-  },
-  {
-   "expression": "C*x_1*(x_2 + C*x_3 + C*x_3 + C)",
-   "constants": [
-    -1.16037115070686,
-    -0.5220718461952031,
-    -0.5220718461952031,
-    0.17310384631130024
-   ],
-   "train_r2": 0.7091016183877838,
-   "train_reward": 0.6496248576501942,
-   "complexity": 17
-  },
-  {
-   "expression": "C*x_1*(x_2 - C*x_3 + C)",
-   "constants": [
-    -1.1603708250324893,
-    1.0441445742104791,
-    0.17310631246156025
-   ],
-   "train_r2": 0.7091016183877683,
-   "train_reward": 0.6496248576501882,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "complexity": 13
   },
   {
@@ -866,23 +439,7 @@
    "complexity": 13
   },
   {
-<<<<<<< HEAD
    "expression": "C*x_1*(x_3 + C*x_2 + C*x_3 + C)",
-=======
-   "expression": "C*x_1*(C*x_2 + C*x_3 - C)",
-   "constants": [
-    0.25043387318072635,
-    -4.633444108138761,
-    4.837979147030726,
-    0.8020606603637004
-   ],
-   "train_r2": 0.709101618387667,
-   "train_reward": 0.6496248576501485,
-   "complexity": 15
-  },
-  {
-   "expression": "C*x_1*(x_3 + C*x_3 + C*x_2 + C)",
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "constants": [
     0.1913365726157005,
     -6.064554527560281,
@@ -894,7 +451,6 @@
    "complexity": 17
   },
   {
-<<<<<<< HEAD
    "expression": "x_1*(C*x_2 + C*x_3 + C*x_2 + C)",
    "constants": [
     -0.5801863258954795,
@@ -917,17 +473,6 @@
    "train_r2": 0.7091016183776739,
    "train_reward": 0.6496248576462391,
    "complexity": 15
-=======
-   "expression": "C*x_1*(x_3 + C*x_2 + C)",
-   "constants": [
-    1.2116090981802157,
-    -0.9577015277527695,
-    -0.16585014860965103
-   ],
-   "train_r2": 0.709101618305298,
-   "train_reward": 0.649624857617924,
-   "complexity": 13
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
   },
   {
    "expression": "x_1*(C*x_2 + C*x_3 + C)",
@@ -941,36 +486,6 @@
    "complexity": 13
   },
   {
-<<<<<<< HEAD
-=======
-   "expression": "C*x_1**C*(C*x_3 + C*x_2 + C*x_3 + C)",
-   "constants": [
-    0.07467806619910854,
-    0.966987150033121,
-    -16.44481583855871,
-    8.397830052213237,
-    8.397829210795159,
-    -1.7177526250297008
-   ],
-   "train_r2": 0.7090772655055575,
-   "train_reward": 0.6496153305763528,
-   "complexity": 22
-  },
-  {
-   "expression": "C*x_1*(C*x_2 + C*x_2 + C*x_3 - C)",
-   "constants": [
-    -0.05999925927117853,
-    9.807107825667188,
-    9.807107825667188,
-    -19.9223734796656,
-    -1.3637803481402901
-   ],
-   "train_r2": 0.70889039527852,
-   "train_reward": 0.6495422477671936,
-   "complexity": 19
-  },
-  {
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "expression": "C*x_1*(C*x_2 + C*x_3 + C)",
    "constants": [
     -0.05421110269485723,
@@ -995,7 +510,6 @@
    "complexity": 15
   },
   {
-<<<<<<< HEAD
    "expression": "C*x_1**C*(C*x_3 + C*x_2**C)",
    "constants": [
     0.6767576535582464,
@@ -1007,28 +521,6 @@
    "train_r2": 0.7086965866278425,
    "train_reward": 0.6494664935554484,
    "complexity": 19
-=======
-   "expression": "C*x_1*(x_2 - x_3 - C)",
-   "constants": [
-    -1.185860260354836,
-    -0.040087560042835035
-   ],
-   "train_r2": 0.7087839978923796,
-   "train_reward": 0.6495006547892358,
-   "complexity": 11
-  },
-  {
-   "expression": "C*(C*x_1 - C)*(C*x_3 + x_2)",
-   "constants": [
-    0.10109240003295254,
-    -11.643321280545619,
-    0.45280085948943527,
-    -0.990558037934158
-   ],
-   "train_r2": 0.7086661507806806,
-   "train_reward": 0.6494546009553124,
-   "complexity": 17
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
   },
   {
    "expression": "C*x_1**C*(x_2 + C*x_3)",
@@ -1042,7 +534,6 @@
    "complexity": 14
   },
   {
-<<<<<<< HEAD
    "expression": "C*x_1**C*(C*x_2 + C*x_2 + C*x_3)",
    "constants": [
     -0.10244739575275466,
@@ -1183,24 +674,12 @@
    "train_r2": 0.707171605039618,
    "train_reward": 0.6488719135905526,
    "complexity": 12
-=======
-   "expression": "C*x_1**C*(C*x_2 + x_3)",
-   "constants": [
-    1.2306433496060012,
-    0.967570230343912,
-    -1.00955232350505
-   ],
-   "train_r2": 0.7086621755324866,
-   "train_reward": 0.6494530477321605,
-   "complexity": 14
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
   }
  ],
  "history": [
   {
    "step": 0,
    "temperature": 1.0,
-<<<<<<< HEAD
    "valid_rate": 0.65234375,
    "mean_reward": 0.2687006281821365,
    "max_reward": 0.5483573512030845,
@@ -1219,26 +698,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0901728570461273,
    "grad_norm": 0.03940007463097572,
-=======
-   "valid_rate": 0.625,
-   "mean_reward": 0.25506493715057954,
-   "max_reward": 0.6122422199853804,
-   "zero_reward_frac": 0.375,
-   "unique_frac": 1.0,
-   "best_r2": 0.5988798394288639,
-   "best_reward": 0.6122422199853804,
-   "n_replay": 0,
-   "samples_total": 512,
-   "unique_evals": 512,
-   "update_tokens": 19382,
-   "sample_drift": 4.076957702636719e-05,
-   "seconds": 34.13300323486328,
-   "loss": -0.011201074172277004,
-   "approx_kl": 2.5214960473989285e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0930395536124706,
-   "grad_norm": 0.032243192195892334,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1246,7 +705,6 @@
   {
    "step": 1,
    "temperature": 0.999876640091433,
-<<<<<<< HEAD
    "valid_rate": 0.65234375,
    "mean_reward": 0.27295857558798664,
    "max_reward": 0.6492744628232148,
@@ -1265,26 +723,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0928608989343047,
    "grad_norm": 0.03963542357087135,
-=======
-   "valid_rate": 0.685546875,
-   "mean_reward": 0.2818559729281842,
-   "max_reward": 0.6497734153641026,
-   "zero_reward_frac": 0.322265625,
-   "unique_frac": 0.998046875,
-   "best_r2": 0.7094811339284012,
-   "best_reward": 0.6497734153641026,
-   "n_replay": 102,
-   "samples_total": 1024,
-   "unique_evals": 1023,
-   "update_tokens": 43056,
-   "sample_drift": 3.0994415283203125e-05,
-   "seconds": 34.83938241004944,
-   "loss": -0.10775298200314865,
-   "approx_kl": 2.5930714444090127e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0818061511963606,
-   "grad_norm": 0.03249339386820793,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1292,7 +730,6 @@
   {
    "step": 2,
    "temperature": 0.999506682107068,
-<<<<<<< HEAD
    "valid_rate": 0.669921875,
    "mean_reward": 0.2724104019611651,
    "max_reward": 0.6794146232012577,
@@ -1311,26 +748,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0879272315651178,
    "grad_norm": 0.03168366476893425,
-=======
-   "valid_rate": 0.689453125,
-   "mean_reward": 0.2759088515807863,
-   "max_reward": 0.6325986661584972,
-   "zero_reward_frac": 0.318359375,
-   "unique_frac": 0.99609375,
-   "best_r2": 0.7094811339284012,
-   "best_reward": 0.6497734153641026,
-   "n_replay": 102,
-   "samples_total": 1536,
-   "unique_evals": 1532,
-   "update_tokens": 66020,
-   "sample_drift": 3.266334533691406e-05,
-   "seconds": 34.96147441864014,
-   "loss": -0.11350992349131654,
-   "approx_kl": 2.986352590292801e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0971892174954216,
-   "grad_norm": 0.03746238723397255,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1338,7 +755,6 @@
   {
    "step": 3,
    "temperature": 0.99889049115077,
-<<<<<<< HEAD
    "valid_rate": 0.701171875,
    "mean_reward": 0.28315779546094305,
    "max_reward": 0.5864368921548387,
@@ -1357,26 +773,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0938335644702117,
    "grad_norm": 0.0388304740190506,
-=======
-   "valid_rate": 0.6875,
-   "mean_reward": 0.28343912759596984,
-   "max_reward": 0.6212117116334704,
-   "zero_reward_frac": 0.318359375,
-   "unique_frac": 1.0,
-   "best_r2": 0.7094811339284012,
-   "best_reward": 0.6497734153641026,
-   "n_replay": 102,
-   "samples_total": 2048,
-   "unique_evals": 2044,
-   "update_tokens": 88918,
-   "sample_drift": 2.9325485229492188e-05,
-   "seconds": 34.5462749004364,
-   "loss": -0.09988459933083504,
-   "approx_kl": 3.4013797397831764e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0907617568348846,
-   "grad_norm": 0.03868648037314415,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1384,7 +780,6 @@
   {
    "step": 4,
    "temperature": 0.9980286753286195,
-<<<<<<< HEAD
    "valid_rate": 0.7109375,
    "mean_reward": 0.2907605947791584,
    "max_reward": 0.6493384505228506,
@@ -1403,26 +798,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0838711028918624,
    "grad_norm": 0.04005879536271095,
-=======
-   "valid_rate": 0.681640625,
-   "mean_reward": 0.2787114827552628,
-   "max_reward": 0.6500639131031614,
-   "zero_reward_frac": 0.322265625,
-   "unique_frac": 1.0,
-   "best_r2": 0.7102220427504284,
-   "best_reward": 0.6500639131031614,
-   "n_replay": 102,
-   "samples_total": 2560,
-   "unique_evals": 2556,
-   "update_tokens": 112246,
-   "sample_drift": 3.4332275390625e-05,
-   "seconds": 34.71650195121765,
-   "loss": -0.17001205900063118,
-   "approx_kl": 4.2423851205488295e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0840775522713861,
-   "grad_norm": 0.035658955574035645,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1430,7 +805,6 @@
   {
    "step": 5,
    "temperature": 0.9969220851487844,
-<<<<<<< HEAD
    "valid_rate": 0.658203125,
    "mean_reward": 0.272770265497441,
    "max_reward": 0.5545903500268091,
@@ -1449,26 +823,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0824918886646628,
    "grad_norm": 0.04480721428990364,
-=======
-   "valid_rate": 0.689453125,
-   "mean_reward": 0.30129647375898055,
-   "max_reward": 0.5880216668260844,
-   "zero_reward_frac": 0.3125,
-   "unique_frac": 1.0,
-   "best_r2": 0.7102220427504284,
-   "best_reward": 0.6500639131031614,
-   "n_replay": 102,
-   "samples_total": 3072,
-   "unique_evals": 3067,
-   "update_tokens": 135238,
-   "sample_drift": 3.409385681152344e-05,
-   "seconds": 34.63024568557739,
-   "loss": -0.15894975668440264,
-   "approx_kl": 4.757929362600349e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.080618277968218,
-   "grad_norm": 0.041960280388593674,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1476,7 +830,6 @@
   {
    "step": 6,
    "temperature": 0.9955718126821722,
-<<<<<<< HEAD
    "valid_rate": 0.69140625,
    "mean_reward": 0.2985468077030584,
    "max_reward": 0.6194875811244934,
@@ -1495,26 +848,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0749198930958908,
    "grad_norm": 0.03801167383790016,
-=======
-   "valid_rate": 0.658203125,
-   "mean_reward": 0.2744873411561785,
-   "max_reward": 0.6201790114342044,
-   "zero_reward_frac": 0.341796875,
-   "unique_frac": 1.0,
-   "best_r2": 0.7102220427504284,
-   "best_reward": 0.6500639131031614,
-   "n_replay": 102,
-   "samples_total": 3584,
-   "unique_evals": 3576,
-   "update_tokens": 157862,
-   "sample_drift": 3.504753112792969e-05,
-   "seconds": 34.237507343292236,
-   "loss": -0.17638621749938466,
-   "approx_kl": 5.873997697061326e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0829214580977957,
-   "grad_norm": 0.042863961309194565,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1522,7 +855,6 @@
   {
    "step": 7,
    "temperature": 0.9939791904846869,
-<<<<<<< HEAD
    "valid_rate": 0.689453125,
    "mean_reward": 0.29008776227398275,
    "max_reward": 0.6436628694405618,
@@ -1541,26 +873,6 @@
    "kl_ref": 0.0,
    "entropy": 1.070992354458819,
    "grad_norm": 0.048988644033670425,
-=======
-   "valid_rate": 0.6953125,
-   "mean_reward": 0.29415122815151573,
-   "max_reward": 0.6193911629407601,
-   "zero_reward_frac": 0.3046875,
-   "unique_frac": 1.0,
-   "best_r2": 0.7102220427504284,
-   "best_reward": 0.6500639131031614,
-   "n_replay": 102,
-   "samples_total": 4096,
-   "unique_evals": 4085,
-   "update_tokens": 180958,
-   "sample_drift": 4.363059997558594e-05,
-   "seconds": 34.991103410720825,
-   "loss": -0.1677796540025156,
-   "approx_kl": 6.331372806098496e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.068678863036136,
-   "grad_norm": 0.04583560302853584,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1568,7 +880,6 @@
   {
    "step": 8,
    "temperature": 0.9921457902821578,
-<<<<<<< HEAD
    "valid_rate": 0.7265625,
    "mean_reward": 0.3138791686848862,
    "max_reward": 0.6541123463229449,
@@ -1587,26 +898,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0695468820631504,
    "grad_norm": 0.03872557356953621,
-=======
-   "valid_rate": 0.67578125,
-   "mean_reward": 0.2764769294438838,
-   "max_reward": 0.5783557752158685,
-   "zero_reward_frac": 0.326171875,
-   "unique_frac": 1.0,
-   "best_r2": 0.7102220427504284,
-   "best_reward": 0.6500639131031614,
-   "n_replay": 102,
-   "samples_total": 4608,
-   "unique_evals": 4595,
-   "update_tokens": 203800,
-   "sample_drift": 4.76837158203125e-05,
-   "seconds": 35.01655435562134,
-   "loss": -0.17909388208257346,
-   "approx_kl": 6.661248305206927e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0655003398035965,
-   "grad_norm": 0.04197299852967262,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1614,7 +905,6 @@
   {
    "step": 9,
    "temperature": 0.9900734214192357,
-<<<<<<< HEAD
    "valid_rate": 0.736328125,
    "mean_reward": 0.3058205392501395,
    "max_reward": 0.5672001054988524,
@@ -1633,26 +923,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0689407400786877,
    "grad_norm": 0.04141409695148468,
-=======
-   "valid_rate": 0.748046875,
-   "mean_reward": 0.3262204402221676,
-   "max_reward": 0.6494530477321796,
-   "zero_reward_frac": 0.251953125,
-   "unique_frac": 0.998046875,
-   "best_r2": 0.7102220427504284,
-   "best_reward": 0.6500639131031614,
-   "n_replay": 102,
-   "samples_total": 5120,
-   "unique_evals": 5106,
-   "update_tokens": 226610,
-   "sample_drift": 4.220008850097656e-05,
-   "seconds": 34.54875707626343,
-   "loss": -0.15285235596820712,
-   "approx_kl": 7.085845116093095e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0639440446781616,
-   "grad_norm": 0.04005557298660278,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1660,7 +930,6 @@
   {
    "step": 10,
    "temperature": 0.9877641290737884,
-<<<<<<< HEAD
    "valid_rate": 0.69140625,
    "mean_reward": 0.2999355845620536,
    "max_reward": 0.6489199133129849,
@@ -1679,26 +948,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0656434654568634,
    "grad_norm": 0.06348972767591476,
-=======
-   "valid_rate": 0.7109375,
-   "mean_reward": 0.3027242041732775,
-   "max_reward": 0.6530389798558548,
-   "zero_reward_frac": 0.29296875,
-   "unique_frac": 1.0,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 5632,
-   "unique_evals": 5615,
-   "update_tokens": 249350,
-   "sample_drift": 4.0531158447265625e-05,
-   "seconds": 34.1647162437439,
-   "loss": -0.16488830423137796,
-   "approx_kl": 7.528108573316374e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0595961830889187,
-   "grad_norm": 0.04604482650756836,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1706,7 +955,6 @@
   {
    "step": 11,
    "temperature": 0.9852201922385564,
-<<<<<<< HEAD
    "valid_rate": 0.71484375,
    "mean_reward": 0.304082183768712,
    "max_reward": 0.6194734498231849,
@@ -1725,26 +973,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0611204445982974,
    "grad_norm": 0.04648293927311897,
-=======
-   "valid_rate": 0.734375,
-   "mean_reward": 0.31150196357551074,
-   "max_reward": 0.6383451875554113,
-   "zero_reward_frac": 0.265625,
-   "unique_frac": 0.998046875,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 6144,
-   "unique_evals": 6122,
-   "update_tokens": 272088,
-   "sample_drift": 3.981590270996094e-05,
-   "seconds": 34.52328419685364,
-   "loss": -0.16097863398802778,
-   "approx_kl": 8.152273380931485e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.061766054481268,
-   "grad_norm": 0.04275336116552353,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1752,7 +980,6 @@
   {
    "step": 12,
    "temperature": 0.9824441214720628,
-<<<<<<< HEAD
    "valid_rate": 0.736328125,
    "mean_reward": 0.3125113364778731,
    "max_reward": 0.6193977222792666,
@@ -1771,26 +998,6 @@
    "kl_ref": 0.0,
    "entropy": 1.056154506125798,
    "grad_norm": 0.0483882762491703,
-=======
-   "valid_rate": 0.689453125,
-   "mean_reward": 0.2801298059979412,
-   "max_reward": 0.6193456847048323,
-   "zero_reward_frac": 0.314453125,
-   "unique_frac": 1.0,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 6656,
-   "unique_evals": 6627,
-   "update_tokens": 294354,
-   "sample_drift": 3.7670135498046875e-05,
-   "seconds": 33.651979207992554,
-   "loss": -0.18281737226061523,
-   "approx_kl": 7.952297193218324e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0492011454577248,
-   "grad_norm": 0.043391041457653046,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1798,7 +1005,6 @@
   {
    "step": 13,
    "temperature": 0.9794386564209953,
-<<<<<<< HEAD
    "valid_rate": 0.75390625,
    "mean_reward": 0.32960341971696716,
    "max_reward": 0.6214001255823608,
@@ -1817,26 +1023,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0396550634565453,
    "grad_norm": 0.05432205647230148,
-=======
-   "valid_rate": 0.716796875,
-   "mean_reward": 0.3147861218831757,
-   "max_reward": 0.6496498497073047,
-   "zero_reward_frac": 0.28515625,
-   "unique_frac": 0.998046875,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 7168,
-   "unique_evals": 7133,
-   "update_tokens": 316744,
-   "sample_drift": 3.063678741455078e-05,
-   "seconds": 33.097126483917236,
-   "loss": -0.15664560050936416,
-   "approx_kl": 8.96801528998814e-06,
-   "kl_ref": 0.0,
-   "entropy": 1.0427729063667357,
-   "grad_norm": 0.05662642419338226,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1844,7 +1030,6 @@
   {
    "step": 14,
    "temperature": 0.9762067631165049,
-<<<<<<< HEAD
    "valid_rate": 0.7421875,
    "mean_reward": 0.32023939276987257,
    "max_reward": 0.5751152637723762,
@@ -1863,26 +1048,6 @@
    "kl_ref": 0.0,
    "entropy": 1.047232832449178,
    "grad_norm": 0.055670998990535736,
-=======
-   "valid_rate": 0.728515625,
-   "mean_reward": 0.3153220337107907,
-   "max_reward": 0.6494546009553124,
-   "zero_reward_frac": 0.271484375,
-   "unique_frac": 1.0,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 7680,
-   "unique_evals": 7642,
-   "update_tokens": 339088,
-   "sample_drift": 3.0994415283203125e-05,
-   "seconds": 33.73646020889282,
-   "loss": -0.1615626725833863,
-   "approx_kl": 1.1364928377686203e-05,
-   "kl_ref": 0.0,
-   "entropy": 1.0398702664921682,
-   "grad_norm": 0.05309012159705162,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1890,7 +1055,6 @@
   {
    "step": 15,
    "temperature": 0.972751631047092,
-<<<<<<< HEAD
    "valid_rate": 0.724609375,
    "mean_reward": 0.3097486918399252,
    "max_reward": 0.568359208131572,
@@ -1909,26 +1073,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0401631006971002,
    "grad_norm": 0.05789383500814438,
-=======
-   "valid_rate": 0.740234375,
-   "mean_reward": 0.3240608548400703,
-   "max_reward": 0.6436628694405614,
-   "zero_reward_frac": 0.26171875,
-   "unique_frac": 1.0,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 8192,
-   "unique_evals": 8150,
-   "update_tokens": 361518,
-   "sample_drift": 3.552436828613281e-05,
-   "seconds": 33.766637086868286,
-   "loss": -0.16051497843970236,
-   "approx_kl": 1.2255831058143347e-05,
-   "kl_ref": 0.0,
-   "entropy": 1.0292184663315616,
-   "grad_norm": 0.04930810630321503,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1936,7 +1080,6 @@
   {
    "step": 16,
    "temperature": 0.9690766700109659,
-<<<<<<< HEAD
    "valid_rate": 0.7578125,
    "mean_reward": 0.3288166434097321,
    "max_reward": 0.6204100306606168,
@@ -1955,26 +1098,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0280542455924055,
    "grad_norm": 0.054616548120975494,
-=======
-   "valid_rate": 0.78515625,
-   "mean_reward": 0.33888575738582155,
-   "max_reward": 0.6438843912040283,
-   "zero_reward_frac": 0.216796875,
-   "unique_frac": 1.0,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 8704,
-   "unique_evals": 8661,
-   "update_tokens": 383960,
-   "sample_drift": 4.1484832763671875e-05,
-   "seconds": 34.1427686214447,
-   "loss": -0.15564124975450494,
-   "approx_kl": 1.4740582955583682e-05,
-   "kl_ref": 0.0,
-   "entropy": 1.0237375522653263,
-   "grad_norm": 0.06409169733524323,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -1982,7 +1105,6 @@
   {
    "step": 17,
    "temperature": 0.9651855067509859,
-<<<<<<< HEAD
    "valid_rate": 0.7890625,
    "mean_reward": 0.34233246680310353,
    "max_reward": 0.6496248576501531,
@@ -2001,26 +1123,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0210744997796914,
    "grad_norm": 0.06161148473620415,
-=======
-   "valid_rate": 0.751953125,
-   "mean_reward": 0.32895600171295347,
-   "max_reward": 0.6289497433254337,
-   "zero_reward_frac": 0.248046875,
-   "unique_frac": 1.0,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 9216,
-   "unique_evals": 9168,
-   "update_tokens": 405668,
-   "sample_drift": 5.0067901611328125e-05,
-   "seconds": 33.39287710189819,
-   "loss": -0.1615289286322271,
-   "approx_kl": 1.616669180029902e-05,
-   "kl_ref": 0.0,
-   "entropy": 1.0229244393606982,
-   "grad_norm": 0.05574996769428253,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2028,7 +1130,6 @@
   {
    "step": 18,
    "temperature": 0.9610819813755038,
-<<<<<<< HEAD
    "valid_rate": 0.7734375,
    "mean_reward": 0.3498951631091372,
    "max_reward": 0.6429982662028259,
@@ -2047,26 +1148,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0251530857446294,
    "grad_norm": 0.05874195322394371,
-=======
-   "valid_rate": 0.818359375,
-   "mean_reward": 0.3648213635478274,
-   "max_reward": 0.590890475848584,
-   "zero_reward_frac": 0.181640625,
-   "unique_frac": 1.0,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 9728,
-   "unique_evals": 9671,
-   "update_tokens": 428092,
-   "sample_drift": 4.1484832763671875e-05,
-   "seconds": 33.62273120880127,
-   "loss": -0.14491312424070202,
-   "approx_kl": 1.8126303027707936e-05,
-   "kl_ref": 0.0,
-   "entropy": 1.0076662191810708,
-   "grad_norm": 0.06404024362564087,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2074,7 +1155,6 @@
   {
    "step": 19,
    "temperature": 0.9567701435686404,
-<<<<<<< HEAD
    "valid_rate": 0.7890625,
    "mean_reward": 0.34463848972762323,
    "max_reward": 0.6441001352323449,
@@ -2093,26 +1173,6 @@
    "kl_ref": 0.0,
    "entropy": 1.012272903074821,
    "grad_norm": 0.05898245796561241,
-=======
-   "valid_rate": 0.79296875,
-   "mean_reward": 0.33546349417723975,
-   "max_reward": 0.6488719135905526,
-   "zero_reward_frac": 0.20703125,
-   "unique_frac": 1.0,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 10240,
-   "unique_evals": 10176,
-   "update_tokens": 450208,
-   "sample_drift": 4.4345855712890625e-05,
-   "seconds": 32.915478229522705,
-   "loss": -0.16058162378612906,
-   "approx_kl": 1.932284158874666e-05,
-   "kl_ref": 0.0,
-   "entropy": 1.0053249394210677,
-   "grad_norm": 0.05562072619795799,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2120,7 +1180,6 @@
   {
    "step": 20,
    "temperature": 0.9522542485937369,
-<<<<<<< HEAD
    "valid_rate": 0.767578125,
    "mean_reward": 0.3332494696548075,
    "max_reward": 0.6116890593868398,
@@ -2139,26 +1198,6 @@
    "kl_ref": 0.0,
    "entropy": 1.0029920330271125,
    "grad_norm": 0.06305369734764099,
-=======
-   "valid_rate": 0.78125,
-   "mean_reward": 0.33673389602880127,
-   "max_reward": 0.6496498497073047,
-   "zero_reward_frac": 0.22265625,
-   "unique_frac": 1.0,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 10752,
-   "unique_evals": 10677,
-   "update_tokens": 472060,
-   "sample_drift": 4.172325134277344e-05,
-   "seconds": 33.269469261169434,
-   "loss": -0.15636492122818407,
-   "approx_kl": 2.071024100247613e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.9961374678338568,
-   "grad_norm": 0.06523323059082031,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2166,7 +1205,6 @@
   {
    "step": 21,
    "temperature": 0.9475387530939225,
-<<<<<<< HEAD
    "valid_rate": 0.8125,
    "mean_reward": 0.3597244503233472,
    "max_reward": 0.6074865414590049,
@@ -2185,26 +1223,6 @@
    "kl_ref": 0.0,
    "entropy": 0.9930975657577317,
    "grad_norm": 0.06988072395324707,
-=======
-   "valid_rate": 0.818359375,
-   "mean_reward": 0.3736496407604778,
-   "max_reward": 0.6480870418830545,
-   "zero_reward_frac": 0.181640625,
-   "unique_frac": 0.99609375,
-   "best_r2": 0.7177180154586231,
-   "best_reward": 0.6530389798558548,
-   "n_replay": 102,
-   "samples_total": 11264,
-   "unique_evals": 11175,
-   "update_tokens": 493904,
-   "sample_drift": 4.410743713378906e-05,
-   "seconds": 33.30693459510803,
-   "loss": -0.14149322431573336,
-   "approx_kl": 2.0034697177623617e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.9863773927402993,
-   "grad_norm": 0.058069150894880295,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2212,7 +1230,6 @@
   {
    "step": 22,
    "temperature": 0.9426283106939473,
-<<<<<<< HEAD
    "valid_rate": 0.8125,
    "mean_reward": 0.3622234577178849,
    "max_reward": 0.6038093398236972,
@@ -2231,26 +1248,6 @@
    "kl_ref": 0.0,
    "entropy": 0.9895570017397404,
    "grad_norm": 0.0682104080915451,
-=======
-   "valid_rate": 0.83984375,
-   "mean_reward": 0.373608877966379,
-   "max_reward": 0.656847626858832,
-   "zero_reward_frac": 0.16015625,
-   "unique_frac": 0.998046875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 11776,
-   "unique_evals": 11672,
-   "update_tokens": 515202,
-   "sample_drift": 2.8848648071289062e-05,
-   "seconds": 32.71957993507385,
-   "loss": -0.14742877829121426,
-   "approx_kl": 2.0361375401239236e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.9813891196002563,
-   "grad_norm": 0.06493990868330002,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2258,7 +1255,6 @@
   {
    "step": 23,
    "temperature": 0.9375277674076149,
-<<<<<<< HEAD
    "valid_rate": 0.828125,
    "mean_reward": 0.36831605646010385,
    "max_reward": 0.6194675055581577,
@@ -2277,26 +1273,6 @@
    "kl_ref": 0.0,
    "entropy": 0.9721840087634822,
    "grad_norm": 0.0665590688586235,
-=======
-   "valid_rate": 0.79296875,
-   "mean_reward": 0.35537890205776224,
-   "max_reward": 0.6488719135905185,
-   "zero_reward_frac": 0.20703125,
-   "unique_frac": 0.998046875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 12288,
-   "unique_evals": 12169,
-   "update_tokens": 536780,
-   "sample_drift": 3.981590270996094e-05,
-   "seconds": 32.512685775756836,
-   "loss": -0.15170913795979385,
-   "approx_kl": 2.2797624752600848e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.9697830801208814,
-   "grad_norm": 0.06603405624628067,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2304,7 +1280,6 @@
   {
    "step": 24,
    "temperature": 0.9322421568553529,
-<<<<<<< HEAD
    "valid_rate": 0.865234375,
    "mean_reward": 0.389076186142821,
    "max_reward": 0.615207789642136,
@@ -2323,26 +1298,6 @@
    "kl_ref": 0.0,
    "entropy": 0.9619282279163599,
    "grad_norm": 0.07082054018974304,
-=======
-   "valid_rate": 0.84765625,
-   "mean_reward": 0.38987663911092163,
-   "max_reward": 0.6542017597674894,
-   "zero_reward_frac": 0.154296875,
-   "unique_frac": 0.99609375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 12800,
-   "unique_evals": 12662,
-   "update_tokens": 558562,
-   "sample_drift": 4.9114227294921875e-05,
-   "seconds": 33.415101289749146,
-   "loss": -0.13550936496661356,
-   "approx_kl": 2.370198319606485e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.9576664632186294,
-   "grad_norm": 0.05960908159613609,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2350,7 +1305,6 @@
   {
    "step": 25,
    "temperature": 0.9267766952966369,
-<<<<<<< HEAD
    "valid_rate": 0.8203125,
    "mean_reward": 0.3809523238936673,
    "max_reward": 0.6008485303387703,
@@ -2369,26 +1323,6 @@
    "kl_ref": 0.0,
    "entropy": 0.9503513993695378,
    "grad_norm": 0.08009978383779526,
-=======
-   "valid_rate": 0.82421875,
-   "mean_reward": 0.3783062732036599,
-   "max_reward": 0.6184420416827424,
-   "zero_reward_frac": 0.17578125,
-   "unique_frac": 0.998046875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 13312,
-   "unique_evals": 13159,
-   "update_tokens": 580196,
-   "sample_drift": 4.38690185546875e-05,
-   "seconds": 33.146896839141846,
-   "loss": -0.14190917776431888,
-   "approx_kl": 2.5464689003139545e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.9449117498782774,
-   "grad_norm": 0.07124654948711395,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2396,7 +1330,6 @@
   {
    "step": 26,
    "temperature": 0.9211367764821722,
-<<<<<<< HEAD
    "valid_rate": 0.845703125,
    "mean_reward": 0.38941709168835154,
    "max_reward": 0.619487965094987,
@@ -2415,26 +1348,6 @@
    "kl_ref": 0.0,
    "entropy": 0.9502831442902486,
    "grad_norm": 0.08527066558599472,
-=======
-   "valid_rate": 0.85546875,
-   "mean_reward": 0.3966152200823929,
-   "max_reward": 0.6194729389097884,
-   "zero_reward_frac": 0.146484375,
-   "unique_frac": 0.994140625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 13824,
-   "unique_evals": 13639,
-   "update_tokens": 601440,
-   "sample_drift": 4.506111145019531e-05,
-   "seconds": 32.38404297828674,
-   "loss": -0.1352308807448329,
-   "approx_kl": 2.72185659704853e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.9367899550125003,
-   "grad_norm": 0.07154031097888947,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2442,7 +1355,6 @@
   {
    "step": 27,
    "temperature": 0.915327966330913,
-<<<<<<< HEAD
    "valid_rate": 0.86328125,
    "mean_reward": 0.3957807732652555,
    "max_reward": 0.6173528586522328,
@@ -2461,26 +1373,6 @@
    "kl_ref": 0.0,
    "entropy": 0.935354403530558,
    "grad_norm": 0.0763920322060585,
-=======
-   "valid_rate": 0.85546875,
-   "mean_reward": 0.3939029204211262,
-   "max_reward": 0.619836582087124,
-   "zero_reward_frac": 0.14453125,
-   "unique_frac": 0.99609375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 14336,
-   "unique_evals": 14134,
-   "update_tokens": 622926,
-   "sample_drift": 3.814697265625e-05,
-   "seconds": 32.69766402244568,
-   "loss": -0.13924140618958822,
-   "approx_kl": 2.910099271000025e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.9201588955086967,
-   "grad_norm": 0.07280910015106201,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2488,7 +1380,6 @@
   {
    "step": 28,
    "temperature": 0.9093559974371724,
-<<<<<<< HEAD
    "valid_rate": 0.869140625,
    "mean_reward": 0.40395099937736145,
    "max_reward": 0.64538402092496,
@@ -2507,26 +1398,6 @@
    "kl_ref": 0.0,
    "entropy": 0.9259044596304496,
    "grad_norm": 0.08422399312257767,
-=======
-   "valid_rate": 0.888671875,
-   "mean_reward": 0.4164592732802858,
-   "max_reward": 0.6193591346631022,
-   "zero_reward_frac": 0.11328125,
-   "unique_frac": 0.998046875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 14848,
-   "unique_evals": 14610,
-   "update_tokens": 643852,
-   "sample_drift": 4.38690185546875e-05,
-   "seconds": 32.33021402359009,
-   "loss": -0.13594286981970072,
-   "approx_kl": 3.124976447534803e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.9223773959092796,
-   "grad_norm": 0.07332747429609299,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2534,7 +1405,6 @@
   {
    "step": 29,
    "temperature": 0.9032267634132441,
-<<<<<<< HEAD
    "valid_rate": 0.884765625,
    "mean_reward": 0.4140792177923027,
    "max_reward": 0.6538769221114874,
@@ -2553,26 +1423,6 @@
    "kl_ref": 0.0,
    "entropy": 0.9095427269736927,
    "grad_norm": 0.06925047934055328,
-=======
-   "valid_rate": 0.869140625,
-   "mean_reward": 0.40163386590208516,
-   "max_reward": 0.6453840209249612,
-   "zero_reward_frac": 0.130859375,
-   "unique_frac": 0.998046875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 15360,
-   "unique_evals": 15099,
-   "update_tokens": 664876,
-   "sample_drift": 4.9591064453125e-05,
-   "seconds": 32.18376660346985,
-   "loss": -0.14057162567041814,
-   "approx_kl": 3.5020172641339e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.9106151650970181,
-   "grad_norm": 0.07737978547811508,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2580,7 +1430,6 @@
   {
    "step": 30,
    "temperature": 0.8969463130731183,
-<<<<<<< HEAD
    "valid_rate": 0.890625,
    "mean_reward": 0.41828541841540895,
    "max_reward": 0.6542017597674729,
@@ -2599,26 +1448,6 @@
    "kl_ref": 0.0,
    "entropy": 0.8967784551593165,
    "grad_norm": 0.07839295268058777,
-=======
-   "valid_rate": 0.88671875,
-   "mean_reward": 0.4159289041871063,
-   "max_reward": 0.6496498497068455,
-   "zero_reward_frac": 0.11328125,
-   "unique_frac": 0.986328125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 15872,
-   "unique_evals": 15572,
-   "update_tokens": 685616,
-   "sample_drift": 4.9591064453125e-05,
-   "seconds": 32.141456604003906,
-   "loss": -0.13157809764379635,
-   "approx_kl": 3.7444201131910805e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.8962322911247611,
-   "grad_norm": 0.0742407739162445,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2626,7 +1455,6 @@
   {
    "step": 31,
    "temperature": 0.8905208444630326,
-<<<<<<< HEAD
    "valid_rate": 0.890625,
    "mean_reward": 0.4221157954729123,
    "max_reward": 0.7010714060461436,
@@ -2645,26 +1473,6 @@
    "kl_ref": 0.0,
    "entropy": 0.8817080610121291,
    "grad_norm": 0.07195109874010086,
-=======
-   "valid_rate": 0.896484375,
-   "mean_reward": 0.4215215392467604,
-   "max_reward": 0.64538402092496,
-   "zero_reward_frac": 0.10546875,
-   "unique_frac": 0.998046875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 16384,
-   "unique_evals": 16049,
-   "update_tokens": 706364,
-   "sample_drift": 4.1484832763671875e-05,
-   "seconds": 31.908897399902344,
-   "loss": -0.13122541495249607,
-   "approx_kl": 3.703404235913387e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.883500703300039,
-   "grad_norm": 0.07118981331586838,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2672,7 +1480,6 @@
   {
    "step": 32,
    "temperature": 0.8839566987447491,
-<<<<<<< HEAD
    "valid_rate": 0.904296875,
    "mean_reward": 0.4278107180000277,
    "max_reward": 0.6494326359925472,
@@ -2691,26 +1498,6 @@
    "kl_ref": 0.0,
    "entropy": 0.8750625847217938,
    "grad_norm": 0.08671047538518906,
-=======
-   "valid_rate": 0.921875,
-   "mean_reward": 0.4270257051999513,
-   "max_reward": 0.649624857650197,
-   "zero_reward_frac": 0.078125,
-   "unique_frac": 0.99609375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 16896,
-   "unique_evals": 16516,
-   "update_tokens": 727218,
-   "sample_drift": 2.7418136596679688e-05,
-   "seconds": 31.91856026649475,
-   "loss": -0.1342362689319998,
-   "approx_kl": 4.142922958157441e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.8711717898646991,
-   "grad_norm": 0.08214659243822098,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2718,7 +1505,6 @@
   {
    "step": 33,
    "temperature": 0.8772603539375928,
-<<<<<<< HEAD
    "valid_rate": 0.92578125,
    "mean_reward": 0.44542095019509964,
    "max_reward": 0.6541123463228755,
@@ -2737,26 +1523,6 @@
    "kl_ref": 0.0,
    "entropy": 0.8622569326932232,
    "grad_norm": 0.07942918688058853,
-=======
-   "valid_rate": 0.91015625,
-   "mean_reward": 0.4349410121721705,
-   "max_reward": 0.649624857617924,
-   "zero_reward_frac": 0.091796875,
-   "unique_frac": 1.0,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 17408,
-   "unique_evals": 16978,
-   "update_tokens": 748028,
-   "sample_drift": 3.0517578125e-05,
-   "seconds": 32.08408975601196,
-   "loss": -0.13070745781684917,
-   "approx_kl": 4.4687547000883175e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.8586876715222995,
-   "grad_norm": 0.08523125946521759,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2764,7 +1530,6 @@
   {
    "step": 34,
    "temperature": 0.8704384185254288,
-<<<<<<< HEAD
    "valid_rate": 0.923828125,
    "mean_reward": 0.4476315453410692,
    "max_reward": 0.6195180564287602,
@@ -2783,26 +1548,6 @@
    "kl_ref": 0.0,
    "entropy": 0.8577969685817759,
    "grad_norm": 0.08427225798368454,
-=======
-   "valid_rate": 0.9375,
-   "mean_reward": 0.4447094272997545,
-   "max_reward": 0.6539039652643132,
-   "zero_reward_frac": 0.0625,
-   "unique_frac": 0.984375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 17920,
-   "unique_evals": 17432,
-   "update_tokens": 768830,
-   "sample_drift": 3.886222839355469e-05,
-   "seconds": 32.47974491119385,
-   "loss": -0.1288569857812642,
-   "approx_kl": 4.932553982943276e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.8419054637973508,
-   "grad_norm": 0.08812349289655685,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2810,7 +1555,6 @@
   {
    "step": 35,
    "temperature": 0.8634976249348867,
-<<<<<<< HEAD
    "valid_rate": 0.931640625,
    "mean_reward": 0.4529085803633077,
    "max_reward": 0.6493384505228506,
@@ -2829,26 +1573,6 @@
    "kl_ref": 0.0,
    "entropy": 0.8359447447583079,
    "grad_norm": 0.07809959352016449,
-=======
-   "valid_rate": 0.94140625,
-   "mean_reward": 0.4572354025459536,
-   "max_reward": 0.6494263533349991,
-   "zero_reward_frac": 0.060546875,
-   "unique_frac": 0.990234375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 18432,
-   "unique_evals": 17883,
-   "update_tokens": 789472,
-   "sample_drift": 2.86102294921875e-05,
-   "seconds": 32.33135533332825,
-   "loss": -0.12632342491997406,
-   "approx_kl": 4.991053056490536e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.8326612451734643,
-   "grad_norm": 0.08584936708211899,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2856,7 +1580,6 @@
   {
    "step": 36,
    "temperature": 0.8564448228912682,
-<<<<<<< HEAD
    "valid_rate": 0.921875,
    "mean_reward": 0.4489582601869514,
    "max_reward": 0.6229262549627116,
@@ -2875,26 +1598,6 @@
    "kl_ref": 0.0,
    "entropy": 0.8226448126758139,
    "grad_norm": 0.09248042851686478,
-=======
-   "valid_rate": 0.923828125,
-   "mean_reward": 0.45288715297523396,
-   "max_reward": 0.6492879029295098,
-   "zero_reward_frac": 0.076171875,
-   "unique_frac": 0.974609375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 18944,
-   "unique_evals": 18315,
-   "update_tokens": 809930,
-   "sample_drift": 4.410743713378906e-05,
-   "seconds": 31.989469528198242,
-   "loss": -0.12826773435032618,
-   "approx_kl": 4.793881717368251e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.818414733124276,
-   "grad_norm": 0.07958435267210007,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2902,7 +1605,6 @@
   {
    "step": 37,
    "temperature": 0.8492869726586951,
-<<<<<<< HEAD
    "valid_rate": 0.94140625,
    "mean_reward": 0.4649143284103393,
    "max_reward": 0.6426116176777003,
@@ -2921,26 +1623,6 @@
    "kl_ref": 0.0,
    "entropy": 0.8124242587170254,
    "grad_norm": 0.07858410477638245,
-=======
-   "valid_rate": 0.93359375,
-   "mean_reward": 0.45826192717717223,
-   "max_reward": 0.6530574111981451,
-   "zero_reward_frac": 0.06640625,
-   "unique_frac": 0.98828125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 19456,
-   "unique_evals": 18742,
-   "update_tokens": 830512,
-   "sample_drift": 4.863739013671875e-05,
-   "seconds": 32.06681156158447,
-   "loss": -0.12263478051560621,
-   "approx_kl": 5.2712046130499797e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.8067229347458731,
-   "grad_norm": 0.08373758941888809,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2948,7 +1630,6 @@
   {
    "step": 38,
    "temperature": 0.8420311381711696,
-<<<<<<< HEAD
    "valid_rate": 0.93359375,
    "mean_reward": 0.45659182867598397,
    "max_reward": 0.6533180231090472,
@@ -2967,26 +1648,6 @@
    "kl_ref": 0.0,
    "entropy": 0.7925457045591127,
    "grad_norm": 0.08444952219724655,
-=======
-   "valid_rate": 0.947265625,
-   "mean_reward": 0.46767770559008137,
-   "max_reward": 0.6541123463224385,
-   "zero_reward_frac": 0.052734375,
-   "unique_frac": 0.98828125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 19968,
-   "unique_evals": 19171,
-   "update_tokens": 851016,
-   "sample_drift": 5.626678466796875e-05,
-   "seconds": 31.760419130325317,
-   "loss": -0.13012957545773438,
-   "approx_kl": 5.2421599033517944e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.7953882481281956,
-   "grad_norm": 0.08868388086557388,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -2994,7 +1655,6 @@
   {
    "step": 39,
    "temperature": 0.8346844800613229,
-<<<<<<< HEAD
    "valid_rate": 0.9375,
    "mean_reward": 0.4639592201640803,
    "max_reward": 0.6204100306606168,
@@ -3013,26 +1673,6 @@
    "kl_ref": 0.0,
    "entropy": 0.7819509766219805,
    "grad_norm": 0.0980871319770813,
-=======
-   "valid_rate": 0.958984375,
-   "mean_reward": 0.4709265291108453,
-   "max_reward": 0.6496774023249288,
-   "zero_reward_frac": 0.041015625,
-   "unique_frac": 0.98046875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 20480,
-   "unique_evals": 19582,
-   "update_tokens": 871536,
-   "sample_drift": 5.054473876953125e-05,
-   "seconds": 31.81773328781128,
-   "loss": -0.1308077924962466,
-   "approx_kl": 5.417850166268748e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.7807437179144472,
-   "grad_norm": 0.08901507407426834,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3040,7 +1680,6 @@
   {
    "step": 40,
    "temperature": 0.8272542485937369,
-<<<<<<< HEAD
    "valid_rate": 0.95703125,
    "mean_reward": 0.47783191019150695,
    "max_reward": 0.6488719135905526,
@@ -3059,26 +1698,6 @@
    "kl_ref": 0.0,
    "entropy": 0.7755326405943682,
    "grad_norm": 0.07681656628847122,
-=======
-   "valid_rate": 0.953125,
-   "mean_reward": 0.4743838228351088,
-   "max_reward": 0.6204100306606168,
-   "zero_reward_frac": 0.046875,
-   "unique_frac": 0.9609375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 20992,
-   "unique_evals": 19971,
-   "update_tokens": 891684,
-   "sample_drift": 4.476308822631836e-05,
-   "seconds": 31.99115228652954,
-   "loss": -0.12656396788467345,
-   "approx_kl": 5.1374150950780385e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.7731527284098169,
-   "grad_norm": 0.07703836262226105,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3086,7 +1705,6 @@
   {
    "step": 41,
    "temperature": 0.8197477765098073,
-<<<<<<< HEAD
    "valid_rate": 0.96484375,
    "mean_reward": 0.4839582710533834,
    "max_reward": 0.6495117147039243,
@@ -3105,26 +1723,6 @@
    "kl_ref": 0.0,
    "entropy": 0.7570300154232731,
    "grad_norm": 0.08561572432518005,
-=======
-   "valid_rate": 0.94921875,
-   "mean_reward": 0.47841898478663025,
-   "max_reward": 0.6204537746349875,
-   "zero_reward_frac": 0.05078125,
-   "unique_frac": 0.982421875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 21504,
-   "unique_evals": 20353,
-   "update_tokens": 912250,
-   "sample_drift": 4.2438507080078125e-05,
-   "seconds": 32.34626913070679,
-   "loss": -0.12922057780087925,
-   "approx_kl": 4.803252152915271e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.7552400440908968,
-   "grad_norm": 0.10410021245479584,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3133,7 +1731,6 @@
    "step": 42,
    "temperature": 0.8121724717912138,
    "valid_rate": 0.966796875,
-<<<<<<< HEAD
    "mean_reward": 0.4883819783757015,
    "max_reward": 0.6494664935554484,
    "zero_reward_frac": 0.033203125,
@@ -3151,25 +1748,6 @@
    "kl_ref": 0.0,
    "entropy": 0.7397162743533652,
    "grad_norm": 0.08664660155773163,
-=======
-   "mean_reward": 0.48481279590762305,
-   "max_reward": 0.6494530477321605,
-   "zero_reward_frac": 0.033203125,
-   "unique_frac": 0.966796875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 22016,
-   "unique_evals": 20725,
-   "update_tokens": 932546,
-   "sample_drift": 3.4809112548828125e-05,
-   "seconds": 31.67691421508789,
-   "loss": -0.134690649380597,
-   "approx_kl": 5.6724385995304764e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.7453385119636854,
-   "grad_norm": 0.10303112119436264,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3177,7 +1755,6 @@
   {
    "step": 43,
    "temperature": 0.8045358103491357,
-<<<<<<< HEAD
    "valid_rate": 0.97265625,
    "mean_reward": 0.493796642191064,
    "max_reward": 0.6538769221114915,
@@ -3196,26 +1773,6 @@
    "kl_ref": 0.0,
    "entropy": 0.7314947573468089,
    "grad_norm": 0.09461672604084015,
-=======
-   "valid_rate": 0.9609375,
-   "mean_reward": 0.4864290016988491,
-   "max_reward": 0.6482376777094994,
-   "zero_reward_frac": 0.0390625,
-   "unique_frac": 0.96484375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 22528,
-   "unique_evals": 21100,
-   "update_tokens": 953144,
-   "sample_drift": 4.5299530029296875e-05,
-   "seconds": 32.13414168357849,
-   "loss": -0.1255722668671903,
-   "approx_kl": 6.006521349428279e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.7299300042601924,
-   "grad_norm": 0.08349841088056564,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3223,7 +1780,6 @@
   {
    "step": 44,
    "temperature": 0.7968453286464312,
-<<<<<<< HEAD
    "valid_rate": 0.962890625,
    "mean_reward": 0.4938372735088278,
    "max_reward": 0.6460103622493132,
@@ -3242,26 +1798,6 @@
    "kl_ref": 0.0,
    "entropy": 0.7138911782143017,
    "grad_norm": 0.0654376819729805,
-=======
-   "valid_rate": 0.97265625,
-   "mean_reward": 0.4936814572358723,
-   "max_reward": 0.6542017597672655,
-   "zero_reward_frac": 0.02734375,
-   "unique_frac": 0.96484375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 23040,
-   "unique_evals": 21456,
-   "update_tokens": 973730,
-   "sample_drift": 3.910064697265625e-05,
-   "seconds": 32.140074491500854,
-   "loss": -0.13025945130114755,
-   "approx_kl": 6.753729161768675e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.7123062891575198,
-   "grad_norm": 0.09349710494279861,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3269,7 +1805,6 @@
   {
    "step": 45,
    "temperature": 0.7891086162600578,
-<<<<<<< HEAD
    "valid_rate": 0.978515625,
    "mean_reward": 0.503035390012252,
    "max_reward": 0.6214396356960161,
@@ -3288,26 +1823,6 @@
    "kl_ref": 0.0,
    "entropy": 0.7045179062212508,
    "grad_norm": 0.08501708507537842,
-=======
-   "valid_rate": 0.990234375,
-   "mean_reward": 0.505253856356127,
-   "max_reward": 0.649624857617924,
-   "zero_reward_frac": 0.009765625,
-   "unique_frac": 0.955078125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 23552,
-   "unique_evals": 21778,
-   "update_tokens": 994016,
-   "sample_drift": 3.0875205993652344e-05,
-   "seconds": 31.097961902618408,
-   "loss": -0.174713320157025,
-   "approx_kl": 7.32177156886323e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.7093601006393632,
-   "grad_norm": 0.1001996397972107,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3315,7 +1830,6 @@
   {
    "step": 46,
    "temperature": 0.7813333083910761,
-<<<<<<< HEAD
    "valid_rate": 0.9765625,
    "mean_reward": 0.503171040142023,
    "max_reward": 0.6494530477321796,
@@ -3334,26 +1848,6 @@
    "kl_ref": 0.0,
    "entropy": 0.6909707242933413,
    "grad_norm": 0.07962503284215927,
-=======
-   "valid_rate": 0.98828125,
-   "mean_reward": 0.5102684960223025,
-   "max_reward": 0.649649849706891,
-   "zero_reward_frac": 0.01171875,
-   "unique_frac": 0.9609375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 24064,
-   "unique_evals": 22110,
-   "update_tokens": 1014630,
-   "sample_drift": 2.7418136596679688e-05,
-   "seconds": 31.877325773239136,
-   "loss": -0.14328777870105114,
-   "approx_kl": 8.499040004063661e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.6911030438883852,
-   "grad_norm": 0.1038166955113411,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3361,7 +1855,6 @@
   {
    "step": 47,
    "temperature": 0.7735270783296286,
-<<<<<<< HEAD
    "valid_rate": 0.984375,
    "mean_reward": 0.5076571219281962,
    "max_reward": 0.6453840209249612,
@@ -3380,26 +1873,6 @@
    "kl_ref": 0.0,
    "entropy": 0.6808985009168586,
    "grad_norm": 0.0714406669139862,
-=======
-   "valid_rate": 0.98046875,
-   "mean_reward": 0.5077695249971856,
-   "max_reward": 0.6542151625430805,
-   "zero_reward_frac": 0.01953125,
-   "unique_frac": 0.966796875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 24576,
-   "unique_evals": 22453,
-   "update_tokens": 1035586,
-   "sample_drift": 6.198883056640625e-05,
-   "seconds": 32.075552463531494,
-   "loss": -0.14054350457930317,
-   "approx_kl": 0.00010352947939941733,
-   "kl_ref": 0.0,
-   "entropy": 0.6763647019397467,
-   "grad_norm": 0.11809824407100677,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3407,7 +1880,6 @@
   {
    "step": 48,
    "temperature": 0.7656976298823284,
-<<<<<<< HEAD
    "valid_rate": 0.98046875,
    "mean_reward": 0.5079398141168537,
    "max_reward": 0.651502198459814,
@@ -3426,26 +1898,6 @@
    "kl_ref": 0.0,
    "entropy": 0.6707215864056101,
    "grad_norm": 0.09292126446962357,
-=======
-   "valid_rate": 0.990234375,
-   "mean_reward": 0.5181923943563402,
-   "max_reward": 0.6494404984097212,
-   "zero_reward_frac": 0.009765625,
-   "unique_frac": 0.95703125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 25088,
-   "unique_evals": 22780,
-   "update_tokens": 1056722,
-   "sample_drift": 4.0531158447265625e-05,
-   "seconds": 31.952916860580444,
-   "loss": -0.15554731042357162,
-   "approx_kl": 0.00011615715723521415,
-   "kl_ref": 0.0,
-   "entropy": 0.6631607888266444,
-   "grad_norm": 0.0948936864733696,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3453,7 +1905,6 @@
   {
    "step": 49,
    "temperature": 0.7578526897695321,
-<<<<<<< HEAD
    "valid_rate": 0.98828125,
    "mean_reward": 0.5145186553136109,
    "max_reward": 0.6496248576501622,
@@ -3472,26 +1923,6 @@
    "kl_ref": 0.0,
    "entropy": 0.6620963220484555,
    "grad_norm": 0.07893147319555283,
-=======
-   "valid_rate": 0.9765625,
-   "mean_reward": 0.5102151645457731,
-   "max_reward": 0.6496248576501531,
-   "zero_reward_frac": 0.0234375,
-   "unique_frac": 0.947265625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 25600,
-   "unique_evals": 23110,
-   "update_tokens": 1077926,
-   "sample_drift": 3.24249267578125e-05,
-   "seconds": 32.38170766830444,
-   "loss": -0.12180069524523182,
-   "approx_kl": 0.0001201698733284617,
-   "kl_ref": 0.0,
-   "entropy": 0.6498528799662988,
-   "grad_norm": 0.10955683141946793,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3499,7 +1930,6 @@
   {
    "step": 50,
    "temperature": 0.75,
-<<<<<<< HEAD
    "valid_rate": 0.986328125,
    "mean_reward": 0.5197426686351225,
    "max_reward": 0.6542017597674729,
@@ -3518,26 +1948,6 @@
    "kl_ref": 0.0,
    "entropy": 0.6486692962547144,
    "grad_norm": 0.11130759119987488,
-=======
-   "valid_rate": 0.98828125,
-   "mean_reward": 0.5200043270675261,
-   "max_reward": 0.6497744810114031,
-   "zero_reward_frac": 0.01171875,
-   "unique_frac": 0.931640625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 26112,
-   "unique_evals": 23411,
-   "update_tokens": 1099162,
-   "sample_drift": 2.9802322387695312e-05,
-   "seconds": 31.87956142425537,
-   "loss": -0.14583454154490028,
-   "approx_kl": 0.00013099931619737216,
-   "kl_ref": 0.0,
-   "entropy": 0.6439846001255016,
-   "grad_norm": 0.09716577082872391,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3545,7 +1955,6 @@
   {
    "step": 51,
    "temperature": 0.7421473102304679,
-<<<<<<< HEAD
    "valid_rate": 0.98828125,
    "mean_reward": 0.5242379917099247,
    "max_reward": 0.6496498497025812,
@@ -3564,26 +1973,6 @@
    "kl_ref": 0.0,
    "entropy": 0.6362151284702122,
    "grad_norm": 0.10815072059631348,
-=======
-   "valid_rate": 0.99609375,
-   "mean_reward": 0.5248207513116455,
-   "max_reward": 0.654261324152694,
-   "zero_reward_frac": 0.00390625,
-   "unique_frac": 0.935546875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 26624,
-   "unique_evals": 23705,
-   "update_tokens": 1120834,
-   "sample_drift": 2.5510787963867188e-05,
-   "seconds": 32.644654273986816,
-   "loss": -0.15585826525542265,
-   "approx_kl": 0.0001351616784363666,
-   "kl_ref": 0.0,
-   "entropy": 0.628102292927603,
-   "grad_norm": 0.12599360942840576,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3591,7 +1980,6 @@
   {
    "step": 52,
    "temperature": 0.7343023701176716,
-<<<<<<< HEAD
    "valid_rate": 0.994140625,
    "mean_reward": 0.5272923537373209,
    "max_reward": 0.6208961291654232,
@@ -3610,26 +1998,6 @@
    "kl_ref": 0.0,
    "entropy": 0.623192370015507,
    "grad_norm": 0.12375032156705856,
-=======
-   "valid_rate": 0.9921875,
-   "mean_reward": 0.5279855083381395,
-   "max_reward": 0.6542613241527884,
-   "zero_reward_frac": 0.0078125,
-   "unique_frac": 0.9375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 27136,
-   "unique_evals": 24017,
-   "update_tokens": 1142958,
-   "sample_drift": 2.288818359375e-05,
-   "seconds": 33.7333722114563,
-   "loss": -0.13558411029710746,
-   "approx_kl": 0.00015396504780630202,
-   "kl_ref": 0.0,
-   "entropy": 0.6129392826308807,
-   "grad_norm": 0.12521229684352875,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3637,7 +2005,6 @@
   {
    "step": 53,
    "temperature": 0.7264729216703714,
-<<<<<<< HEAD
    "valid_rate": 0.984375,
    "mean_reward": 0.525261535806831,
    "max_reward": 0.6496248576501765,
@@ -3656,26 +2023,6 @@
    "kl_ref": 0.0,
    "entropy": 0.6095653589970123,
    "grad_norm": 0.11527722328901291,
-=======
-   "valid_rate": 0.990234375,
-   "mean_reward": 0.5327036255152664,
-   "max_reward": 0.6495117147039243,
-   "zero_reward_frac": 0.009765625,
-   "unique_frac": 0.9140625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 27648,
-   "unique_evals": 24323,
-   "update_tokens": 1165472,
-   "sample_drift": 5.0067901611328125e-05,
-   "seconds": 32.913498640060425,
-   "loss": -0.13902601669542491,
-   "approx_kl": 0.0001698236032543401,
-   "kl_ref": 0.0,
-   "entropy": 0.5978711904026568,
-   "grad_norm": 0.12441009283065796,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3683,7 +2030,6 @@
   {
    "step": 54,
    "temperature": 0.7186666916089239,
-<<<<<<< HEAD
    "valid_rate": 0.99609375,
    "mean_reward": 0.5392107356972546,
    "max_reward": 0.6538938614606711,
@@ -3702,26 +2048,6 @@
    "kl_ref": 0.0,
    "entropy": 0.6002152559813112,
    "grad_norm": 0.13738080859184265,
-=======
-   "valid_rate": 0.982421875,
-   "mean_reward": 0.5317235618129893,
-   "max_reward": 0.6496248576502028,
-   "zero_reward_frac": 0.017578125,
-   "unique_frac": 0.91796875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 28160,
-   "unique_evals": 24638,
-   "update_tokens": 1188154,
-   "sample_drift": 3.445148468017578e-05,
-   "seconds": 32.789366245269775,
-   "loss": -0.13043503199393552,
-   "approx_kl": 0.00018707763664138643,
-   "kl_ref": 0.0,
-   "entropy": 0.5840981041546911,
-   "grad_norm": 0.10114902257919312,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3729,7 +2055,6 @@
   {
    "step": 55,
    "temperature": 0.7108913837399422,
-<<<<<<< HEAD
    "valid_rate": 0.990234375,
    "mean_reward": 0.5424132051878565,
    "max_reward": 0.665959030176856,
@@ -3748,26 +2073,6 @@
    "kl_ref": 0.0,
    "entropy": 0.5744958544770877,
    "grad_norm": 0.10660748183727264,
-=======
-   "valid_rate": 0.994140625,
-   "mean_reward": 0.546572907959632,
-   "max_reward": 0.6496498497073047,
-   "zero_reward_frac": 0.005859375,
-   "unique_frac": 0.919921875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 28672,
-   "unique_evals": 24947,
-   "update_tokens": 1211112,
-   "sample_drift": 3.1948089599609375e-05,
-   "seconds": 32.73284602165222,
-   "loss": -0.1426178025819051,
-   "approx_kl": 0.00018389482138432924,
-   "kl_ref": 0.0,
-   "entropy": 0.5664685504355779,
-   "grad_norm": 0.11566782742738724,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3775,7 +2080,6 @@
   {
    "step": 56,
    "temperature": 0.7031546713535688,
-<<<<<<< HEAD
    "valid_rate": 0.99609375,
    "mean_reward": 0.5445637844322359,
    "max_reward": 0.6497723779841156,
@@ -3794,26 +2098,6 @@
    "kl_ref": 0.0,
    "entropy": 0.5635680700652301,
    "grad_norm": 0.12768077850341797,
-=======
-   "valid_rate": 0.994140625,
-   "mean_reward": 0.548345272792449,
-   "max_reward": 0.6495117147039243,
-   "zero_reward_frac": 0.005859375,
-   "unique_frac": 0.939453125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 29184,
-   "unique_evals": 25255,
-   "update_tokens": 1234254,
-   "sample_drift": 4.267692565917969e-05,
-   "seconds": 34.24256896972656,
-   "loss": -0.13852044199059796,
-   "approx_kl": 0.00021917322782068611,
-   "kl_ref": 0.0,
-   "entropy": 0.5526821971094857,
-   "grad_norm": 0.13180102407932281,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3821,7 +2105,6 @@
   {
    "step": 57,
    "temperature": 0.6954641896508644,
-<<<<<<< HEAD
    "valid_rate": 0.9921875,
    "mean_reward": 0.5526910396239049,
    "max_reward": 0.6489545606663402,
@@ -3840,26 +2123,6 @@
    "kl_ref": 0.0,
    "entropy": 0.5400480776249121,
    "grad_norm": 0.11475778371095657,
-=======
-   "valid_rate": 0.998046875,
-   "mean_reward": 0.5592049557039294,
-   "max_reward": 0.6498483775699133,
-   "zero_reward_frac": 0.001953125,
-   "unique_frac": 0.884765625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 29696,
-   "unique_evals": 25513,
-   "update_tokens": 1257998,
-   "sample_drift": 2.866983413696289e-05,
-   "seconds": 33.871689558029175,
-   "loss": -0.16000315634300932,
-   "approx_kl": 0.0002456126619140414,
-   "kl_ref": 0.0,
-   "entropy": 0.5284391716122627,
-   "grad_norm": 0.14608976244926453,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3868,7 +2131,6 @@
    "step": 58,
    "temperature": 0.6878275282087863,
    "valid_rate": 0.994140625,
-<<<<<<< HEAD
    "mean_reward": 0.5573371896608845,
    "max_reward": 0.649624857649368,
    "zero_reward_frac": 0.005859375,
@@ -3886,25 +2148,6 @@
    "kl_ref": 0.0,
    "entropy": 0.5179112606371443,
    "grad_norm": 0.10774160176515579,
-=======
-   "mean_reward": 0.5601492866060981,
-   "max_reward": 0.6495117147039243,
-   "zero_reward_frac": 0.005859375,
-   "unique_frac": 0.859375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 30208,
-   "unique_evals": 25774,
-   "update_tokens": 1282032,
-   "sample_drift": 2.8848648071289062e-05,
-   "seconds": 33.181968212127686,
-   "loss": -0.13597530196420848,
-   "approx_kl": 0.00024298956144805397,
-   "kl_ref": 0.0,
-   "entropy": 0.5144495908947041,
-   "grad_norm": 0.12428862601518631,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3912,7 +2155,6 @@
   {
    "step": 59,
    "temperature": 0.6802522234901927,
-<<<<<<< HEAD
    "valid_rate": 0.99609375,
    "mean_reward": 0.5642076245066392,
    "max_reward": 0.6242653020435716,
@@ -3931,26 +2173,6 @@
    "kl_ref": 0.0,
    "entropy": 0.5003630529002597,
    "grad_norm": 0.1232524961233139,
-=======
-   "valid_rate": 0.998046875,
-   "mean_reward": 0.56341211265904,
-   "max_reward": 0.64538402092496,
-   "zero_reward_frac": 0.001953125,
-   "unique_frac": 0.87109375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 30720,
-   "unique_evals": 26046,
-   "update_tokens": 1306444,
-   "sample_drift": 4.100799560546875e-05,
-   "seconds": 33.76101565361023,
-   "loss": -0.13368658934875083,
-   "approx_kl": 0.00024977125204256003,
-   "kl_ref": 0.0,
-   "entropy": 0.4924784895653526,
-   "grad_norm": 0.12938959896564484,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -3958,7 +2180,6 @@
   {
    "step": 60,
    "temperature": 0.6727457514062631,
-<<<<<<< HEAD
    "valid_rate": 0.99609375,
    "mean_reward": 0.5749685052692008,
    "max_reward": 0.6542017597674729,
@@ -3977,26 +2198,6 @@
    "kl_ref": 0.0,
    "entropy": 0.4791423515416682,
    "grad_norm": 0.10731913149356842,
-=======
-   "valid_rate": 0.998046875,
-   "mean_reward": 0.5739054884897408,
-   "max_reward": 0.6496248576501485,
-   "zero_reward_frac": 0.001953125,
-   "unique_frac": 0.828125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 31232,
-   "unique_evals": 26299,
-   "update_tokens": 1331092,
-   "sample_drift": 3.826618194580078e-05,
-   "seconds": 33.464903116226196,
-   "loss": -0.14174026233376935,
-   "approx_kl": 0.0002255240205587098,
-   "kl_ref": 0.0,
-   "entropy": 0.468996927763025,
-   "grad_norm": 0.12094340473413467,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4004,7 +2205,6 @@
   {
    "step": 61,
    "temperature": 0.6653155199386771,
-<<<<<<< HEAD
    "valid_rate": 1.0,
    "mean_reward": 0.5763459875171977,
    "max_reward": 0.6212905805617717,
@@ -4023,26 +2223,6 @@
    "kl_ref": 0.0,
    "entropy": 0.46148128574714065,
    "grad_norm": 0.1344045251607895,
-=======
-   "valid_rate": 0.998046875,
-   "mean_reward": 0.5741292386558189,
-   "max_reward": 0.6214001256062769,
-   "zero_reward_frac": 0.001953125,
-   "unique_frac": 0.787109375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 31744,
-   "unique_evals": 26536,
-   "update_tokens": 1356110,
-   "sample_drift": 4.1961669921875e-05,
-   "seconds": 33.51103448867798,
-   "loss": -0.13393173197982833,
-   "approx_kl": 0.00018139984388699853,
-   "kl_ref": 0.0,
-   "entropy": 0.4518467094749212,
-   "grad_norm": 0.12242539972066879,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4050,7 +2230,6 @@
   {
    "step": 62,
    "temperature": 0.6579688618288305,
-<<<<<<< HEAD
    "valid_rate": 0.998046875,
    "mean_reward": 0.5778701360509807,
    "max_reward": 0.6213280663867188,
@@ -4069,26 +2248,6 @@
    "kl_ref": 0.0,
    "entropy": 0.4450173256918788,
    "grad_norm": 0.11128034442663193,
-=======
-   "valid_rate": 1.0,
-   "mean_reward": 0.5890264595638521,
-   "max_reward": 0.6242653020435716,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.78125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 32256,
-   "unique_evals": 26754,
-   "update_tokens": 1381654,
-   "sample_drift": 3.337860107421875e-05,
-   "seconds": 34.1662163734436,
-   "loss": -0.12919709154327091,
-   "approx_kl": 0.0002074645598256547,
-   "kl_ref": 0.0,
-   "entropy": 0.4310847197969755,
-   "grad_norm": 0.1510116159915924,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4096,7 +2255,6 @@
   {
    "step": 63,
    "temperature": 0.6507130273413049,
-<<<<<<< HEAD
    "valid_rate": 1.0,
    "mean_reward": 0.5865192351905799,
    "max_reward": 0.6497807982818651,
@@ -4115,26 +2273,6 @@
    "kl_ref": 0.0,
    "entropy": 0.42663673171773553,
    "grad_norm": 0.11402145028114319,
-=======
-   "valid_rate": 0.99609375,
-   "mean_reward": 0.5872711942538431,
-   "max_reward": 0.6542613241527884,
-   "zero_reward_frac": 0.00390625,
-   "unique_frac": 0.763671875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 32768,
-   "unique_evals": 26965,
-   "update_tokens": 1407416,
-   "sample_drift": 3.0517578125e-05,
-   "seconds": 34.46664023399353,
-   "loss": -0.10021983688299467,
-   "approx_kl": 0.00024005798678638384,
-   "kl_ref": 0.0,
-   "entropy": 0.41596837885056936,
-   "grad_norm": 0.10808628797531128,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4142,7 +2280,6 @@
   {
    "step": 64,
    "temperature": 0.6435551771087318,
-<<<<<<< HEAD
    "valid_rate": 0.998046875,
    "mean_reward": 0.588099538794606,
    "max_reward": 0.6496498497069857,
@@ -4161,26 +2298,6 @@
    "kl_ref": 0.0,
    "entropy": 0.41561248557021224,
    "grad_norm": 0.09670934081077576,
-=======
-   "valid_rate": 0.994140625,
-   "mean_reward": 0.5888156368213919,
-   "max_reward": 0.6497514570576366,
-   "zero_reward_frac": 0.005859375,
-   "unique_frac": 0.73828125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 33280,
-   "unique_evals": 27184,
-   "update_tokens": 1433870,
-   "sample_drift": 4.5299530029296875e-05,
-   "seconds": 34.45531940460205,
-   "loss": -0.09102887600117053,
-   "approx_kl": 0.00021819993735279022,
-   "kl_ref": 0.0,
-   "entropy": 0.3994605267265191,
-   "grad_norm": 0.09416332095861435,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4189,7 +2306,6 @@
    "step": 65,
    "temperature": 0.6365023750651133,
    "valid_rate": 0.998046875,
-<<<<<<< HEAD
    "mean_reward": 0.5957212083186467,
    "max_reward": 0.6382787470717465,
    "zero_reward_frac": 0.001953125,
@@ -4207,25 +2323,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3927108854986727,
    "grad_norm": 0.11066503077745438,
-=======
-   "mean_reward": 0.596155984338997,
-   "max_reward": 0.6382857396645131,
-   "zero_reward_frac": 0.001953125,
-   "unique_frac": 0.759765625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 33792,
-   "unique_evals": 27392,
-   "update_tokens": 1460780,
-   "sample_drift": 4.458427429199219e-05,
-   "seconds": 34.84188461303711,
-   "loss": -0.09591254881039883,
-   "approx_kl": 0.00019916066092126478,
-   "kl_ref": 0.0,
-   "entropy": 0.38493883485595387,
-   "grad_norm": 0.08303775638341904,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4233,7 +2330,6 @@
   {
    "step": 66,
    "temperature": 0.6295615814745712,
-<<<<<<< HEAD
    "valid_rate": 0.99609375,
    "mean_reward": 0.5956935276566806,
    "max_reward": 0.6496248576502028,
@@ -4252,26 +2348,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3809553477913141,
    "grad_norm": 0.08618037402629852,
-=======
-   "valid_rate": 0.998046875,
-   "mean_reward": 0.5989954801964033,
-   "max_reward": 0.6218200323705074,
-   "zero_reward_frac": 0.001953125,
-   "unique_frac": 0.685546875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 34304,
-   "unique_evals": 27582,
-   "update_tokens": 1487712,
-   "sample_drift": 2.9802322387695312e-05,
-   "seconds": 34.66754484176636,
-   "loss": -0.08510900525531422,
-   "approx_kl": 0.00022255207142078486,
-   "kl_ref": 0.0,
-   "entropy": 0.370343786974748,
-   "grad_norm": 0.10727429389953613,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4279,7 +2355,6 @@
   {
    "step": 67,
    "temperature": 0.6227396460624072,
-<<<<<<< HEAD
    "valid_rate": 0.998046875,
    "mean_reward": 0.6009702236099297,
    "max_reward": 0.6496498497025812,
@@ -4298,26 +2373,6 @@
    "kl_ref": 0.0,
    "entropy": 0.37088423928556347,
    "grad_norm": 0.08930884301662445,
-=======
-   "valid_rate": 1.0,
-   "mean_reward": 0.6037809497269362,
-   "max_reward": 0.6494530477319357,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.7265625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 34816,
-   "unique_evals": 27748,
-   "update_tokens": 1515232,
-   "sample_drift": 4.3272972106933594e-05,
-   "seconds": 34.968024015426636,
-   "loss": -0.10321888403268531,
-   "approx_kl": 0.0003770547334191411,
-   "kl_ref": 0.0,
-   "entropy": 0.3589497533782075,
-   "grad_norm": 0.10451482236385345,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4325,7 +2380,6 @@
   {
    "step": 68,
    "temperature": 0.6160433012552508,
-<<<<<<< HEAD
    "valid_rate": 0.998046875,
    "mean_reward": 0.6027097180481074,
    "max_reward": 0.6258418267420596,
@@ -4344,26 +2398,6 @@
    "kl_ref": 0.0,
    "entropy": 0.35850315587595105,
    "grad_norm": 0.08850738406181335,
-=======
-   "valid_rate": 1.0,
-   "mean_reward": 0.6081347698593532,
-   "max_reward": 0.6542435645659302,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.697265625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 35328,
-   "unique_evals": 27910,
-   "update_tokens": 1543748,
-   "sample_drift": 2.5987625122070312e-05,
-   "seconds": 35.548210859298706,
-   "loss": -0.08492132925312035,
-   "approx_kl": 0.00040347942514696466,
-   "kl_ref": 0.0,
-   "entropy": 0.345711011129121,
-   "grad_norm": 0.07462292164564133,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4371,7 +2405,6 @@
   {
    "step": 69,
    "temperature": 0.6094791555369674,
-<<<<<<< HEAD
    "valid_rate": 0.998046875,
    "mean_reward": 0.6039966082389019,
    "max_reward": 0.6495117147039243,
@@ -4390,26 +2423,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3491911261032025,
    "grad_norm": 0.08957131952047348,
-=======
-   "valid_rate": 1.0,
-   "mean_reward": 0.6093772232123349,
-   "max_reward": 0.6496498497025812,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.720703125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 35840,
-   "unique_evals": 28106,
-   "update_tokens": 1572928,
-   "sample_drift": 3.361701965332031e-05,
-   "seconds": 35.88494920730591,
-   "loss": -0.07633502575724076,
-   "approx_kl": 0.0002816918943743742,
-   "kl_ref": 0.0,
-   "entropy": 0.3397710128532102,
-   "grad_norm": 0.08591259270906448,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4418,7 +2431,6 @@
    "step": 70,
    "temperature": 0.6030536869268818,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6107867707417496,
    "max_reward": 0.6222549138708054,
    "zero_reward_frac": 0.0,
@@ -4436,25 +2448,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3317328544411188,
    "grad_norm": 0.0672660768032074,
-=======
-   "mean_reward": 0.6129668159396847,
-   "max_reward": 0.6209986758907883,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.7109375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 36352,
-   "unique_evals": 28276,
-   "update_tokens": 1602708,
-   "sample_drift": 3.7670135498046875e-05,
-   "seconds": 36.006489276885986,
-   "loss": -0.07562327853520401,
-   "approx_kl": 0.00017708127653943043,
-   "kl_ref": 0.0,
-   "entropy": 0.32671208221775794,
-   "grad_norm": 0.06382396817207336,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4462,7 +2455,6 @@
   {
    "step": 71,
    "temperature": 0.596773236586756,
-<<<<<<< HEAD
    "valid_rate": 0.998046875,
    "mean_reward": 0.6109034256065107,
    "max_reward": 0.6229515467112998,
@@ -4481,26 +2473,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3227032150607556,
    "grad_norm": 0.07190325856208801,
-=======
-   "valid_rate": 1.0,
-   "mean_reward": 0.613471196097003,
-   "max_reward": 0.6213866462453992,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.7265625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 36864,
-   "unique_evals": 28462,
-   "update_tokens": 1633232,
-   "sample_drift": 4.9114227294921875e-05,
-   "seconds": 36.74752902984619,
-   "loss": -0.06326437222014647,
-   "approx_kl": 0.0001197990521646049,
-   "kl_ref": 0.0,
-   "entropy": 0.32083062901316833,
-   "grad_norm": 0.05182842165231705,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4508,7 +2480,6 @@
   {
    "step": 72,
    "temperature": 0.5906440025628276,
-<<<<<<< HEAD
    "valid_rate": 1.0,
    "mean_reward": 0.6135773541972538,
    "max_reward": 0.6238517453002793,
@@ -4527,26 +2498,6 @@
    "kl_ref": 0.0,
    "entropy": 0.31536236153139424,
    "grad_norm": 0.09706936776638031,
-=======
-   "valid_rate": 0.99609375,
-   "mean_reward": 0.6113898423272599,
-   "max_reward": 0.6220225923590451,
-   "zero_reward_frac": 0.00390625,
-   "unique_frac": 0.6875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 37376,
-   "unique_evals": 28628,
-   "update_tokens": 1663624,
-   "sample_drift": 3.4332275390625e-05,
-   "seconds": 36.30169439315796,
-   "loss": -0.04367416850679244,
-   "approx_kl": 4.090158115345794e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.3161982697201893,
-   "grad_norm": 0.07160789519548416,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4554,7 +2505,6 @@
   {
    "step": 73,
    "temperature": 0.584672033669087,
-<<<<<<< HEAD
    "valid_rate": 1.0,
    "mean_reward": 0.6154794264029204,
    "max_reward": 0.6227222864011516,
@@ -4573,26 +2523,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3100794782706847,
    "grad_norm": 0.06487512588500977,
-=======
-   "valid_rate": 0.998046875,
-   "mean_reward": 0.61177720055411,
-   "max_reward": 0.6220333151492219,
-   "zero_reward_frac": 0.001953125,
-   "unique_frac": 0.69140625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 37888,
-   "unique_evals": 28791,
-   "update_tokens": 1694876,
-   "sample_drift": 3.600120544433594e-05,
-   "seconds": 36.59966731071472,
-   "loss": -0.05222782897665942,
-   "approx_kl": 2.137107258948904e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.3085148943743358,
-   "grad_norm": 0.04736907780170441,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4600,7 +2530,6 @@
   {
    "step": 74,
    "temperature": 0.5788632235178278,
-<<<<<<< HEAD
    "valid_rate": 1.0,
    "mean_reward": 0.6154719227022232,
    "max_reward": 0.6324434343478853,
@@ -4619,26 +2548,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3051178970296557,
    "grad_norm": 0.05300428345799446,
-=======
-   "valid_rate": 0.998046875,
-   "mean_reward": 0.613595786801976,
-   "max_reward": 0.6220317873396163,
-   "zero_reward_frac": 0.001953125,
-   "unique_frac": 0.640625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 38400,
-   "unique_evals": 28924,
-   "update_tokens": 1726014,
-   "sample_drift": 2.956390380859375e-05,
-   "seconds": 36.5939085483551,
-   "loss": -0.05011541887749142,
-   "approx_kl": 1.791272903654079e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.3034035298818102,
-   "grad_norm": 0.07815966755151749,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4647,7 +2556,6 @@
    "step": 75,
    "temperature": 0.5732233047033631,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6156937229162582,
    "max_reward": 0.6218028541210132,
    "zero_reward_frac": 0.0,
@@ -4665,25 +2573,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3024748202490931,
    "grad_norm": 0.05791608244180679,
-=======
-   "mean_reward": 0.6167838269399725,
-   "max_reward": 0.6211563090428107,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.673828125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 38912,
-   "unique_evals": 29069,
-   "update_tokens": 1757364,
-   "sample_drift": 4.100799560546875e-05,
-   "seconds": 36.83133292198181,
-   "loss": -0.07381648300603653,
-   "approx_kl": 5.6016270243570184e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.29813050195419544,
-   "grad_norm": 0.11407968401908875,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4692,7 +2581,6 @@
    "step": 76,
    "temperature": 0.5677578431446472,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6175841671841674,
    "max_reward": 0.6210856460731985,
    "zero_reward_frac": 0.0,
@@ -4710,25 +2598,6 @@
    "kl_ref": 0.0,
    "entropy": 0.303517360589467,
    "grad_norm": 0.15533430874347687,
-=======
-   "mean_reward": 0.6162721270949121,
-   "max_reward": 0.6218200323705732,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.6328125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 39424,
-   "unique_evals": 29204,
-   "update_tokens": 1788874,
-   "sample_drift": 3.24249267578125e-05,
-   "seconds": 36.91880917549133,
-   "loss": -0.06366168604775643,
-   "approx_kl": 8.752900658997609e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.2952393580926582,
-   "grad_norm": 0.07074536383152008,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4737,7 +2606,6 @@
    "step": 77,
    "temperature": 0.5624722325923851,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6167663758745656,
    "max_reward": 0.6495117147039243,
    "zero_reward_frac": 0.0,
@@ -4755,25 +2623,6 @@
    "kl_ref": 0.0,
    "entropy": 0.30194847631112987,
    "grad_norm": 0.07554842531681061,
-=======
-   "mean_reward": 0.6170602560312854,
-   "max_reward": 0.6214311553010189,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.666015625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 39936,
-   "unique_evals": 29348,
-   "update_tokens": 1821074,
-   "sample_drift": 3.0994415283203125e-05,
-   "seconds": 37.1509792804718,
-   "loss": -0.05512090880074538,
-   "approx_kl": 5.411118454074267e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.29306965142798924,
-   "grad_norm": 0.0761648491024971,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4782,7 +2631,6 @@
    "step": 78,
    "temperature": 0.5573716893060527,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6172702393886063,
    "max_reward": 0.6238506720443328,
    "zero_reward_frac": 0.0,
@@ -4800,25 +2648,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3034365181035052,
    "grad_norm": 0.06607622653245926,
-=======
-   "mean_reward": 0.6164140799660425,
-   "max_reward": 0.622497130026869,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.67578125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 40448,
-   "unique_evals": 29484,
-   "update_tokens": 1853192,
-   "sample_drift": 3.552436828613281e-05,
-   "seconds": 36.76710367202759,
-   "loss": -0.058214540525417156,
-   "approx_kl": 4.365099523824493e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.2897786106526231,
-   "grad_norm": 0.07200509309768677,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4827,7 +2656,6 @@
    "step": 79,
    "temperature": 0.5524612469060775,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.618409101503518,
    "max_reward": 0.6496967098798134,
    "zero_reward_frac": 0.0,
@@ -4845,25 +2673,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3041074128123,
    "grad_norm": 0.09046649932861328,
-=======
-   "mean_reward": 0.6171167633697596,
-   "max_reward": 0.6247130759423832,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.673828125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 40960,
-   "unique_evals": 29621,
-   "update_tokens": 1885712,
-   "sample_drift": 4.172325134277344e-05,
-   "seconds": 37.12691378593445,
-   "loss": -0.04733986066033443,
-   "approx_kl": 6.389893582239655e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.28719465384104603,
-   "grad_norm": 0.06731146574020386,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4872,7 +2681,6 @@
    "step": 80,
    "temperature": 0.5477457514062631,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6179912992454519,
    "max_reward": 0.6223332877890609,
    "zero_reward_frac": 0.0,
@@ -4890,25 +2698,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3048855434947958,
    "grad_norm": 0.11005251109600067,
-=======
-   "mean_reward": 0.6163280341191272,
-   "max_reward": 0.6243008601972054,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.68359375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 41472,
-   "unique_evals": 29766,
-   "update_tokens": 1918418,
-   "sample_drift": 3.4809112548828125e-05,
-   "seconds": 37.6113555431366,
-   "loss": -0.07318193534350334,
-   "approx_kl": 3.918145021181883e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.28888346996003145,
-   "grad_norm": 0.09996731579303741,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4917,7 +2706,6 @@
    "step": 81,
    "temperature": 0.5432298564313596,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6181550748311997,
    "max_reward": 0.6495117147039243,
    "zero_reward_frac": 0.0,
@@ -4935,25 +2723,6 @@
    "kl_ref": 0.0,
    "entropy": 0.30506352699982625,
    "grad_norm": 0.09096620976924896,
-=======
-   "mean_reward": 0.6172478733855914,
-   "max_reward": 0.6222549138708054,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.6796875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 41984,
-   "unique_evals": 29902,
-   "update_tokens": 1951174,
-   "sample_drift": 4.649162292480469e-05,
-   "seconds": 37.90723466873169,
-   "loss": -0.059761152200129196,
-   "approx_kl": 4.655073990183066e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.2833913342328742,
-   "grad_norm": 0.09521982818841934,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -4962,7 +2731,6 @@
    "step": 82,
    "temperature": 0.5389180186244963,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6180838304681493,
    "max_reward": 0.622179834755933,
    "zero_reward_frac": 0.0,
@@ -4980,25 +2748,6 @@
    "kl_ref": 0.0,
    "entropy": 0.30532468168530613,
    "grad_norm": 0.0873863622546196,
-=======
-   "mean_reward": 0.6179535308621175,
-   "max_reward": 0.6224945657282351,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.716796875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 42496,
-   "unique_evals": 30044,
-   "update_tokens": 1984464,
-   "sample_drift": 3.695487976074219e-05,
-   "seconds": 38.35675525665283,
-   "loss": -0.0750936447972587,
-   "approx_kl": 6.80661337552539e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.28303127308997017,
-   "grad_norm": 0.06983424723148346,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5007,7 +2756,6 @@
    "step": 83,
    "temperature": 0.5348144932490141,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6179457291429342,
    "max_reward": 0.622179832148039,
    "zero_reward_frac": 0.0,
@@ -5025,25 +2773,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3099317192876091,
    "grad_norm": 0.11989186704158783,
-=======
-   "mean_reward": 0.6185401317307857,
-   "max_reward": 0.6495117147039243,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.7109375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 43008,
-   "unique_evals": 30196,
-   "update_tokens": 2018118,
-   "sample_drift": 4.38690185546875e-05,
-   "seconds": 38.070669651031494,
-   "loss": -0.08485572422311331,
-   "approx_kl": 3.00355339288329e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.2829685925583666,
-   "grad_norm": 0.11474680155515671,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5051,7 +2780,6 @@
   {
    "step": 84,
    "temperature": 0.5309233299890341,
-<<<<<<< HEAD
    "valid_rate": 0.998046875,
    "mean_reward": 0.6152655963039215,
    "max_reward": 0.6222549138555192,
@@ -5070,26 +2798,6 @@
    "kl_ref": 0.0,
    "entropy": 0.31095697331087047,
    "grad_norm": 0.10096617043018341,
-=======
-   "valid_rate": 1.0,
-   "mean_reward": 0.6177024631228589,
-   "max_reward": 0.6495117147039243,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.7109375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 43520,
-   "unique_evals": 30344,
-   "update_tokens": 2052160,
-   "sample_drift": 4.076957702636719e-05,
-   "seconds": 38.40081858634949,
-   "loss": -0.08796942847160003,
-   "approx_kl": 2.7843118659422265e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.2860692628504088,
-   "grad_norm": 0.13361990451812744,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5098,7 +2806,6 @@
    "step": 85,
    "temperature": 0.527248368952908,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.617455536430942,
    "max_reward": 0.6496498497053976,
    "zero_reward_frac": 0.0,
@@ -5116,25 +2823,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3132444111785541,
    "grad_norm": 0.10296280682086945,
-=======
-   "mean_reward": 0.61809780140276,
-   "max_reward": 0.6211107609058296,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.740234375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 44032,
-   "unique_evals": 30474,
-   "update_tokens": 2085908,
-   "sample_drift": 5.245208740234375e-05,
-   "seconds": 38.0282142162323,
-   "loss": -0.06949856906430796,
-   "approx_kl": 4.337321274990124e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.28217031542832655,
-   "grad_norm": 0.06975774466991425,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5143,7 +2831,6 @@
    "step": 86,
    "temperature": 0.5237932368834952,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.617814335147133,
    "max_reward": 0.6214758948987056,
    "zero_reward_frac": 0.0,
@@ -5161,25 +2848,6 @@
    "kl_ref": 0.0,
    "entropy": 0.31185691012069583,
    "grad_norm": 0.08083518594503403,
-=======
-   "mean_reward": 0.6180597473536231,
-   "max_reward": 0.6266181126274286,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.7265625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 44544,
-   "unique_evals": 30623,
-   "update_tokens": 2120184,
-   "sample_drift": 4.7206878662109375e-05,
-   "seconds": 38.636542081832886,
-   "loss": -0.07442056914442219,
-   "approx_kl": 4.843611577550733e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.28126146838379407,
-   "grad_norm": 0.08788639307022095,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5188,7 +2856,6 @@
    "step": 87,
    "temperature": 0.5205613435790047,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6172498883984991,
    "max_reward": 0.6243810006415064,
    "zero_reward_frac": 0.0,
@@ -5206,25 +2873,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3109908422144751,
    "grad_norm": 0.0889618769288063,
-=======
-   "mean_reward": 0.6182475320189775,
-   "max_reward": 0.6222549138648418,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.734375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 45056,
-   "unique_evals": 30762,
-   "update_tokens": 2154764,
-   "sample_drift": 4.029273986816406e-05,
-   "seconds": 38.51451587677002,
-   "loss": -0.0842083219322376,
-   "approx_kl": 4.6709178154560924e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.28145012736786157,
-   "grad_norm": 0.07994481176137924,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5233,7 +2881,6 @@
    "step": 88,
    "temperature": 0.5175558785279372,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6177345436474093,
    "max_reward": 0.6497207211695337,
    "zero_reward_frac": 0.0,
@@ -5251,25 +2898,6 @@
    "kl_ref": 0.0,
    "entropy": 0.30306065261053544,
    "grad_norm": 0.08543634414672852,
-=======
-   "mean_reward": 0.6184585313689208,
-   "max_reward": 0.6496497156908124,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.7109375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 45568,
-   "unique_evals": 30904,
-   "update_tokens": 2189416,
-   "sample_drift": 5.173683166503906e-05,
-   "seconds": 38.272676944732666,
-   "loss": -0.05496405685941379,
-   "approx_kl": 2.1114926490664798e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.2827022884351512,
-   "grad_norm": 0.07469484955072403,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5278,7 +2906,6 @@
    "step": 89,
    "temperature": 0.5147798077614436,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6187528942309974,
    "max_reward": 0.6223326434811121,
    "zero_reward_frac": 0.0,
@@ -5296,25 +2923,6 @@
    "kl_ref": 0.0,
    "entropy": 0.296986733446829,
    "grad_norm": 0.0684582069516182,
-=======
-   "mean_reward": 0.6178061898066076,
-   "max_reward": 0.6223333372875858,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.75390625,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 46080,
-   "unique_evals": 31046,
-   "update_tokens": 2223906,
-   "sample_drift": 5.817413330078125e-05,
-   "seconds": 38.26084542274475,
-   "loss": -0.08443320575073207,
-   "approx_kl": 1.8508702507914928e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.2851149292352299,
-   "grad_norm": 0.08893343061208725,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5323,7 +2931,6 @@
    "step": 90,
    "temperature": 0.5122358709262116,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6175215564358276,
    "max_reward": 0.6254452746382928,
    "zero_reward_frac": 0.0,
@@ -5341,25 +2948,6 @@
    "kl_ref": 0.0,
    "entropy": 0.2973467241584634,
    "grad_norm": 0.0772569328546524,
-=======
-   "mean_reward": 0.6180178685625366,
-   "max_reward": 0.632329169596441,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.732421875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 46592,
-   "unique_evals": 31194,
-   "update_tokens": 2258576,
-   "sample_drift": 5.221366882324219e-05,
-   "seconds": 38.59615707397461,
-   "loss": -0.07572867428583172,
-   "approx_kl": 2.232159047089635e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.28643269053039455,
-   "grad_norm": 0.07730136811733246,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5368,7 +2956,6 @@
    "step": 91,
    "temperature": 0.5099265785807643,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.618208602095446,
    "max_reward": 0.6227291197016954,
    "zero_reward_frac": 0.0,
@@ -5386,25 +2973,6 @@
    "kl_ref": 0.0,
    "entropy": 0.29371695398973924,
    "grad_norm": 0.09120699018239975,
-=======
-   "mean_reward": 0.6185588889317095,
-   "max_reward": 0.6494326359925472,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.751953125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 47104,
-   "unique_evals": 31340,
-   "update_tokens": 2293464,
-   "sample_drift": 5.245208740234375e-05,
-   "seconds": 38.573853492736816,
-   "loss": -0.06799271854106337,
-   "approx_kl": 2.9965585947200755e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.28942072667026275,
-   "grad_norm": 0.09224840998649597,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5413,7 +2981,6 @@
    "step": 92,
    "temperature": 0.5078542097178422,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6187232235770305,
    "max_reward": 0.6223255835273751,
    "zero_reward_frac": 0.0,
@@ -5431,25 +2998,6 @@
    "kl_ref": 0.0,
    "entropy": 0.29104312978840124,
    "grad_norm": 0.09598023444414139,
-=======
-   "mean_reward": 0.618231111854366,
-   "max_reward": 0.6241351968965707,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.771484375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 47616,
-   "unique_evals": 31490,
-   "update_tokens": 2328286,
-   "sample_drift": 5.257129669189453e-05,
-   "seconds": 38.86669564247131,
-   "loss": -0.07286068411000694,
-   "approx_kl": 4.331883184051645e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.2940470930964997,
-   "grad_norm": 0.0706142708659172,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5458,7 +3006,6 @@
    "step": 93,
    "temperature": 0.5060208095153131,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6191962546634856,
    "max_reward": 0.6233909031644205,
    "zero_reward_frac": 0.0,
@@ -5476,25 +3023,6 @@
    "kl_ref": 0.0,
    "entropy": 0.2918677031993866,
    "grad_norm": 0.0968206450343132,
-=======
-   "mean_reward": 0.6189764409348916,
-   "max_reward": 0.6260595764678312,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.7421875,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 48128,
-   "unique_evals": 31612,
-   "update_tokens": 2362902,
-   "sample_drift": 5.1021575927734375e-05,
-   "seconds": 38.21100211143494,
-   "loss": -0.1043547261118268,
-   "approx_kl": 5.083484478296571e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.2964140156594416,
-   "grad_norm": 0.166163370013237,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5503,7 +3031,6 @@
    "step": 94,
    "temperature": 0.5044281873178278,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6187070785671205,
    "max_reward": 0.6238036368760802,
    "zero_reward_frac": 0.0,
@@ -5521,25 +3048,6 @@
    "kl_ref": 0.0,
    "entropy": 0.29533582235065603,
    "grad_norm": 0.11023028939962387,
-=======
-   "mean_reward": 0.6185091427588802,
-   "max_reward": 0.6495422477671936,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.80859375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 48640,
-   "unique_evals": 31767,
-   "update_tokens": 2397738,
-   "sample_drift": 5.328655242919922e-05,
-   "seconds": 38.55572271347046,
-   "loss": -0.08684328388577948,
-   "approx_kl": 4.77201294742943e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.3047893277835101,
-   "grad_norm": 0.10009703785181046,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5548,7 +3056,6 @@
    "step": 95,
    "temperature": 0.5030779148512156,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6187018232201128,
    "max_reward": 0.6223333373006579,
    "zero_reward_frac": 0.0,
@@ -5566,25 +3073,6 @@
    "kl_ref": 0.0,
    "entropy": 0.29950699807765585,
    "grad_norm": 0.11427026987075806,
-=======
-   "mean_reward": 0.6180249278406196,
-   "max_reward": 0.6244238892135267,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.787109375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 49152,
-   "unique_evals": 31931,
-   "update_tokens": 2432544,
-   "sample_drift": 3.826618194580078e-05,
-   "seconds": 38.61499357223511,
-   "loss": -0.07931294715187202,
-   "approx_kl": 2.5254114327783906e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.30723359144758433,
-   "grad_norm": 0.0688418298959732,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5593,7 +3081,6 @@
    "step": 96,
    "temperature": 0.5019713246713806,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6187275854753771,
    "max_reward": 0.6257012378642226,
    "zero_reward_frac": 0.0,
@@ -5611,25 +3098,6 @@
    "kl_ref": 0.0,
    "entropy": 0.30340690282173455,
    "grad_norm": 0.09361712634563446,
-=======
-   "mean_reward": 0.6183994380173568,
-   "max_reward": 0.6494263533319664,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.818359375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 49664,
-   "unique_evals": 32097,
-   "update_tokens": 2467520,
-   "sample_drift": 3.4809112548828125e-05,
-   "seconds": 38.83422017097473,
-   "loss": -0.08735450702564171,
-   "approx_kl": 2.5920610796499993e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.311017989491423,
-   "grad_norm": 0.078057661652565,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5638,7 +3106,6 @@
    "step": 97,
    "temperature": 0.50110950884923,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6185394795242171,
    "max_reward": 0.6542017597674888,
    "zero_reward_frac": 0.0,
@@ -5656,25 +3123,6 @@
    "kl_ref": 0.0,
    "entropy": 0.30517703407288843,
    "grad_norm": 0.10812221467494965,
-=======
-   "mean_reward": 0.6175413673952272,
-   "max_reward": 0.649649849706891,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.849609375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 50176,
-   "unique_evals": 32262,
-   "update_tokens": 2502424,
-   "sample_drift": 4.744529724121094e-05,
-   "seconds": 38.99713468551636,
-   "loss": -0.05125599247548962,
-   "approx_kl": 3.1933410436003795e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.31163626428072655,
-   "grad_norm": 0.06615915894508362,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5683,7 +3131,6 @@
    "step": 98,
    "temperature": 0.500493317892932,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6188274591349809,
    "max_reward": 0.6249085724553656,
    "zero_reward_frac": 0.0,
@@ -5701,25 +3148,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3049198704926918,
    "grad_norm": 0.08800128102302551,
-=======
-   "mean_reward": 0.6182849408357768,
-   "max_reward": 0.6542017597674888,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.818359375,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 50688,
-   "unique_evals": 32428,
-   "update_tokens": 2537582,
-   "sample_drift": 6.151199340820312e-05,
-   "seconds": 38.90355920791626,
-   "loss": -0.06554922831128351,
-   "approx_kl": 3.1738685011368673e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.3146836270267765,
-   "grad_norm": 0.04818912222981453,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
@@ -5728,7 +3156,6 @@
    "step": 99,
    "temperature": 0.500123359908567,
    "valid_rate": 1.0,
-<<<<<<< HEAD
    "mean_reward": 0.6180164453471525,
    "max_reward": 0.6258911742436966,
    "zero_reward_frac": 0.0,
@@ -5746,25 +3173,6 @@
    "kl_ref": 0.0,
    "entropy": 0.3031364141497761,
    "grad_norm": 0.08051890134811401,
-=======
-   "mean_reward": 0.615664955016122,
-   "max_reward": 0.6497662101964781,
-   "zero_reward_frac": 0.0,
-   "unique_frac": 0.845703125,
-   "best_r2": 0.7270741050796119,
-   "best_reward": 0.656847626858832,
-   "n_replay": 102,
-   "samples_total": 51200,
-   "unique_evals": 32620,
-   "update_tokens": 2572588,
-   "sample_drift": 5.650520324707031e-05,
-   "seconds": 30.067038536071777,
-   "loss": -0.05731636192649603,
-   "approx_kl": 1.0764330501237107e-05,
-   "kl_ref": 0.0,
-   "entropy": 0.3219735327487191,
-   "grad_norm": 0.10166139900684357,
->>>>>>> e5b53a4 (results(g3_back_a1b): sync checkpoint (done=50) [skip ci])
    "epochs_used": 2,
    "updated": true,
    "signal": true
