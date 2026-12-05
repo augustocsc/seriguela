@@ -1,0 +1,23 @@
+{
+  "name": "probe_rspg_noent",
+  "description": "SONDA EXPLORATÓRIA (fora do G3 confirmatório): rspg com entropy_coef=0 (lr 3e-5 como no G3) nos 3 problemas em que ppo > rspg, seeds pareadas com o G3. Testa se o bônus de entropia domina a vantagem pequena e não normalizada do rspg.",
+  "out": "results/v3/probe_rspg_noent",
+  "common": {
+    "steps": 100,
+    "batch": 512,
+    "update_mb": 32,
+    "reward": "nrmse",
+    "lr": 0.00003,
+    "entropy_coef": 0.0,
+    "const_mode": "fit",
+    "max_train": 1000
+  },
+  "cells": [
+    {
+      "problems": ["feynman_II_4_23", "feynman_I_27_6", "feynman_III_7_38"],
+      "algos": ["rspg"],
+      "replays": ["none"],
+      "seeds": [42, 123, 456, 789, 1011]
+    }
+  ]
+}
