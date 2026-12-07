@@ -1,0 +1,108 @@
+{
+  "contrasts": [
+    {
+      "name": "H1_ppo",
+      "family": "primary",
+      "description": "Elite replay vs. sem replay em PPO (z-score)",
+      "n_problems": 20,
+      "n_paired_cells": 99,
+      "estimate": 0.113756,
+      "ci_low": -0.004585,
+      "ci_high": 0.338281,
+      "odds_ratio_mh": null,
+      "p_raw": 0.253887,
+      "p_holm": 1.0,
+      "verdict": "inconclusive (not equivalence)"
+    },
+    {
+      "name": "H1_rspg",
+      "family": "primary",
+      "description": "Elite replay vs. sem replay em RSPG (busca de risco)",
+      "n_problems": 20,
+      "n_paired_cells": 98,
+      "estimate": 0.01103,
+      "ci_low": -0.024001,
+      "ci_high": 0.058841,
+      "odds_ratio_mh": null,
+      "p_raw": 0.781111,
+      "p_holm": 1.0,
+      "verdict": "inconclusive (not equivalence)"
+    },
+    {
+      "name": "H2_interaction",
+      "family": "primary",
+      "description": "Interação sinal (cauda vs. média) × replay de elite",
+      "n_problems": 20,
+      "n_paired_cells": 97,
+      "estimate": -0.101282,
+      "ci_low": -0.346881,
+      "ci_high": 0.047914,
+      "odds_ratio_mh": null,
+      "p_raw": 0.620769,
+      "p_holm": 1.0,
+      "verdict": "inconclusive (not equivalence)"
+    },
+    {
+      "name": "H3_vs_bon",
+      "family": "primary",
+      "description": "Campeão pré-especificado (ppo+elite) vs. Best-of-N",
+      "n_problems": 20,
+      "n_paired_cells": 100,
+      "estimate": -0.09395,
+      "ci_low": -0.35722,
+      "ci_high": 0.060856,
+      "odds_ratio_mh": null,
+      "p_raw": 0.914504,
+      "p_holm": 1.0,
+      "verdict": "inconclusive (not equivalence)"
+    },
+    {
+      "name": "H4_ppo_mechanism",
+      "family": "primary",
+      "description": "Replay de elite vs. replay aleatório em PPO",
+      "n_problems": 20,
+      "n_paired_cells": 100,
+      "estimate": -0.093101,
+      "ci_low": -0.35276,
+      "ci_high": 0.057885,
+      "odds_ratio_mh": null,
+      "p_raw": 0.99705,
+      "p_holm": 1.0,
+      "verdict": "inconclusive (not equivalence)"
+    },
+    {
+      "name": "H4_rspg_mechanism",
+      "family": "primary",
+      "description": "Replay de elite vs. replay aleatório em RSPG",
+      "n_problems": 20,
+      "n_paired_cells": 98,
+      "estimate": -0.588912,
+      "ci_low": -1.762184,
+      "ci_high": 0.000468,
+      "odds_ratio_mh": null,
+      "p_raw": 0.116144,
+      "p_holm": 0.696864,
+      "verdict": "inconclusive (not equivalence)"
+    }
+  ],
+  "expressivity_ceiling": {
+    "nguyen": {
+      "total": 12,
+      "exact_c1": 12,
+      "exact_with_fit": 0,
+      "out_of_vocabulary": 0
+    },
+    "feynman": {
+      "total": 121,
+      "exact_c1": 79,
+      "exact_with_fit": 41,
+      "out_of_vocabulary": 1
+    },
+    "strogatz": {
+      "total": 14,
+      "exact_c1": 4,
+      "exact_with_fit": 10,
+      "out_of_vocabulary": 0
+    }
+  }
+}
